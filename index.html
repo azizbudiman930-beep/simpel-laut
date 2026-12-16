@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Profil Investasi Ruang Laut 2026 — LPRL Serang (KKP)</title>
+  <title>Sistem Informasi Peluang Investasi Ruang Luat</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Header Navigasi dengan Hirarki Instansi 3 Baris Tebal & Logo Sejajar -->
-  <header class="topbar" id="topbar">
+  <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#beranda" class="brand-box" id="brandHomeLink">
+      <a href="#beranda" class="brand-box" data-nav="home">
         <div class="brand-emblems">
           <div class="emblem-slot">
-            <img src="https://lh3.googleusercontent.com/d/1KVc0QvTcyZSgX1CPuRFHMCIm3MJ-sdH9" alt="Logo KKP" class="logo-kkp" onerror="this.style.display='none'">
+            <img src="logo-kkp.png" alt="Logo KKP" class="logo-kkp" onerror="this.style.display='none'">
           </div>
-          <div class="emblem-slot emblem-djprl-wrap">
-            <img src="https://lh3.googleusercontent.com/d/1-7xNcKn7pXIKCV8b7eW835m1pMr-dZp6" alt="Logo DJPRL" class="logo-djprl" onerror="this.style.display='none'">
+          <div class="emblem-slot">
+            <img src="logo-djprl.png" alt="Logo DJPRL" class="logo-djprl" onerror="this.style.display='none'">
           </div>
         </div>
         <div class="brand-text-3line">
@@ -31,36 +32,31 @@
         </div>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
       <nav class="main-nav" id="mainNav">
         <a href="#beranda" data-nav="home">Beranda</a>
         <a href="#sektor" data-nav="home">Ragam Sektor</a>
         <a href="#peta-sebaran" data-nav="home">Peta Sebaran</a>
         <a href="#kkprl" data-nav="home">Prosedur KKPRL</a>
-        <a href="#minat" data-nav="home" class="btn-nav-primary">Minat Investasi</a>
+        <a href="#minat" data-nav="home" class="btn-nav-primary">Ajukan KKPRL</a>
       </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
-  <!-- =====================================================================
-       HALAMAN UTAMA (HOME VIEW)
-       ===================================================================== -->
-  <main id="homeView">
-    <!-- Hero Full-Screen dengan Foto Jernih -->
+  <main id="homeView" class="view-fade">
+
     <section class="hero-fullscreen" id="beranda">
       <div class="hero-bg-overlay"></div>
       <div class="container hero-center-content">
-        <div class="inst-pill">
-          Katalog Peluang Ekonomi Biru Wilayah Kerja LPRL Serang • Edisi 2026
-        </div>
+        <span class="inst-pill">Katalog Peluang Ekonomi Biru Wilayah Kerja LPRL Serang &bull; Edisi 2026</span>
         <h1>Katalog Profil Pemanfaatan Ruang Laut Untuk Investasi</h1>
         <p class="hero-desc">
-          Direktori resmi peluang investasi ekonomi biru pada <strong>34 lokasi potensial</strong> di <strong>7 provinsi wilayah kerja</strong> (Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, Jawa Timur, Kalimantan Barat, dan Kalimantan Timur) yang selaras dengan Rencana Zonasi dan ketentuan KKPRL.
+          Direktori resmi peluang investasi ekonomi biru pada wilayah kerja LPRL Serang di 7 provinsi meliputi Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, Jawa Timur, Kalimantan Barat, dan Kalimantan Timur yang selaras dengan Rencana Zonasi dan ketentuan KKPRL.
         </p>
 
         <div class="hero-actions">
@@ -74,8 +70,8 @@
             <span>Cakupan Wilayah Kerja LPRL Serang</span>
           </div>
           <div class="stat-pill stat-teal">
-            <strong>34 Lokasi</strong>
-            <span>Profil Klaster &amp; Perusahaan</span>
+            <strong>38 Profil</strong>
+            <span>Profil Klaster dan Perusahaan 01–33</span>
           </div>
           <div class="stat-pill stat-amber">
             <strong>5 Ragam</strong>
@@ -85,87 +81,91 @@
       </div>
     </section>
 
-    <!-- Bagian 1: Pilihan 5 Sektor Berwarna Segar -->
     <section class="section-sektor" id="sektor">
       <div class="container">
-        <div class="section-head center">
-          <span class="kicker">Ragam &amp; Program Pemanfaatan Ruang Laut</span>
-          <h2>Eksplorasi Peluang Berdasarkan Sektor</h2>
-          <p>Klik salah satu sektor di bawah ini untuk membuka halaman direktori daftar lokasi dan pemrakarsa pada bidang tersebut.</p>
+        <div class="section-head">
+          <span class="kicker">Klasifikasi Peluang Investasi</span>
+          <h2>5 Ragam Sektor Pemanfaatan Ruang Laut</h2>
+          <p>Klik salah satu kartu sektor di bawah untuk membuka halaman daftar lokasi dan rincian profil investasinya.</p>
         </div>
 
-        <div class="sector-minimal-grid" id="sectorCards">
-          <button type="button" class="sector-min-card sec-theme-sky" data-sektor="Wisata Bahari">
-            <div class="sec-icon">01</div>
+        <div class="sector-minimal-grid">
+          <button type="button" class="sector-min-card sec-theme-sky" data-sector="Wisata Bahari">
+            <div class="sec-icon">WB</div>
             <div class="sec-info">
-              <span class="sec-badge">10 Lokasi</span>
-              <h3>Wisata Bahari &amp; Pulau Kecil</h3>
-              <p>Resort pesisir, marina yacht, ekowisata mangrove &amp; wisata selam</p>
+              <span class="sec-badge">11 Profil</span>
+              <h3>Wisata Bahari</h3>
+              <p>Resort pesisir, ekowisata pulau kecil, konservasi bahari dan marina terpadu.</p>
             </div>
-            <span class="sec-arrow">Buka Halaman &rarr;</span>
+            <span class="sec-arrow">Lihat Daftar &rarr;</span>
           </button>
 
-          <button type="button" class="sector-min-card sec-theme-coral" data-sektor="Kawasan Industri">
-            <div class="sec-icon">02</div>
+          <button type="button" class="sector-min-card sec-theme-coral" data-sector="Kawasan Industri">
+            <div class="sec-icon">KI</div>
             <div class="sec-info">
-              <span class="sec-badge">6 Lokasi</span>
-              <h3>Kawasan Industri &amp; KEK Pesisir</h3>
-              <p>Kawasan industri terintegrasi logistik laut &amp; Proyek Strategis Nasional</p>
+              <span class="sec-badge">8 Profil</span>
+              <h3>Kawasan Industri</h3>
+              <p>Industri pengolahan hasil laut, galangan kapal, manufaktur dan hilirisasi pesisir.</p>
             </div>
-            <span class="sec-arrow">Buka Halaman &rarr;</span>
+            <span class="sec-arrow">Lihat Daftar &rarr;</span>
           </button>
 
-          <button type="button" class="sector-min-card sec-theme-emerald" data-sektor="Industri Perikanan">
-            <div class="sec-icon">03</div>
+          <button type="button" class="sector-min-card sec-theme-emerald" data-sector="Perikanan & Garam">
+            <div class="sec-icon">PG</div>
             <div class="sec-info">
-              <span class="sec-badge">8 Lokasi</span>
-              <h3>Industri Perikanan, Tambak &amp; Garam</h3>
-              <p>Hilirisasi udang terpadu, budidaya intensif &amp; sentra garam industri</p>
+              <span class="sec-badge">14 Profil</span>
+              <h3>Perikanan &amp; Garam</h3>
+              <p>Budidaya perikanan laut atau payau, industri garam rakyat dan rantai dingin perikanan.</p>
             </div>
-            <span class="sec-arrow">Buka Halaman &rarr;</span>
+            <span class="sec-arrow">Lihat Daftar &rarr;</span>
           </button>
 
-          <button type="button" class="sector-min-card sec-theme-amber" data-sektor="Kepelabuhanan">
-            <div class="sec-icon">04</div>
+          <button type="button" class="sector-min-card sec-theme-amber" data-sector="Kepelabuhanan">
+            <div class="sec-icon">KP</div>
             <div class="sec-info">
-              <span class="sec-badge">8 Lokasi</span>
-              <h3>Kepelabuhanan &amp; Galangan Kapal</h3>
-              <p>Pelabuhan logistik, pelabuhan perikanan &amp; docking kapal</p>
+              <span class="sec-badge">2 Profil</span>
+              <h3>Kepelabuhanan</h3>
+              <p>Pelabuhan perikanan, terminal logistik, alur pelayaran dan penunjang maritim.</p>
             </div>
-            <span class="sec-arrow">Buka Halaman &rarr;</span>
+            <span class="sec-arrow">Lihat Daftar &rarr;</span>
           </button>
 
-          <button type="button" class="sector-min-card sec-theme-violet" data-sektor="Energi & Migas">
-            <div class="sec-icon">05</div>
+          <button type="button" class="sector-min-card sec-theme-violet" data-sector="Energi & Migas">
+            <div class="sec-icon">EM</div>
             <div class="sec-info">
-              <span class="sec-badge">4 Lokasi</span>
-              <h3>Migas, EBT Laut &amp; Karbon Biru</h3>
-              <p>Wilayah kerja migas, terminal LNG hub, energi laut &amp; karbon biru</p>
+              <span class="sec-badge">3 Profil</span>
+              <h3>Energi &amp; Migas</h3>
+              <p>Infrastruktur energi kelautan, terminal energi, utilitas dan penunjang hulu-hilir.</p>
             </div>
-            <span class="sec-arrow">Buka Halaman &rarr;</span>
+            <span class="sec-arrow">Lihat Daftar &rarr;</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Bagian 2: Peta Sebaran Spasial Satelit + Filter Provinsi -->
     <section class="section-map" id="peta-sebaran">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">Peta Sebaran Spasial Citra Satelit</span>
-          <h2>Sebaran Titik Potensi Investasi Wilayah Kerja LPRL Serang</h2>
-          <p>Pilih provinsi di bawah ini untuk memfilter titik koordinat pada peta satelit, atau klik daftar lokasi di samping untuk melihat posisi pulau/pesisir dan katalog lengkapnya.</p>
+          <span class="kicker">Peta Sebaran Spasial dan Rencana Zonasi RZ</span>
+          <h2>Sebaran Titik Potensi Investasi dan Poligon Rencana Zonasi Wilayah Kerja LPRL Serang</h2>
+          <p>Pilih provinsi di atas, lalu atur basemap atau nyalakan atau matikan lapisan zonasi di dalam peta. Klik atau arahkan kursor pada poligon zona untuk melihat informasi zona, kawasan, dan wilayahnya.</p>
         </div>
 
-        <div class="map-filter-bar" id="mapProvFilter">
-          <button type="button" class="map-prov-btn active" data-prov="all">Semua Provinsi (34)</button>
-          <button type="button" class="map-prov-btn" data-prov="Banten">Banten (2)</button>
-          <button type="button" class="map-prov-btn" data-prov="Kalimantan Barat">Kalimantan Barat (3)</button>
-          <button type="button" class="map-prov-btn" data-prov="Jawa Timur">Jawa Timur (18)</button>
-          <button type="button" class="map-prov-btn" data-prov="Kalimantan Timur">Kalimantan Timur (3)</button>
-          <button type="button" class="map-prov-btn" data-prov="Jawa Barat">Jawa Barat (9)</button>
-          <button type="button" class="map-prov-btn" data-prov="DKI Jakarta">DKI Jakarta (1)</button>
-          <button type="button" class="map-prov-btn" data-prov="Jawa Tengah">Jawa Tengah (2)</button>
+        <div class="map-controls-toolbar">
+          <div class="map-filter-bar" id="mapProvFilter">
+            <button type="button" class="map-prov-btn active" data-prov="all">Semua Provinsi 38</button>
+            <button type="button" class="map-prov-btn" data-prov="Banten">Banten</button>
+            <button type="button" class="map-prov-btn" data-prov="DKI Jakarta">DKI Jakarta</button>
+            <button type="button" class="map-prov-btn" data-prov="Jawa Barat">Jawa Barat</button>
+            <button type="button" class="map-prov-btn" data-prov="Jawa Tengah">Jawa Tengah</button>
+            <button type="button" class="map-prov-btn" data-prov="Jawa Timur">Jawa Timur</button>
+            <button type="button" class="map-prov-btn" data-prov="Kalimantan Barat">Kalimantan Barat</button>
+            <button type="button" class="map-prov-btn" data-prov="Kalimantan Timur">Kalimantan Timur</button>
+          </div>
+        </div>
+
+        <div class="map-status-strip" id="rzLayerStatus">
+          Memuat data poligon Rencana Zonasi RZ dari folder data...
         </div>
 
         <div class="map-split-layout">
@@ -186,8 +186,8 @@
             </div>
 
             <div class="legend-list-head">
-              <h4 id="mapLegendTitle">Daftar Titik Lokasi (Semua Provinsi)</h4>
-              <small>Klik nomor untuk zoom satelit &amp; buka katalog</small>
+              <h4 id="mapLegendTitle">Daftar Titik Lokasi</h4>
+              <small>Klik lokasi untuk zoom peta dan buka katalog detail</small>
             </div>
             <div class="map-index-list" id="mapIndexList"></div>
           </aside>
@@ -195,243 +195,320 @@
       </div>
     </section>
 
-    <!-- Bagian 3: Prosedur & Tautan Resmi KKPRL -->
     <section class="section-kkprl" id="kkprl">
       <div class="container">
         <div class="section-head center">
           <span class="kicker">Kepastian Hukum Ruang Laut</span>
-          <h2>Prosedur Perizinan Berusaha &amp; Penerbitan KKPRL</h2>
-          <p>Kesesuaian Kegiatan Pemanfaatan Ruang Laut (KKPRL) merupakan persyaratan dasar perizinan berusaha bagi setiap kegiatan menetap di ruang laut sesuai ketentuan tata ruang laut.</p>
+          <h2>Alur Penerbitan KKPRL dan Prosedur Perizinan Berusaha</h2>
+          <p>Alur penerbitan KKPRL dan prosedur perizinan berusaha disajikan terpisah agar tahapan teknis ruang laut dan perizinan berusaha mudah diikuti.</p>
         </div>
 
-        <div class="kkprl-grid">
-          <div class="kkprl-card">
-            <span class="step-badge">01 • PERSYARATAN DASAR</span>
-            <h3>Persetujuan / Konfirmasi KKPRL</h3>
-            <p>Diterbitkan oleh Kementerian Kelautan dan Perikanan berdasarkan kesesuaian koordinat rencana kegiatan dengan Rencana Zonasi (RZ / Perda RTRW Provinsi).</p>
+        <div class="kkprl-row-block">
+          <div class="kkprl-row-label alur-header-row">
+            <div class="alur-title-group">
+              <span class="row-num">ALUR KKPRL</span>
+              <h3>Alur Penerbitan KKPRL</h3>
+            </div>
+
+            <div class="alur-slider-controls">
+              <span class="alur-step-counter" id="alurStepCounter">Tahap 1–4 dari 7</span>
+              <button type="button" class="alur-nav-btn" id="alurPrevBtn" aria-label="Tahap Sebelumnya">&larr; Sebelumnya</button>
+              <button type="button" class="alur-nav-btn primary" id="alurNextBtn" aria-label="Tahap Berikutnya">Berikutnya &rarr;</button>
+            </div>
           </div>
-          <div class="kkprl-card">
-            <span class="step-badge">02 • DOKUMEN TEKNIS</span>
-            <h3>Persetujuan Lingkungan &amp; Teknis</h3>
-            <p>Penyusunan dokumen lingkungan hidup (UKL-UPL / AMDAL), peta poligon koordinat (SHP/KML), serta rencana bangunan atau pemanfaatan laut.</p>
+
+          <div class="alur-carousel-viewport" id="alurCarouselViewport">
+            <div class="alur-steps-track" id="alurStepsTrack">
+              <article class="alur-step-item highlight-step is-active-step">
+                <span class="alur-num-pill light">TAHAP 01</span>
+                <strong>1. Pendaftaran</strong>
+                <p>Pengajuan permohonan pemanfaatan ruang laut melalui sistem OSS Berbasis Risiko OSS-RBA yang terintegrasi dengan SI-KRISTAL.</p>
+                <small>Output: Registrasi permohonan dan nomor tiket pengajuan sistem.</small>
+              </article>
+
+              <article class="alur-step-item">
+                <span class="alur-num-pill">TAHAP 02</span>
+                <strong>2. Pemeriksaan Dokumen</strong>
+                <p>Pengecekan kelengkapan administrasi, dokumen rencana kegiatan, koordinat atau poligon lokasi, serta kesesuaian awal dengan Rencana Zonasi RZ.</p>
+                <small>Output: Berita acara atau hasil pemeriksaan kelengkapan berkas.</small>
+              </article>
+
+              <article class="alur-step-item">
+                <span class="alur-num-pill">TAHAP 03</span>
+                <strong>3. Penilaian Teknis</strong>
+                <p>Kajian teknis kesesuaian pemanfaatan ruang laut, daya dukung lingkungan, alur pelayaran atau pipa, serta sinkronisasi dengan kegiatan eksisting.</p>
+                <small>Output: Rekomendasi atau pertimbangan teknis pemanfaatan ruang laut.</small>
+              </article>
+
+              <article class="alur-step-item">
+                <span class="alur-num-pill">TAHAP 04</span>
+                <strong>4. Surat Perintah Bayar PNBP</strong>
+                <p>Penerbitan kode billing atau Surat Perintah Setor SPS PNBP pemanfaatan ruang laut sesuai luas area dan ketentuan tarif yang berlaku.</p>
+                <small>Output: Kode billing atau SPS PNBP resmi untuk pembayaran.</small>
+              </article>
+
+              <article class="alur-step-item">
+                <span class="alur-num-pill">TAHAP 05</span>
+                <strong>5. Pembayaran PNBP</strong>
+                <p>Penyelesaian pembayaran PNBP oleh pemohon melalui kanal pembayaran resmi sesuai kode billing dan tenggat waktu yang ditetapkan.</p>
+                <small>Output: Bukti setor atau NTPN pembayaran PNBP terkonfirmasi.</small>
+              </article>
+
+              <article class="alur-step-item">
+                <span class="alur-num-pill">TAHAP 06</span>
+                <strong>6. Verifikasi</strong>
+                <p>Verifikasi keabsahan dokumen teknis, kesesuaian data spasial atau poligon, konfirmasi pembayaran PNBP, serta verifikasi lapangan bila diperlukan.</p>
+                <small>Output: Hasil verifikasi siap penerbitan dokumen KKPRL.</small>
+              </article>
+
+              <article class="alur-step-item">
+                <span class="alur-num-pill">TAHAP 07 &bull; SELESAI</span>
+                <strong>7. Terbit KKPRL</strong>
+                <p>Penerbitan dokumen Persetujuan atau Konfirmasi Kesesuaian Kegiatan Pemanfaatan Ruang Laut PKKPRL atau KKKPRL secara resmi.</p>
+                <small>Output: Dokumen KKPRL sah sebagai dasar perizinan berusaha.</small>
+              </article>
+            </div>
           </div>
-          <div class="kkprl-card">
-            <span class="step-badge">03 • OSS BERBASIS RISIKO</span>
-            <h3>NIB, Sertifikat Standar &amp; Izin</h3>
-            <p>Pengajuan melalui sistem OSS-RBA terintegrasi KKP sesuai tingkat risiko KBLI oleh Kementerian/Lembaga/Pemerintah Daerah terkait.</p>
+
+          <div class="alur-dots-bar" id="alurDotsBar" aria-label="Indikator Tahapan Alur KKPRL"></div>
+        </div>
+
+        <div class="kkprl-row-block">
+          <div class="kkprl-row-label">
+            <span class="row-num">PERIZINAN BERUSAHA</span>
+            <h3>Prosedur Perizinan Berusaha</h3>
           </div>
-          <div class="kkprl-card">
-            <span class="step-badge">04 • 7 TAHAP LAYANAN KKPRL</span>
-            <h3>Alur Penerbitan Dokumen</h3>
-            <p>1. Pendaftaran &rarr; 2. Pemeriksaan Dokumen &rarr; 3. Penilaian Teknis &rarr; 4. Surat Perintah Bayar PNBP &rarr; 5. Pembayaran &rarr; 6. Verifikasi &rarr; 7. Terbit KKPRL.</p>
+          <div class="kkprl-grid">
+            <div class="kkprl-card">
+              <span class="step-badge">01 &bull; PERSYARATAN DASAR</span>
+              <h4>Persetujuan atau Konfirmasi KKPRL</h4>
+              <p>Diterbitkan oleh Kementerian Kelautan dan Perikanan berdasarkan kesesuaian koordinat rencana kegiatan dengan Rencana Zonasi RZ atau Perda RTRW Provinsi.</p>
+            </div>
+            <div class="kkprl-card">
+              <span class="step-badge">02 &bull; DOKUMEN TEKNIS</span>
+              <h4>Persetujuan Lingkungan dan Teknis</h4>
+              <p>Penyusunan dokumen lingkungan hidup UKL-UPL atau AMDAL, peta poligon koordinat SHP atau KML atau GeoJSON, serta rencana bangunan atau pemanfaatan laut.</p>
+            </div>
+            <div class="kkprl-card">
+              <span class="step-badge">03 &bull; OSS BERBASIS RISIKO</span>
+              <h4>NIB, Sertifikat Standar dan Izin</h4>
+              <p>Pengajuan melalui sistem OSS-RBA terintegrasi KKP sesuai tingkat risiko KBLI oleh Kementerian, Lembaga, atau Pemerintah Daerah terkait.</p>
+            </div>
           </div>
         </div>
 
         <div class="kkprl-resources">
           <a href="https://oss.go.id/" target="_blank" rel="noopener noreferrer" class="res-link-card">
             <span class="res-tag">PORTAL PERIZINAN</span>
-            <strong>Sistem OSS Berbasis Risiko (OSS-RBA)</strong>
+            <strong>Sistem OSS Berbasis Risiko OSS-RBA</strong>
             <span>Ajukan NIB dan permohonan izin berusaha secara daring &rarr;</span>
           </a>
           <a href="https://sikristal.id/" target="_blank" rel="noopener noreferrer" class="res-link-card">
             <span class="res-tag">LAYANAN KKPRL</span>
-            <strong>SI-KRISTAL (Sistem Informasi Ruang Laut)</strong>
-            <span>Pendaftaran, penilaian teknis &amp; tracking penerbitan KKPRL &rarr;</span>
+            <strong>SI-KRISTAL Sistem Informasi Ruang Laut</strong>
+            <span>Pendaftaran, penilaian teknis dan tracking penerbitan KKPRL &rarr;</span>
           </a>
           <a href="https://eseamap.ruanglaut.id/" target="_blank" rel="noopener noreferrer" class="res-link-card">
             <span class="res-tag">GEOPORTAL LAUT</span>
-            <strong>e-Sea Map / Geoportal Ruang Laut</strong>
-            <span>Cek awal kesesuaian koordinat dengan Rencana Zonasi (RZ) &rarr;</span>
+            <strong>e-Sea Map atau Geoportal Ruang Laut</strong>
+            <span>Cek awal kesesuaian koordinat dengan Rencana Zonasi RZ &rarr;</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Bagian 4: Formulir Minat Investasi & Kontak Resmi -->
     <section class="section-contact" id="minat">
-      <div class="container contact-split">
-        <div class="contact-info-panel">
-          <div>
-            <span class="kicker light">Layanan Fasilitasi Investasi</span>
-            <h2>Konsultasi &amp; Penyampaian Minat Investasi</h2>
-            <p>Loka Penataan Ruang Laut Serang memfasilitasi pengecekan awal kesesuaian tata ruang laut (KKPRL), sinkronisasi data lokasi dengan pemrakarsa, serta pendampingan informasi teknis bagi calon investor.</p>
-          </div>
+      <div class="container">
+        <div class="contact-stack">
+          <div class="contact-info-panel">
+            <div class="contact-info-head">
+              <span class="kicker light">Layanan Informasi dan Konsultasi</span>
+              <h2>Loka Penataan Ruang Laut Serang</h2>
+              <p>Direktorat Jenderal Penataan Ruang Laut &mdash; Kementerian Kelautan dan Perikanan. Silakan hubungi kanal layanan berikut atau isi formulir pengajuan di bawah.</p>
+            </div>
 
-          <div class="contact-cards">
-            <a href="mailto:lprlserang@kkp.go.id" class="c-card">
-              <span class="c-label">Email Resmi LPRL Serang</span>
-              <strong>lprlserang@kkp.go.id</strong>
-            </a>
-            <a href="https://wa.me/6281310898655" target="_blank" rel="noopener noreferrer" class="c-card">
-              <span class="c-label">Telepon / WhatsApp Layanan</span>
-              <strong>0813-1089-8655</strong>
-            </a>
-            <a href="https://www.instagram.com/lprlserang/" target="_blank" rel="noopener noreferrer" class="c-card">
-              <span class="c-label">Instagram Resmi</span>
-              <strong>@lprlserang</strong>
-            </a>
-            <div class="c-card">
-              <span class="c-label">Kantor Unit Pelaksana Teknis</span>
-              <strong>LPRL Serang — Jl. Raya Carita KM 4,5, Labuan, Pandeglang</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-form-panel">
-          <h3>Formulir Penyampaian Minat Investasi</h3>
-          <p class="form-note">Lengkapi data di bawah ini untuk meneruskan minat investasi atau permohonan konsultasi lokasi langsung ke email <strong>lprlserang@kkp.go.id</strong> atau WhatsApp layanan.</p>
-          <form id="interestForm">
-            <div class="f-group">
-              <label for="fNama">Nama Lengkap / PIC</label>
-              <input type="text" id="fNama" required placeholder="Masukkan nama lengkap Anda">
-            </div>
-            <div class="f-group">
-              <label for="fInstansi">Perusahaan / Instansi</label>
-              <input type="text" id="fInstansi" required placeholder="Nama perusahaan atau lembaga">
-            </div>
-            <div class="f-row">
-              <div class="f-group">
-                <label for="fTelp">No. WhatsApp / Telepon</label>
-                <input type="tel" id="fTelp" required placeholder="0812-xxxx-xxxx">
+            <div class="contact-cards">
+              <div class="c-card">
+                <span class="c-label">Wilayah Kerja</span>
+                <strong>7 Provinsi Banten, DKI Jakarta, Jabar, Jateng, Jatim, Kalbar, Kaltim</strong>
               </div>
-              <div class="f-group">
-                <label for="fEmail">Email Kontak</label>
-                <input type="email" id="fEmail" required placeholder="nama@perusahaan.com">
+              <div class="c-card">
+                <span class="c-label">Alamat Kantor</span>
+                <strong>Jl. Raya Carita KM. 4,5, Desa Sukarame, Kec. Carita, Kab. Pandeglang, Banten</strong>
+              </div>
+              <div class="c-card">
+                <span class="c-label">Email Layanan</span>
+                <strong>lprlserang@kkp.go.id</strong>
+              </div>
+              <div class="c-card">
+                <span class="c-label">Jam Pelayanan</span>
+                <strong>Senin sampai Jumat, Pukul 08.00 sampai 16.00 WIB</strong>
               </div>
             </div>
-            <div class="f-group">
-              <label for="fLokasi">Lokasi Profil Investasi yang Diminati</label>
-              <select id="fLokasi">
-                <option value="Konsultasi Umum Investasi Ruang Laut">Konsultasi Umum Investasi Ruang Laut</option>
-              </select>
+          </div>
+
+          <div class="contact-form-panel">
+            <div class="form-panel-head">
+              <span class="kicker">Formulir Pengajuan Resmi</span>
+              <h3>Ajukan Minat Investasi dan Permohonan Data</h3>
+              <p class="form-note">Lengkapi formulir di bawah ini untuk menyampaikan minat investasi pemanfaatan ruang laut, konsultasi kesesuaian Rencana Zonasi RZ, atau permohonan data katalog.</p>
             </div>
-            <div class="f-group">
-              <label for="fPesan">Rencana Kegiatan &amp; Kebutuhan Informasi</label>
-              <textarea id="fPesan" rows="3" required placeholder="Jelaskan perkiraan kebutuhan ruang laut/darat, jenis investasi, atau agenda diskusi..."></textarea>
-            </div>
-            <div class="f-buttons">
-              <button type="submit" class="btn-email-submit">Kirim ke Email (lprlserang@kkp.go.id)</button>
-              <button type="button" id="btnWaSubmit" class="btn-wa-submit">Kirim via WhatsApp</button>
-            </div>
-            <p class="form-status" id="formStatus"></p>
-          </form>
+
+            <form id="minatForm">
+              <div class="f-row">
+                <div class="f-group">
+                  <label for="fNama">Nama Lengkap atau PIC *</label>
+                  <input type="text" id="fNama" required placeholder="Contoh: Budi Santoso">
+                </div>
+                <div class="f-group">
+                  <label for="fInstansi">Nama Perusahaan atau Instansi *</label>
+                  <input type="text" id="fInstansi" required placeholder="Contoh: PT Bahari Nusantara">
+                </div>
+              </div>
+
+              <div class="f-row">
+                <div class="f-group">
+                  <label for="fEmail">Alamat Email *</label>
+                  <input type="email" id="fEmail" required placeholder="nama@perusahaan.co.id">
+                </div>
+                <div class="f-group">
+                  <label for="fWa">Nomor Telepon atau WhatsApp *</label>
+                  <input type="tel" id="fWa" required placeholder="0812xxxxxxxx">
+                </div>
+              </div>
+
+              <div class="f-row">
+                <div class="f-group">
+                  <label for="fProfil">Profil Lokasi atau Sektor Diminati *</label>
+                  <select id="fProfil" required>
+                    <option value="">-- Pilih Profil Lokasi atau Sektor --</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label for="fJenis">Jenis Permohonan *</label>
+                  <select id="fJenis" required>
+                    <option value="Konsultasi Kesesuaian Ruang Laut KKPRL">Konsultasi Kesesuaian Ruang Laut KKPRL</option>
+                    <option value="Minat Investasi Lokasi Katalog">Minat Investasi Lokasi Katalog</option>
+                    <option value="Permohonan Data dan Peta Rencana Zonasi">Permohonan Data dan Peta Rencana Zonasi</option>
+                    <option value="Fasilitasi Kemitraan atau Pendampingan Teknis">Fasilitasi Kemitraan atau Pendampingan Teknis</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="f-group">
+                <label for="fPesan">Uraian Rencana Kegiatan atau Kebutuhan Data *</label>
+                <textarea id="fPesan" rows="4" required placeholder="Tuliskan rencana luas pemanfaatan ruang laut, titik koordinat jika ada, atau detail data profil yang dibutuhkan..."></textarea>
+              </div>
+
+              <div class="f-buttons">
+                <button type="submit" class="btn-email-submit">Kirim Pengajuan via Email Resmi</button>
+                <button type="button" id="btnWaSubmit" class="btn-wa-submit">Kirim dan Konsultasi via WhatsApp</button>
+              </div>
+              <p class="form-status" id="formStatus"></p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       HALAMAN KHUSUS SEKTOR (TERPISAH DARI TAMPILAN UTAMA)
-       ===================================================================== -->
-  <section class="sector-page-view" id="sectorPageView" hidden>
-    <div class="sector-page-banner">
+  <section id="sectorPageView" class="sector-page-view view-fade" style="display:none;">
+    <div class="sector-page-banner" id="sectorPageBanner">
       <div class="container">
         <div class="sector-page-nav">
-          <button type="button" id="backToHomeBtn" class="btn-back-home">&larr; Kembali ke Beranda</button>
-          <div class="sector-switcher-pills" id="sectorSwitcherPills">
-            <button type="button" data-sektor="Wisata Bahari">Wisata Bahari</button>
-            <button type="button" data-sektor="Kawasan Industri">Kawasan Industri</button>
-            <button type="button" data-sektor="Industri Perikanan">Industri Perikanan</button>
-            <button type="button" data-sektor="Kepelabuhanan">Kepelabuhanan</button>
-            <button type="button" data-sektor="Energi & Migas">Energi &amp; Migas</button>
-          </div>
+          <button type="button" class="btn-back-home" id="btnBackHome">&larr; Kembali ke Beranda</button>
+          <div class="sector-switcher-pills" id="sectorSwitcherPills"></div>
         </div>
-
-        <span class="kicker light" id="spKicker">DIREKTORI SEKTOR INVESTASI</span>
-        <h1 id="spTitle">Sektor Wisata Bahari</h1>
-        <p id="spDesc">Klik salah satu nama lokasi atau pemrakarsa di bawah untuk membuka katalog bergambar serta rincian teknis kesesuaian ruang laut.</p>
+        <h1 id="sectorPageTitle">Nama Sektor</h1>
+        <p id="sectorPageDesc">Deskripsi sektor pemanfaatan ruang laut.</p>
       </div>
     </div>
 
     <div class="container sector-page-body">
       <div class="sp-toolbar">
-        <div class="sp-count" id="spCount">Menampilkan 10 lokasi</div>
-        <input type="search" id="spSearchInput" placeholder="Cari nama lokasi, perusahaan, atau provinsi...">
+        <span class="sp-count" id="sectorPageCount">Menampilkan profil lokasi</span>
+        <input type="search" id="sectorPageSearch" placeholder="Cari nama lokasi atau provinsi di sektor ini...">
       </div>
 
-      <div class="simple-name-list" id="simpleNameList"></div>
+      <div class="simple-name-list" id="sectorSimpleList"></div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-flex">
       <div class="footer-left">
-        <div class="footer-logo-pill">
-          <img src="https://lh3.googleusercontent.com/d/1KVc0QvTcyZSgX1CPuRFHMCIm3MJ-sdH9" alt="Logo KKP" onerror="this.style.display='none'">
-          <img src="https://lh3.googleusercontent.com/d/1-7xNcKn7pXIKCV8b7eW835m1pMr-dZp6" alt="Logo DJPRL" onerror="this.style.display='none'">
-        </div>
-        <div>
-          <strong>Loka Penataan Ruang Laut Serang</strong>
-          <p>Direktorat Jenderal Penataan Ruang Laut — Kementerian Kelautan dan Perikanan</p>
-        </div>
+        <strong>Loka Penataan Ruang Laut Serang</strong>
+        <p>Direktorat Jenderal Penataan Ruang Laut &bull; Kementerian Kelautan dan Perikanan</p>
       </div>
       <div class="footer-right">
-        <span class="motto-text">Laut Tertata, Investasi Berkelanjutan</span>
-        <p>&copy; 2026 Katalog Profil Pemanfaatan Ruang Laut Untuk Investasi</p>
+        <span class="motto-text">Ekonomi Biru untuk Laut Sehat, Indonesia Sejahtera</span>
+        <p>&copy; 2026 LPRL Serang &bull; Katalog Profil Pemanfaatan Ruang Laut</p>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL KATALOG LENGKAP & FOTO LOKASI -->
-  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup Katalog">&times;</button>
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup">&times;</button>
 
       <div class="modal-hero-banner">
-        <img id="modalBannerImg" src="" alt="Foto Lokasi Investasi">
+        <img id="modalImg" src="" alt="Foto Lokasi Profil">
         <div class="modal-banner-caption">
-          <span class="m-badge" id="modalBadge">PROFIL 01 • BANTEN</span>
-          <h2 id="modalTitle">Judul Profil Investasi</h2>
-          <p id="modalLoc">Lokasi Administratif</p>
+          <span class="m-badge" id="modalBadge">PROFIL 01 &bull; PROVINSI</span>
+          <h2 id="modalTitle">Judul Profil Lokasi</h2>
+          <p id="modalSubtitle">Lokasi Administratif</p>
         </div>
       </div>
 
       <div class="modal-body-grid">
         <div class="modal-specs">
-          <h3>Katalog Informasi Utama &amp; Kesesuaian Zonasi</h3>
+          <h3>Katalog Informasi Utama dan Kesesuaian Zonasi</h3>
           <div class="spec-list">
             <div class="spec-row">
-              <span>Nama Pemrakarsa / Pengelola</span>
-              <strong id="modalPemrakarsa">-</strong>
+              <span>Nama Pemrakarsa atau Pengelola</span>
+              <strong id="mPemrakarsa">-</strong>
             </div>
             <div class="spec-row">
-              <span>Ragam / Sektor Pemanfaatan</span>
-              <strong id="modalSektor">-</strong>
+              <span>Ragam atau Sektor Pemanfaatan</span>
+              <strong id="mSektor">-</strong>
             </div>
             <div class="spec-row">
-              <span>Luas Area (Ruang Laut / Darat)</span>
-              <strong id="modalLuas">-</strong>
+              <span>Luas Area Ruang Laut atau Darat</span>
+              <strong id="mLuas">-</strong>
             </div>
             <div class="spec-row">
-              <span>Estimasi Nilai / Kelayakan Investasi</span>
-              <strong id="modalNilai">-</strong>
+              <span>Estimasi Nilai atau Kelayakan Investasi</span>
+              <strong id="mNilai">-</strong>
             </div>
             <div class="spec-row full-span">
-              <span>Kesesuaian Zonasi (Perda/RZ) &amp; Status KKPRL</span>
-              <strong id="modalZonasi">-</strong>
+              <span>Kesesuaian Zonasi Perda atau RZ dan Status KKPRL</span>
+              <strong id="mZonasi">-</strong>
             </div>
             <div class="spec-row full-span">
-              <span>Koordinat Geografis (WGS84)</span>
-              <strong id="modalCoord">-</strong>
+              <span>Koordinat Geografis WGS84</span>
+              <strong id="mKoordinat">-</strong>
             </div>
           </div>
 
           <div class="modal-desc-box">
-            <h4>Kegiatan Pemanfaatan &amp; Peluang Kemitraan</h4>
-            <p id="modalDesc">-</p>
-          </div>
-
-          <div class="modal-cta-bar">
-            <button type="button" id="modalInvestBtn" class="btn-modal-invest">Ajukan Minat Investasi Lokasi Ini</button>
-            <a id="modalGmapsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-gmaps">Buka di Google Maps</a>
+            <h4>Kegiatan Pemanfaatan dan Peluang Kemitraan</h4>
+            <p id="mDeskripsi">-</p>
           </div>
         </div>
 
         <div class="modal-map-col">
-          <h4>Citra Satelit Lokasi (e-Sea Map)</h4>
+          <div class="modal-map-header">
+            <h4>Peta Lokasi dan Overlay Rencana Zonasi RZ</h4>
+            <span class="modal-rz-pill" id="modalRzStatusPill">Memuat overlay RZ...</span>
+          </div>
+
           <div id="modalMiniMap"></div>
-          <p class="modal-map-note">Tampilan citra satelit resolusi tinggi memudahkan identifikasi garis pantai, daratan, dan posisi pulau kecil.</p>
+          <p class="modal-map-note" id="modalMapNote">Koordinat dan keterangan zonasi lokasi.</p>
+
+          <div class="modal-cta-bar">
+            <button type="button" class="btn-modal-invest" id="btnModalAjukan">Ajukan KKPRL dan Data Lokasi Ini</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-gmaps" id="btnModalGmaps">Buka di Google Maps</a>
+          </div>
         </div>
       </div>
     </div>
