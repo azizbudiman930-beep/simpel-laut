@@ -1685,7 +1685,7 @@ section {
   margin-bottom: 4px;
 }
 
-/* MODAL KATALOG DETAIL + PETA */
+/* MODAL KATALOG DETAIL + PETA (1 KOLOM PENUH: INFO DI ATAS, PETA & TOMBOL DI BAWAH) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1787,15 +1787,18 @@ section {
 }
 
 .modal-body-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1.15fr;
-  gap: 28px;
-  padding: 26px 32px 30px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 26px 32px 32px;
+}
+
+.modal-specs {
+  width: 100%;
 }
 
 .modal-specs h3 {
-  font-size: 18.5px;
+  font-size: 19px;
   font-weight: 800;
   color: var(--ocean-deep);
   margin-bottom: 14px;
@@ -1803,7 +1806,7 @@ section {
 
 .spec-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -1854,8 +1857,10 @@ section {
 }
 
 .modal-map-col {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  padding-top: 4px;
 }
 
 .modal-map-header {
@@ -1884,10 +1889,11 @@ section {
 
 #modalMiniMap {
   width: 100%;
-  height: 360px;
+  height: 310px;
+  min-height: 280px;
   border-radius: 14px;
   border: 1.5px solid var(--border-light);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   z-index: 1;
 }
 
@@ -1895,20 +1901,21 @@ section {
   font-size: 13px;
   color: var(--text-muted);
   line-height: 1.5;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .modal-cta-bar {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
 }
 
 .btn-modal-invest {
   background: var(--ocean-bright);
   color: var(--white);
   border: none;
-  padding: 14px 16px;
+  padding: 14px 18px;
   border-radius: 11px;
   font-size: 14.5px;
   font-weight: 800;
@@ -1925,7 +1932,7 @@ section {
   background: var(--ocean-tint);
   color: var(--ocean-primary);
   border: 1.5px solid var(--border-light);
-  padding: 14px 16px;
+  padding: 14px 18px;
   border-radius: 11px;
   font-size: 14.5px;
   font-weight: 800;
@@ -2013,12 +2020,16 @@ section {
 
 @media (max-width: 980px) {
   .modal-body-grid {
-    grid-template-columns: 1fr;
     padding: 20px;
   }
 
   .modal-hero-banner {
     height: 260px;
+  }
+
+  #modalMiniMap {
+    height: 260px;
+    min-height: 240px;
   }
 }
 
@@ -2092,5 +2103,291 @@ section {
 
   .footer-right {
     text-align: left;
+  }
+}
+
+/* =========================================================================
+   KARTU DETAIL KHUSUS PER PROFIL (DINAMIS SESUAI DATA ASLI)
+   ========================================================================= */
+.rich-profile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rich-card {
+  background: #f8fafc;
+  border: 1.5px solid var(--border-light);
+  border-radius: 13px;
+  padding: 15px 17px;
+  box-shadow: 0 2px 8px rgba(3, 105, 161, 0.05);
+}
+
+.rich-card.highlight {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: #7dd3fc;
+}
+
+.rich-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.rich-card-head h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ocean-deep);
+  margin: 0;
+}
+
+.rich-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--ocean-deep);
+  color: var(--white);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.rich-tag.amber { background: #d97706; }
+.rich-tag.teal { background: #0f766e; }
+.rich-tag.sky { background: #0284c7; }
+
+.rich-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.rich-kv-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rich-kv {
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.rich-kv.span-2 {
+  grid-column: span 2;
+}
+
+.rich-kv span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ocean-bright);
+  margin-bottom: 3px;
+}
+
+.rich-kv strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.rich-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.rich-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 13.3px;
+  color: var(--text-body);
+  line-height: 1.48;
+}
+
+.rich-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ocean-bright);
+}
+
+.rich-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rich-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ocean-deep);
+  background: var(--white);
+  border: 1px solid #bae6fd;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.rich-chip.accent {
+  background: var(--ocean-primary);
+  color: var(--white);
+  border-color: var(--ocean-primary);
+}
+
+.rich-island-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.rich-island-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.rich-island-code {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--ocean-bright);
+  color: var(--white);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.rich-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.rich-pillar {
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid var(--ocean-bright);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.rich-pillar.teal { border-top-color: #0d9488; }
+.rich-pillar.amber { border-top-color: #d97706; }
+.rich-pillar.violet { border-top-color: #7c3aed; }
+
+.rich-pillar h5 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ocean-deep);
+  margin: 0 0 6px;
+}
+
+.rich-flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rich-flow-node {
+  background: var(--white);
+  border: 1.5px solid #7dd3fc;
+  color: var(--ocean-deep);
+  font-size: 11.8px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.rich-flow-arrow {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ocean-bright);
+}
+
+.rich-metric-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rich-bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.rich-bar-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rich-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ocean-bright);
+}
+
+.rich-bar-fill.green { background: #10b981; }
+.rich-bar-fill.amber { background: #f59e0b; }
+
+@media (max-width: 640px) {
+  .rich-kv-grid,
+  .rich-kv-grid.cols-3,
+  .rich-island-grid,
+  .rich-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rich-kv.span-2 {
+    grid-column: span 1;
+  }
+}
+
+.rich-profile-stack.layout-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.rich-profile-stack.layout-split > .rich-card {
+  height: 100%;
+}
+
+.rich-profile-stack.layout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .rich-profile-stack.layout-split {
+    grid-template-columns: 1fr;
   }
 }

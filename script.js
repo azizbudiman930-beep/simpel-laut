@@ -1095,14 +1095,711 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6. MODAL DETAIL KATALOG + PETA MINI
+  // 6A. TEMPLATE KHUSUS PER PROFIL & PENENTUAN TATA LETAK OTOMATIS
+  // =========================================================================
+  const richProfileLayouts = {
+    '01': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Ringkasan Proyek &amp; Daya Tarik</h4>
+            <span class="rich-tag sky">Bagian 1/3</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Subjek</span><strong>PT Legon Pari Mustika</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pariwisata</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Darat</span><strong>870 Ha</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Laut</span><strong>10,17 Ha</strong></div>
+            <div class="rich-kv"><span>Total Kebutuhan Investasi</span><strong>Rp 109 Miliar</strong></div>
+            <div class="rich-kv"><span>Realisasi Investasi</span><strong>Rp 40 Miliar</strong></div>
+            <div class="rich-kv span-2"><span>Arah Pengembangan</span><strong>Kawasan wisata pesisir, dengan hotel dan resort bintang 4 ke atas.</strong></div>
+          </div>
+          <div class="rich-chips" style="margin-top:10px;">
+            <span class="rich-chip accent">View Sunset / Sunrise</span>
+            <span class="rich-chip accent">Pantai Pasir Putih</span>
+            <span class="rich-chip accent">Tebing Pesisir</span>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Sar-Pras, Ekosistem &amp; Oseanografi</h4>
+            <span class="rich-tag teal">Bagian 2/3</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Sar-Pras &amp; Kondisi Eksisting</h5>
+              <ul class="rich-list">
+                <li>Jalan akses roda 2</li>
+                <li>Air bersih sumur (rencana tampungan air)</li>
+                <li>Listrik PLN (rencana solar panel)</li>
+                <li>Internet Starlink (rencana pembangunan BTS)</li>
+                <li>Belum ada bangunan wisata dari pengelola; warung, homestay, dan gazebo dikelola masyarakat berdasarkan perjanjian</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Ekosistem &amp; Oseanografi</h5>
+              <ul class="rich-list">
+                <li>Tidak ditemukan terumbu karang, lamun, dan mangrove</li>
+                <li>Kedalaman: surut &lt; 1 m; pasang &plusmn; 6 m</li>
+                <li>Substrat: pasir putih/sedimentasi dan karang/batu</li>
+                <li>Kecerahan: &plusmn; 3 m</li>
+                <li>Kondisi air tercatat bebas limbah</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Kebutuhan Pengembangan &amp; Status Perizinan</h4>
+            <span class="rich-tag amber">Bagian 3/3</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar amber">
+              <h5>Kebutuhan Pengembangan</h5>
+              <ul class="rich-list">
+                <li>Peningkatan aksesibilitas</li>
+                <li>Penguatan listrik dan telekomunikasi</li>
+                <li>Penyediaan air baku</li>
+                <li>Pengembangan fasilitas dan kawasan</li>
+                <li>Pengolahan limbah</li>
+              </ul>
+            </div>
+            <div class="rich-pillar">
+              <h5>Status Perizinan</h5>
+              <ul class="rich-list">
+                <li>KKPRL sudah terbit untuk 4 lokasi</li>
+                <li>Dokumen lingkungan: AMDAL dan SPPL</li>
+                <li>Izin usaha dalam proses</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '02': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Daftar 8 Pulau Kecil (Banten)</h4>
+            <span class="rich-tag sky">Profil 1/1</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">2A</span> Pulau Lima</div>
+            <div class="rich-island-item"><span class="rich-island-code">2B</span> Pulau Sangiang</div>
+            <div class="rich-island-item"><span class="rich-island-code">2C</span> Pulau Panjang</div>
+            <div class="rich-island-item"><span class="rich-island-code">2D</span> Pulau Tunda</div>
+            <div class="rich-island-item"><span class="rich-island-code">2E</span> Pulau Liwungan</div>
+            <div class="rich-island-item"><span class="rich-island-code">2F</span> Pulau Umang</div>
+            <div class="rich-island-item"><span class="rich-island-code">2G</span> Pulau Merak Kecil</div>
+            <div class="rich-island-item"><span class="rich-island-code">2H</span> Pulau Merak Besar</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>7 Peluang Investasi Wisata Bahari</h4>
+            <span class="rich-tag teal">Terbuka Kemitraan</span>
+          </div>
+          <ul class="rich-list">
+            <li>Fasilitas Wisata Bahari</li>
+            <li>Wisata Selam dan Snorkeling</li>
+            <li>Marina dan transportasi wisata bahari</li>
+            <li>Penginapan dan amenitas</li>
+            <li>Restoran dan Kuliner Pesisir</li>
+            <li>Wisata berbasis masyarakat</li>
+            <li>Ekowisata</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '03': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Ekowisata Mangrove Setapuk</h4>
+            <span class="rich-tag sky">Kalimantan Barat</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Subjek</span><strong>Kelompok Peduli Mangrove Surya Perdana Mandiri</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Perikanan Tangkap; Zona Pengelolaan Ekosistem Pesisir</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Darat</span><strong>1,63 Ha</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Laut</span><strong>4,58 Ha (slide 1) / 4,8 Ha (slide 3)</strong></div>
+            <div class="rich-kv"><span>Kebutuhan Investasi</span><strong>Rp 5 Miliar</strong></div>
+            <div class="rich-kv"><span>Realisasi / Aset Terkini</span><strong>Rp 750 Juta</strong></div>
+            <div class="rich-kv span-2"><span>Arah Pengembangan</span><strong>Kawasan Ekowisata Mangrove</strong></div>
+          </div>
+          <div class="rich-chips" style="margin-top:10px;">
+            <span class="rich-chip accent">View Sunset / Sunrise</span>
+            <span class="rich-chip accent">Mangrove</span>
+            <span class="rich-chip accent">Muara Sungai</span>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Sar-Pras, Ekosistem &amp; Oseanografi</h4>
+            <span class="rich-tag teal">Kondisi Eksisting</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Sar-Pras &amp; Kondisi Fasilitas</h5>
+              <ul class="rich-list">
+                <li>Akses sebagian paving/aspal dan sebagian tanah</li>
+                <li>Belum ada jaringan PDAM dan sumur bor</li>
+                <li>Belum ada jaringan listrik</li>
+                <li>Sinyal seluler kuat namun belum ada WiFi</li>
+                <li>Gapura rusak ringan; track kayu rusak ringan&ndash;berat; gazebo, jembatan wisata, menara, dan pondok rusak berat</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Ekosistem &amp; Oseanografi</h5>
+              <ul class="rich-list">
+                <li>Mangrove kondisi baik (Rhizophora sp., Avicennia sp.)</li>
+                <li>Kedalaman: surut &lt; 1 m; pasang 5 m</li>
+                <li>Substrat: lumpur halus dan pekat</li>
+                <li>Kecerahan: &plusmn; 0,5 m (keruh)</li>
+                <li>Ditemukan sampah plastik pesisir</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Kegiatan Potensial, Kebutuhan &amp; Perizinan</h4>
+            <span class="rich-tag amber">Tindak Lanjut</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar amber">
+              <h5>Kegiatan Potensial &amp; Kebutuhan</h5>
+              <ul class="rich-list">
+                <li>Kegiatan: ekowisata mangrove, wisata edukasi, dan wisata memancing</li>
+                <li>Perbaikan jalur tracking dan jembatan</li>
+                <li>Pengadaan listrik dan penguatan jaringan telekomunikasi</li>
+                <li>Penyediaan air bersih serta pengolahan limbah</li>
+              </ul>
+            </div>
+            <div class="rich-pillar">
+              <h5>Status Perizinan &amp; Dukungan</h5>
+              <ul class="rich-list">
+                <li>Belum ada KKPRL</li>
+                <li>Dukungan pemerintah berupa akses jalan, bibit mangrove, dan jalur tracking</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '04': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>CV Sinka Island Park</h4>
+            <span class="rich-tag sky">Kalimantan Barat</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Subjek</span><strong>CV Sinka Island Park</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Perikanan Tangkap (wisata diperbolehkan bersyarat)</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Darat</span><strong>19,23 Ha</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Laut</span><strong>6,05 Ha existing + 0,84 Ha potensial</strong></div>
+            <div class="rich-kv"><span>Kebutuhan / Realisasi</span><strong>Rp 5 M / ~Rp 22,5 M</strong></div>
+            <div class="rich-kv"><span>OPEX</span><strong>~Rp 2 M/tahun</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Sar-Pras, Ekosistem &amp; Oseanografi</h4>
+            <span class="rich-tag teal">Kondisi Eksisting</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Sar-Pras &amp; Kondisi Fasilitas</h5>
+              <ul class="rich-list">
+                <li>Akses aspal yang dapat dilalui roda 4</li>
+                <li>Air dari mata air gunung; tersedia gardu PLN; sinyal seluler kuat</li>
+                <li>Area pantai dan kebun binatang operasional</li>
+                <li>Hotel dan restoran kurang terawat</li>
+                <li>Dermaga wisata dan gazebo rusak berat</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Ekosistem &amp; Oseanografi</h5>
+              <ul class="rich-list">
+                <li>Tidak ditemukan ekosistem mangrove, lamun, dan terumbu karang</li>
+                <li>Kedalaman: surut &lt; 1 m; pasang 3 m</li>
+                <li>Substrat: pasir berlumpur</li>
+                <li>Kecerahan: &plusmn; 0,8 m (keruh)</li>
+                <li>Hanya sedikit sampah kiriman</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Kegiatan Potensial, Kebutuhan &amp; Perizinan</h4>
+            <span class="rich-tag amber">Tindak Lanjut</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar amber">
+              <h5>Kegiatan &amp; Kebutuhan Pengembangan</h5>
+              <ul class="rich-list">
+                <li>Kegiatan potensial: wisata pantai, dermaga wisata, dan resort</li>
+                <li>Kebutuhan: gazebo, dermaga wisata, fasilitas pendukung wisata pantai pasir, pengaman pantai, dll.</li>
+              </ul>
+            </div>
+            <div class="rich-pillar">
+              <h5>Status Perizinan &amp; Dukungan</h5>
+              <ul class="rich-list">
+                <li>Belum ada KKPRL (proses penyusunan proposal)</li>
+                <li>Dukungan pemerintah berupa Izin Penangkaran Satwa Kementerian Kehutanan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '05': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Kawasan Industri Ketapang (PSN)</h4>
+            <span class="rich-tag sky">Kalimantan Barat &bull; 1/3</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp ~18,4 T</strong></div>
+            <div class="rich-kv"><span>Realisasi Terkini</span><strong>Rp ~15,8 T</strong></div>
+            <div class="rich-kv"><span>OPEX</span><strong>Rp ~95 M/tahun</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Pemrakarsa / Subjek</span><strong>PT Ketapang Bangun Sarana</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Laut, Zona Perikanan Tangkap, Zona Pariwisata</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Laut</span><strong>1.062,12 Ha</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Darat</span><strong>9.601,94 Ha</strong></div>
+            <div class="rich-kv span-2"><span>Status Proyek</span><strong>Proyek Strategis Nasional (Permenko Perekonomian No. 16 Tahun 2025, Halaman 10 No. Proyek 88) &amp; Pintu masuk logistik ekspor-impor</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Infrastruktur, Tenant, Ekosistem &amp; Oseanografi</h4>
+            <span class="rich-tag teal">Kalimantan Barat &bull; 2/3</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Infrastruktur &amp; Tenant</h5>
+              <ul class="rich-list">
+                <li>3 jetty operasional, 2 jetty selesai dibangun (uji coba sandar kapal), 11 jetty dalam perencanaan</li>
+                <li>Jalan beton heavy duty dan jalan pengerasan siap dilalui truk dan kontainer</li>
+                <li>Listrik PLN &amp; air kapasitas besar (sumber air hujan dan kolam penampungan)</li>
+                <li>IPAL area darat ada; IPAL laut dalam tahap rencana</li>
+                <li>Tenant beroperasi: TUKS, Smelter Alumina</li>
+                <li>Tenant dalam pembangunan: PLTU, Industri Soda Kaustik, Pabrik Aluminium</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Ekosistem &amp; Oseanografi</h5>
+              <ul class="rich-list">
+                <li>Tidak ditemukan mangrove, lamun, terumbu karang</li>
+                <li>Kedalaman: surut &lt; 10 m; pasang 13 m</li>
+                <li>Substrat: pasir berlumpur</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Peluang Tenant Baru &amp; Status Perizinan</h4>
+            <span class="rich-tag amber">Kalimantan Barat &bull; 3/3</span>
+          </div>
+          <div class="rich-chips" style="margin-bottom:12px;">
+            <span class="rich-chip">Industri Woodchip</span>
+            <span class="rich-chip">CPO</span>
+            <span class="rich-chip">Manufaktur Pipa/Pompa Baja</span>
+            <span class="rich-chip">Logam Non-Ferous (Kuarsa, Silikon, Timbal, Seng)</span>
+            <span class="rich-chip">Aneka Industri</span>
+            <span class="rich-chip">Energi Hijau</span>
+            <span class="rich-chip">Advanced Equipment</span>
+            <span class="rich-chip">IKM</span>
+          </div>
+          <ul class="rich-list">
+            <li>Terbit 3 KKPRL dan penguasaan lahan darat</li>
+            <li>SK Gubernur Kalbar (2014) &amp; SK Kelayakan Lingkungan Hidup Kawasan Industri (2025)</li>
+            <li>Izin TUKS: Izin Pembangunan (2024) &amp; Izin Operasional Tersus (2025)</li>
+            <li>Izin Kawasan: Perluasan Izin Usaha Kawasan Industri (2026)</li>
+            <li>Proyek Strategis Nasional</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '19': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Budidaya Udang Terintegrasi</h4>
+            <span class="rich-tag sky">Kalimantan Timur &bull; 1/2</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 843,05 M</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 697,30 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>7 tahun 11 bulan</strong></div>
+            <div class="rich-kv"><span>WACC</span><strong>1,070%</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>1,673%</strong></div>
+            <div class="rich-kv"><span>Struktur Pendanaan</span><strong>70% Pinjaman, 30% Ekuitas</strong></div>
+          </div>
+          <div class="rich-pillar-grid" style="margin-top:12px;">
+            <div class="rich-pillar">
+              <h5>Area Budidaya Udang</h5>
+              <ul class="rich-list">
+                <li>Kec. Muara Jawa &amp; Kec. Samboja, Kab. Kutai Kartanegara</li>
+                <li>Luas: 251,75 ha (Status: Milik Masyarakat)</li>
+                <li>Harga lahan: Rp 30.000&ndash;150.000/m&sup2;</li>
+                <li>Komponen: Pembenihan, Pembesaran, Pengolahan, Cold Storage</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Kawasan Peruntukan Industri / KPI Kariangau</h5>
+              <ul class="rich-list">
+                <li>Kec. Balikpapan Barat, Kota Balikpapan</li>
+                <li>Luas: 5 ha (Status: Milik Masyarakat)</li>
+                <li>Harga lahan: Rp 1,5&ndash;2 juta/m&sup2;</li>
+                <li>Komponen: Produksi, Pengolahan, Gudang, Cold Storage, Utilitas, Akses &amp; Logistik</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Infrastruktur, Skema Investasi &amp; Keunggulan</h4>
+            <span class="rich-tag teal">Kalimantan Timur &bull; 2/2</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Infrastruktur Pendukung</h5>
+              <ul class="rich-list">
+                <li>Air baku Sungai Wain 4 km (262 L/dtk) &amp; Waduk Samboja 30&ndash;40 km (200 L/dtk)</li>
+                <li>Kebutuhan air: Pengolahan/Cold Storage 60 m&sup3;/hari; Budidaya 20.000 m&sup3;/ha (air laut)</li>
+                <li>Listrik PLTGU Senipah (117 MW) &amp; PLTU Teluk Balikpapan (2 &times; 110 MW)</li>
+                <li>Kebutuhan listrik: Industri 1 MW; Budidaya 0,15 MW</li>
+                <li>Telekomunikasi: tersedia jaringan fiber optik</li>
+              </ul>
+            </div>
+            <div class="rich-pillar amber">
+              <h5>Skema &amp; Aksesibilitas</h5>
+              <ul class="rich-list">
+                <li>Investor mendanai proyek berdasarkan Masterplan (Hatchery, Grow Out, Pengolahan &amp; Cold Storage di KPI Kariangau) dengan dukungan Pemda</li>
+                <li>Dari BPPK Balikpapan ke lokasi &plusmn;86 km (darat)</li>
+                <li>Pelabuhan Kaltim Kariangau Terminal 3,7 km (laut)</li>
+                <li>Bandara Sepinggan 24,9 km (udara)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '20': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Daftar 7 Destinasi Wisata Bahari</h4>
+            <span class="rich-tag sky">Kalimantan Timur</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Kepulauan Derawan (Kab. Berau)</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> TWA Pulau Sangalaki (Kab. Berau)</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Pulau Miang (Kab. Kutai Timur)</div>
+            <div class="rich-island-item"><span class="rich-island-code">4</span> Pangempang Coral Reef (Muara Badak, Kutai Kartanegara)</div>
+            <div class="rich-island-item"><span class="rich-island-code">5</span> Pulau Segajah (Kab. Berau / Bontang)</div>
+            <div class="rich-island-item"><span class="rich-island-code">6</span> Pantai Ambalat (Samboja, Kutai Kartanegara)</div>
+            <div class="rich-island-item"><span class="rich-island-code">7</span> Pantai Nipah-Nipah (Penajam Paser Utara)</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Kegiatan Utama per Destinasi</h4>
+            <span class="rich-tag teal">Wisata Bahari</span>
+          </div>
+          <ul class="rich-list">
+            <li><strong>Kepulauan Derawan:</strong> Diving, snorkeling, melihat penyu, dan hiu paus</li>
+            <li><strong>TWA Pulau Sangalaki:</strong> Pengamatan pari manta dan penyu hijau bertelur</li>
+            <li><strong>Pulau Miang:</strong> Snorkeling, diving, dan melihat hiu paus</li>
+            <li><strong>Pangempang Coral Reef:</strong> Menyelam melihat terumbu karang</li>
+            <li><strong>Pulau Segajah:</strong> Snorkeling dan wisata pulau pasir timbul</li>
+            <li><strong>Pantai Ambalat:</strong> Bersantai di bawah pohon pinus dan glamping</li>
+            <li><strong>Pantai Nipah-Nipah:</strong> Menikmati pemandangan teluk dekat wilayah IKN</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '21': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Potensi Minyak dan Gas Bumi Kalimantan Timur</h4>
+            <span class="rich-tag sky">Kalimantan Timur &bull; 1/1</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>1. Wilayah Kerja (WK) Mahakam</h5>
+              <ul class="rich-list">
+                <li>Dikelola PT Pertamina Hulu Mahakam (PHM)</li>
+                <li>Lapangan utama: Handil, Bekapai, Tunu, Tambora, Peciko, Sisi Nubi, dan South Mahakam (termasuk pengembangan Lapangan Jumelai)</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>2. Wilayah Kerja (WK) Sanga Sanga</h5>
+              <ul class="rich-list">
+                <li>Dikelola PT Pertamina Hulu Sanga Sanga (PHSS)</li>
+                <li>Mencakup lapangan produktif antara lain Lapangan Mutiara dan sekitarnya di Kutai Kartanegara</li>
+              </ul>
+            </div>
+            <div class="rich-pillar amber">
+              <h5>3. WK East Kalimantan &amp; Attaka</h5>
+              <ul class="rich-list">
+                <li>Dikelola PT Pertamina Hulu Kalimantan Timur (PHKT)</li>
+                <li>Area lepas pantai (offshore) serta pengembangan baru seperti Lapangan Sejadi</li>
+              </ul>
+            </div>
+            <div class="rich-pillar violet">
+              <h5>4. Lapangan Karamba</h5>
+              <ul class="rich-list">
+                <li>WK Wain PC, dioperasikan PT ISOG</li>
+                <li>Bersinergi dengan infrastruktur PHKT untuk menyuplai gas ke Kilang Unit V Balikpapan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>5. Temuan dan Blok Baru (2026)</h4>
+            <span class="rich-tag amber">SKK Migas</span>
+          </div>
+          <ul class="rich-list">
+            <li>Penemuan cadangan migas baru di Blok Giga dan Blok Gula</li>
+            <li>Temuan 13 sumur minyak baru di kawasan transmigrasi Samboja, Kutai Kartanegara, yang dikerjasamakan dengan SKK Migas</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '31': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Informasi Proyek KBN Marunda</h4>
+            <span class="rich-tag sky">DKI Jakarta</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>Lahan Saleable</span><strong>215 Ha</strong></div>
+            <div class="rich-kv"><span>Non Saleable</span><strong>130 Ha</strong></div>
+            <div class="rich-kv"><span>Status Perencanaan</span><strong>RPJPN, RPJMN &amp; RIPIN</strong></div>
+          </div>
+          <div class="rich-kv" style="margin-top:10px;">
+            <span>Zonasi Ruang Laut</span>
+            <strong>Zona Industri; Zona Pelabuhan Laut</strong>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Arah Pengembangan dan Peluang</h4>
+            <span class="rich-tag teal">4 Pilar</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Infrastruktur &amp; Industri</h5>
+              <ul class="rich-list">
+                <li>Pengembangan jaringan tol laut</li>
+                <li>Giant Sea Wall</li>
+                <li>Optimalisasi kawasan pelabuhan umum &amp; khusus</li>
+                <li>Reklamasi untuk kawasan industri</li>
+              </ul>
+            </div>
+            <div class="rich-pillar amber">
+              <h5>Permukiman &amp; Sosial</h5>
+              <ul class="rich-list">
+                <li>Penataan kampung pesisir</li>
+                <li>Tower rusunawa pesisir</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Ekonomi Pesisir &amp; Pariwisata</h5>
+              <ul class="rich-list">
+                <li>Pengembangan ekowisata</li>
+                <li>Pemberdayaan UMKM</li>
+              </ul>
+            </div>
+            <div class="rich-pillar violet">
+              <h5>Lingkungan &amp; Mitigasi Bencana</h5>
+              <ul class="rich-list">
+                <li>Tanggul pengaman pantai</li>
+                <li>Pompa dan pintu air</li>
+                <li>IPAL terpadu</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '32': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Rencana Luas Kluster 1 (3.100 Ha)</h4>
+            <span class="rich-tag sky">Jawa Tengah</span>
+          </div>
+          <div class="rich-metric-bar">
+            <div class="rich-bar-row">
+              <span>Kavling Industri</span>
+              <div class="rich-bar-track"><div class="rich-bar-fill" style="width:56.31%;"></div></div>
+              <span>56,31%</span>
+            </div>
+            <div class="rich-bar-row">
+              <span>RTH</span>
+              <div class="rich-bar-track"><div class="rich-bar-fill green" style="width:18.71%;"></div></div>
+              <span>18,71%</span>
+            </div>
+            <div class="rich-bar-row">
+              <span>Jalan &ndash; Saluran</span>
+              <div class="rich-bar-track"><div class="rich-bar-fill amber" style="width:11.65%;"></div></div>
+              <span>11,65%</span>
+            </div>
+          </div>
+          <div class="rich-kv" style="margin-top:10px;">
+            <span>Zonasi Ruang Laut</span>
+            <strong>Zona Pelabuhan Perikanan, Zona Pariwisata, Zona Pengelolaan Ekosistem Pesisir, Zona Perikanan Tangkap</strong>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Arah Pengembangan &amp; Konektivitas</h4>
+            <span class="rich-tag teal">Terpadu</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Sektor Industri</h5>
+              <ul class="rich-list">
+                <li>Logam dasar, kimia/farmasi, makanan, tekstil, furnitur, elektronik, otomotif, pergudangan</li>
+              </ul>
+            </div>
+            <div class="rich-pillar amber">
+              <h5>Logistik &amp; Fasilitas</h5>
+              <ul class="rich-list">
+                <li>Dry port, stasiun, pelabuhan, jaringan jalan primer&ndash;sekunder</li>
+                <li>Utilitas, pengolahan air &amp; limbah, drainase, fasilitas publik, pendidikan, perumahan</li>
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <span class="pz-label">Konsep Rantai Konektivitas Kawasan</span>
+            <div class="rich-flow-strip">
+              <span class="rich-flow-node">Tenant Industri</span>
+              <span class="rich-flow-arrow">&rarr;</span>
+              <span class="rich-flow-node">Jaringan Jalan</span>
+              <span class="rich-flow-arrow">&rarr;</span>
+              <span class="rich-flow-node">Dry Port / Stasiun</span>
+              <span class="rich-flow-arrow">&rarr;</span>
+              <span class="rich-flow-node">Pelabuhan / Distribusi</span>
+              <span class="rich-flow-arrow">&rarr;</span>
+              <span class="rich-flow-node">Pasar &amp; Rantai Pasok</span>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '33': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Kinerja Kawasan &amp; Tenant KIW</h4>
+            <span class="rich-tag sky">Jawa Tengah</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>Rencana Luas</span><strong>660 Ha (3 Area)</strong></div>
+            <div class="rich-kv"><span>Tenant KIW</span><strong>116 Perusahaan</strong></div>
+            <div class="rich-kv"><span>Tenant Aktif</span><strong>88 Perusahaan</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Area Terjual</span><strong>147 Plot</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Industri, Fasilitas Umum, Perikanan Tangkap, Pariwisata</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>10 Jenis Industri di Kawasan</h4>
+            <span class="rich-tag teal">Koridor Semarang&ndash;Kendal</span>
+          </div>
+          <div class="rich-chips">
+            <span class="rich-chip">Garment, Printing &amp; Embroidery</span>
+            <span class="rich-chip">Warehouses, Distribution &amp; Expedition</span>
+            <span class="rich-chip">Wood Processing &amp; Furniture</span>
+            <span class="rich-chip">Food &amp; Cold Storage</span>
+            <span class="rich-chip">Plastic, Foam &amp; Cardboard</span>
+            <span class="rich-chip">Steel/Metal Processing &amp; Brass</span>
+            <span class="rich-chip">Washing &amp; Dyeing</span>
+            <span class="rich-chip">Construction Material</span>
+            <span class="rich-chip">Chemical Material Processing</span>
+            <span class="rich-chip">Electricity Component</span>
+          </div>
+          <ul class="rich-list" style="margin-top:12px;">
+            <li>Lokasi strategis pada koridor Semarang&ndash;Kendal</li>
+            <li>Ekosistem tenant beragam dengan dukungan utilitas industri dan layanan operasional kawasan</li>
+            <li>Komitmen pengelolaan lingkungan dan tata kelola kawasan</li>
+          </ul>
+        </div>
+      `
+    }
+  };
+
+  function resolveRichProfileConfig(item) {
+    if (!item || !item.no) return null;
+    const tpl = richProfileLayouts[item.no];
+    if (!tpl || !tpl.html) return null;
+    const layoutClass = tpl.layout === 'split' ? 'layout-split' : 'layout-stack';
+    return {
+      layout: tpl.layout || 'stack',
+      html: `<div class="rich-profile-stack ${layoutClass}">${tpl.html}</div>`
+    };
+  }
+
+  // =========================================================================
+  // 6B. MODAL DETAIL PROFIL
   // =========================================================================
   const detailModal = document.getElementById('detailModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalRzStatusPill = document.getElementById('modalRzStatusPill');
+  let modalOpenToken = 0;
   let modalMap = null;
   let modalMarkersLayer = null;
-  let modalOpenToken = 0;
 
   function openDetailModal(no) {
     const item = profilesData.find((p) => p.no === no);
@@ -1135,7 +1832,29 @@ document.addEventListener('DOMContentLoaded', () => {
     setText('mLuas', item.luas);
     setText('mNilai', item.nilai);
     setText('mZonasi', item.zonasi);
-    setText('mDeskripsi', item.deskripsi);
+
+    const specListEl = detailModal.querySelector('.spec-list');
+    const descBoxEl = detailModal.querySelector('.modal-desc-box');
+    const customContainerId = 'richProfileContainer';
+    let customContainer = document.getElementById(customContainerId);
+
+    const richConfig = resolveRichProfileConfig(item);
+    if (richConfig) {
+      if (specListEl) specListEl.style.display = 'none';
+      if (descBoxEl) descBoxEl.style.display = 'none';
+      if (!customContainer) {
+        customContainer = document.createElement('div');
+        customContainer.id = customContainerId;
+        detailModal.querySelector('.modal-specs')?.appendChild(customContainer);
+      }
+      customContainer.innerHTML = richConfig.html;
+      customContainer.style.display = 'block';
+    } else {
+      if (specListEl) specListEl.style.display = 'grid';
+      if (descBoxEl) descBoxEl.style.display = 'block';
+      if (customContainer) customContainer.style.display = 'none';
+      setText('mDeskripsi', item.deskripsi);
+    }
 
     const coordRow = document.getElementById('mKoordinat')?.closest('.spec-row');
     if (coordRow) coordRow.style.display = 'none';
