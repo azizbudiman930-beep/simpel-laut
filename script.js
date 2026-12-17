@@ -23,6 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
+  function hasMultipleLocations(item) {
+    return Boolean(item && Array.isArray(item.subPoints) && item.subPoints.length > 0);
+  }
+
+  function formatSingleCoord(lat, lng) {
+    return `${Number(lat).toFixed(6)}, ${Number(lng).toFixed(6)}`;
+  }
+
   // =========================================================================
   // 1. TOGGLE NAVIGASI MOBILE
   // =========================================================================
@@ -118,8 +126,36 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Perikanan & Garam';
   }
 
+  function buildDriveSources(driveId, sektorCard) {
+    const fb = fallbackImages[sektorCard] || fallbackImages['Wisata Bahari'];
+    if (!driveId) return [fb];
+    return [
+      `https://lh3.googleusercontent.com/d/${driveId}`,
+      `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
+      `https://drive.google.com/uc?export=view&id=${driveId}`,
+      fb
+    ];
+  }
+
+  function applyImageSources(imgEl, sources) {
+    if (!imgEl || !Array.isArray(sources) || sources.length === 0) return;
+    imgEl.setAttribute('referrerpolicy', 'no-referrer');
+    let index = 0;
+
+    function loadNext() {
+      if (index >= sources.length) return;
+      const src = sources[index++];
+      imgEl.onerror = () => {
+        loadNext();
+      };
+      imgEl.src = src;
+    }
+
+    loadNext();
+  }
+
   // =========================================================================
-  // 3. DATABASE PROFIL INVESTASI (01-33)
+  // 3. DATABASE PROFIL INVESTASI (01-33) — DIPETAKAN SESUAI NAMA FILE
   // =========================================================================
   const rawProfiles = [
     {
@@ -129,15 +165,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Desa Sawarna dan Desa Sawarna Timur (Kec. Bayah); Desa Cilograng dan Desa Cireundeu (Kec. Cilograng), Kabupaten Lebak, Banten',
       sektorRaw: 'Wisata Bahari',
       ringkasanKawasan: 'Desa Sawarna, Desa Sawarna Timur, Desa Cilograng, Desa Cireundeu',
+      mainPointName: 'A. Desa Sawarna',
       pemrakarsa: 'PT Legon Pari Mustika',
       luas: 'Ruang laut 10,17 Ha | Ruang darat 870 Ha',
       nilai: 'Kebutuhan investasi Rp 109 M; realisasi Rp 40 M; KKPRL terbit untuk 4 lokasi; AMDAL dan SPPL; izin usaha dalam proses',
       zonasi: 'Zona Pariwisata',
       lat: -6.977952,
       lng: 106.298097,
-      coordText: 'A. Desa Sawarna (-6.977952, 106.298097); B. Desa Sawarna Timur (-6.994954, 106.355026); C. Desa Cilograng (-6.990778, 106.363533); D. Desa Cireundeu (-6.989202, 106.382724).',
       gmapsQuery: 'Pantai Legon Pari Sawarna',
-      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85',
+      driveId: '17e-xU-9kOsyr7Cbpoo_O-cEIizx6U7TU', // 01-sawarna.jpg
       deskripsi: 'Kawasan wisata pesisir dengan hotel dan resort bintang 4 ke atas. Daya tarik: view sunset atau sunrise, pantai pasir putih, tebing pesisir. Belum ada bangunan wisata oleh pengelola; warung, homestay, dan gazebo dibangun masyarakat berdasarkan perjanjian. Akses jalan roda 2; air sumur; listrik PLN; internet Starlink. Tidak ditemukan terumbu karang, lamun, dan mangrove. Kedalaman surut <1 m, pasang ±6 m; kecerahan ±3 m. Kebutuhan: aksesibilitas, listrik dan telekomunikasi, air baku, fasilitas kawasan, pengolahan limbah. Catatan: nama pemrakarsa sejalan dengan Pantai Legon Pari di Desa Sawarna (bersama Pulo Manuk dan Karang Bokor).',
       subPoints: [
         { name: 'B. Desa Sawarna Timur', lat: -6.994954, lng: 106.355026, note: 'Pantai Sawarna' },
@@ -152,15 +188,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Delapan pulau kecil di perairan Banten: 2A Pulau Lima (Teluk Banten), 2B Pulau Sangiang (Selat Sunda), 2C Pulau Panjang (Teluk Banten), 2D Pulau Tunda (Kec. Tirtayasa, Kab. Serang), 2E Pulau Liwungan (Kab. Pandeglang), 2F Pulau Umang, 2G Pulau Merak Kecil, 2H Pulau Merak Besar',
       sektorRaw: 'Wisata Bahari',
       ringkasanKawasan: 'Pulau Lima, Pulau Sangiang, Pulau Panjang, Pulau Tunda, Pulau Liwungan, Pulau Umang, Pulau Merak Kecil, Pulau Merak Besar',
+      mainPointName: 'A. Pulau Lima Teluk Banten',
       pemrakarsa: 'Tidak dicantumkan (katalog web: LPRL Serang / mitra wisata bahari)',
       luas: 'Tidak dicantumkan (P. Tunda ±289,79 ha; P. Sangiang ±700 ha)',
       nilai: 'Tidak dicantumkan; terbuka untuk kemitraan dan investasi wisata bahari',
       zonasi: 'Tidak dicantumkan di buku (katalog web: Zona Pariwisata & Pemanfaatan Umum)',
       lat: -6.001096,
       lng: 106.155087,
-      coordText: 'A. Pulau Lima Teluk Banten (-6.001096, 106.155087); B. Pulau Sangiang (-5.953682, 105.849605); C. Pulau Panjang (-5.926513, 106.152330); D. Pulau Tunda (-5.813472, 106.284578); E. Pulau Liwungan (-6.490846, 105.722278); F. Pulau Umang (-6.642694, 105.581527); G. Pulau Merak Kecil (-5.941896, 105.997494); H. Pulau Merak Besar (-5.933561, 105.989826).',
       gmapsQuery: 'Pulau Tunda Serang Banten',
-      image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85',
+      driveId: '1VxxTrVqTbKiIKOZ6WfvW3wa5pupPxMoQ', // 02-pulau-kecil-banten.jpg
       deskripsi: 'Peluang investasi: fasilitas wisata bahari; wisata selam dan snorkeling; marina dan transportasi wisata bahari; penginapan dan amenitas; restoran dan kuliner pesisir; wisata berbasis masyarakat; ekowisata. Rincian: 2A Pulau Lima (daya dukung wisata studi IPB ~116 orang/hari); 2B Pulau Sangiang (~700 ha, cagar alam); 2C Pulau Panjang (daya dukung wisata studi IPB ~283 orang/hari); 2D Pulau Tunda (~289,79 ha, DITJEN KP3K 2017); 2E Pulau Liwungan (area penelitian terumbu karang); 2F Pulau Umang (cottage & resor menghadap laut); 2G Pulau Merak Kecil; 2H Pulau Merak Besar.',
       subPoints: [
         { name: 'B. Pulau Sangiang', lat: -5.953682, lng: 105.849605, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
@@ -184,8 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Perikanan Tangkap; Zona Pengelolaan Ekosistem Pesisir',
       lat: 0.982667,
       lng: 108.979287,
-      coordText: '0.982667, 108.979287',
       gmapsQuery: 'Ekowisata Mangrove Setapuk Singkawang',
+      driveId: '1U448UF6mJerS53AhwOcAdECo8gvNnPkf', // 03-mangrove-setapuk.jpg
       deskripsi: 'Kawasan ekowisata mangrove (Rhizophora sp., Avicennia sp., kondisi baik). Gapura rusak ringan; track kayu rusak ringan–berat; gazebo, jembatan, menara, pondok rusak berat. Belum ada air dan listrik; sinyal seluler kuat. Kebutuhan: perbaikan tracking dan jembatan, listrik dan telekomunikasi, air bersih, pengolahan limbah. Kegiatan: ekowisata mangrove, wisata edukasi, wisata memancing. Dukungan pemerintah: akses jalan, bibit mangrove, jalur tracking.'
     },
     {
@@ -200,8 +236,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Perikanan Tangkap (wisata diperbolehkan bersyarat)',
       lat: 0.867222,
       lng: 108.9186112,
-      coordText: '0.867222, 108.9186112',
       gmapsQuery: 'Sinka Island Park Singkawang',
+      driveId: '1eA7LBkPy_nNUuYE3gsUl2DGq2slhdJk0', // 04-sinka-island.jpg
       deskripsi: 'Wisata pantai dan resort. Aspal roda 4; mata air gunung; gardu PLN; sinyal kuat. Area pantai dan kebun binatang operasional; hotel dan restoran kurang terawat; dermaga wisata dan gazebo rusak berat. Kebutuhan: gazebo, dermaga wisata, fasilitas pantai pasir, pengaman pantai. Lokasi di Teluk Karang/Ma\'jantuh / Teluk Makjantu (~8 km selatan kota, ~3 km dari tol Pontianak–Singkawang).'
     },
     {
@@ -216,8 +252,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Laut; Zona Perikanan Tangkap; Zona Pariwisata',
       lat: -2.2322,
       lng: 110.0917,
-      coordText: '-2.2322, 110.0917',
       gmapsQuery: 'Kawasan Industri Ketapang',
+      driveId: '1Ti9JMb4TfXg8RSjGZRHAPGGd-dXEvAN4', // 05-ki-ketapang.jpg
       deskripsi: 'PSN (Permenko Perekonomian No. 16/2025, No. 88), pintu logistik ekspor-impor. 3 jetty operasional, 2 selesai, 11 direncanakan. Tenant beroperasi: TUKS, smelter alumina; dalam pembangunan: PLTU, industri soda kaustik, pabrik aluminium. Peluang tenant baru: woodchip, CPO, pipa/pompa baja, logam non-ferous, energi hijau, advanced equipment, IKM.'
     },
     {
@@ -232,8 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pariwisata',
       lat: -8.383636,
       lng: 112.424236,
-      coordText: '-8.383636, 112.424236',
       gmapsQuery: 'Pantai Ngliyep Malang',
+      driveId: '1X8CTM3ZpBIjZ2X9-eOepU5tu7Vhi94s4', // 06-pantai-ngliyep.jpg
       deskripsi: 'Wisata pantai dan adventure; sunset/sunrise, pantai pasir putih, wisata budaya. Aspal roda 4, air tanah, listrik tersedia, sinyal lemah (perlu BTS). Gazebo, resort, camping ground operasional. Mangrove padat (Rhizophora, Avicennia). Kebutuhan: pengembangan kawasan, penguasaan lahan darat. Kajian kelayakan investasi sedang disusun; jarak ±62–65 km dari pusat Kota Malang.'
     },
     {
@@ -248,8 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Industri dan Perikanan Budidaya (sesuai katalog web)',
       lat: -7.640221,
       lng: 112.821524,
-      coordText: '-7.640221, 112.821524',
       gmapsQuery: 'PIER Pasuruan',
+      driveId: '1A6N55xYtqyhJ97eMEnkokIDJPuiMeldh', // 07-udang-pasuruan.jpg
       deskripsi: 'Konsep nol limbah: udang beku 960 ton dan kitosan 90,6 ton per tahun. Dekat Tanjung Perak dan Juanda (±50 menit). Pasar ekspor: AS, Jepang, Uni Eropa, Tiongkok, ASEAN.'
     },
     {
@@ -264,8 +300,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Laut',
       lat: -8.20042,
       lng: 114.382146,
-      coordText: '-8.200420, 114.382146',
       gmapsQuery: 'Boom Marina Banyuwangi',
+      driveId: '1CBSfLEqltxS_wuqP7vIpGfcwlXYNNTjf', // 08-boom-marina-resort.jpg
       deskripsi: 'Destinasi wisata terpadu: marina (pelabuhan dan klub yacht), resort marina, dan zona komersial seperti toko suvenir; kawasan pantai luas dekat Pulau Bali.'
     },
     {
@@ -280,8 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -8.212216,
       lng: 114.383362,
-      coordText: '-8.212216, 114.383362',
       gmapsQuery: 'Boom Marina Banyuwangi',
+      driveId: '1K94SPRRVQ7vjTAACqZHhZ28EZ_5_lfh4', // 09-boom-marina-themepark.jpg
       deskripsi: 'Taman rekreasi diminati wisatawan, terutama anak-anak dan remaja; destinasi wisata terpadu.'
     },
     {
@@ -296,8 +332,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Laut',
       lat: -8.2060778,
       lng: 114.3816917,
-      coordText: '-8.2060778, 114.3816917',
       gmapsQuery: 'Boom Marina Banyuwangi',
+      driveId: '1w6KN-y7szQrfGsqzU-uCMFDC5CypgzHa', // 10-boom-marina-ecopark.jpg
       deskripsi: 'Ekowisata diminati wisatawan pencinta alam terbuka; lokasi unik di pulau yang dikelilingi laut.'
     },
     {
@@ -312,8 +348,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -8.21017,
       lng: 114.383805,
-      coordText: '-8.21017, 114.383805',
       gmapsQuery: 'Boom Marina Banyuwangi',
+      driveId: '1yazJBQ-t3aJ1NRGt6JXuPzWVnWpOfqrB', // 11-boom-marina-hotel.jpg
       deskripsi: 'Akses langsung ke pantai dan pemandangan laut dari kamar; kunjungan wisatawan ke Banyuwangi terus meningkat.'
     },
     {
@@ -328,8 +364,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Laut; Zona Pelabuhan Perikanan',
       lat: -7.736017,
       lng: 113.214528,
-      coordText: '-7.736017, 113.214528',
       gmapsQuery: 'Pelabuhan Probolinggo',
+      driveId: '1sf_LAGRvcqwIGujUDnO-Faey1xyfLJmy', // 12-pelabuhan-probolinggo.jpg
       deskripsi: 'Gerbang hinterland pertanian, perikanan, industri, Indonesia Timur; penyangga Tanjung Perak yang penuh dan sedimentasi. Terlindung (gelombang maks. 1,5 m), alur hingga -20 mLWS, terhubung tol dan kereta.'
     },
     {
@@ -344,8 +380,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -7.729372,
       lng: 113.226967,
-      coordText: '-7.729372, 113.226967',
       gmapsQuery: 'Pelabuhan Probolinggo',
+      driveId: '1gs31TBZdsdjYZbUUMvfMob24cLLI3egY', // 13-lng-probolinggo.jpg
       deskripsi: 'Jatim defisit gas mulai 2028, pasokan turun tajam 2030. Permintaan Jember–Probolinggo–Banyuwangi ±156 MMSCFD. Pasokan LNG prioritas Bontang, Tangguh, Masela; distribusi pipa PGN/Pertagas atau iso-container.'
     },
     {
@@ -360,8 +396,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Perikanan Budidaya (menurut peta sebaran)',
       lat: -6.865275,
       lng: 112.324108,
-      coordText: '-6.865275, 112.324108',
       gmapsQuery: 'Tambak Kendangsemangkon Lamongan',
+      driveId: '1-FE0uy6GUdEoJuSaXitAj7LufzP7IvJh', // 14-tambak-lamongan.jpg
       deskripsi: 'Produksi 17.047 ton (2022), tertinggi di Jawa Timur; ekspor ke AS, Jepang, Belgia.'
     },
     {
@@ -376,8 +412,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Perikanan Tangkap',
       lat: -8.376592,
       lng: 113.476958,
-      coordText: '-8.376592, 113.476958',
       gmapsQuery: 'PPP Pantai Puger Jember',
+      driveId: '19FYz-jHDiiimSjr3KYuz1grmK2ymlDOL', // 15a-ppp-puger.jpg
       deskripsi: 'Peluang untuk handling dan packing.'
     },
     {
@@ -392,8 +428,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Perikanan',
       lat: -8.442413,
       lng: 114.344928,
-      coordText: '-8.442413, 114.344928',
       gmapsQuery: 'PPP Pantai Muncar Banyuwangi',
+      driveId: '1RXzASViGl6SL-hgMrIq8qXLLFzCag0go', // 15b-ppp-muncar.jpg
       deskripsi: 'Lima peluang usaha dengan skema sewa.'
     },
     {
@@ -408,8 +444,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Perikanan',
       lat: -8.596983,
       lng: 114.223658,
-      coordText: '-8.596983, 114.223658',
       gmapsQuery: 'IPP Pantai Grajagan Banyuwangi',
+      driveId: '1ciDDjjUDPsU_6K6N2H1Ykw7YebzWoeXv', // 15c-ipp-grajagan.jpg
       deskripsi: 'Peluang SPBN subsidi.'
     },
     {
@@ -424,8 +460,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Perikanan',
       lat: -6.884469,
       lng: 112.457361,
-      coordText: '-6.884469, 112.457361',
       gmapsQuery: 'IPP Pantai Pancer Banyuwangi',
+      driveId: '1ziKfGM0fyL8Gelelt2Nj8v7GrQI8DRfs', // 15d-ipp-pancer.jpg
       deskripsi: 'Tiga peluang usaha dengan skema sewa.'
     },
     {
@@ -440,8 +476,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Perikanan',
       lat: -7.728489,
       lng: 113.224659,
-      coordText: '-7.728489, 113.224659',
       gmapsQuery: 'PPP Pantai Mayangan Probolinggo',
+      driveId: '1M5nLRRExpnR9K7WUNlhs5dR-cizth-EU', // 15e-ppp-mayangan.jpg
       deskripsi: 'Tiga peluang dengan skema sewa lahan.'
     },
     {
@@ -456,8 +492,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Perikanan',
       lat: -7.707583,
       lng: 113.526278,
-      coordText: '-7.707583, 113.526278',
       gmapsQuery: 'IPP Pantai Paiton Probolinggo',
+      driveId: '14wvNc_lJp1NSCfneE1_XjLalW2moiUH0', // 15f-ipp-paiton.jpg
       deskripsi: 'Docking di sisi utara TPI baru, dekat rencana bongkar muat.'
     },
     {
@@ -472,8 +508,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Laut',
       lat: -7.098814,
       lng: 112.591617,
-      coordText: '-7.098814, 112.591617',
       gmapsQuery: 'JIIPE Gresik',
+      driveId: '15VYdXogdWTlxsoRJ_GTxblLi2JbwB4-B', // 16-kek-gresik.jpg
       deskripsi: 'Kawasan industri, pelabuhan, dan energi terbarukan terintegrasi dalam satu tata ruang darat–laut.'
     },
     {
@@ -488,8 +524,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Perikanan Tangkap',
       lat: -6.865544,
       lng: 112.416908,
-      coordText: '-6.865544, 112.416908',
       gmapsQuery: 'Kawasan Industri i-Sentra Lamongan',
+      driveId: '19RMbTn-V2tM8ZXeLBmH9j_BZVXbvM0kS', // 17-ki-isentra.jpg
       deskripsi: 'Area perluasan berada di perairan Laut Jawa depan kawasan; causeway menghubungkan kawasan industri darat dengan zona pelabuhan.'
     },
     {
@@ -504,8 +540,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Pelabuhan Laut',
       lat: -7.31668,
       lng: 112.689237,
-      coordText: '-7.31668, 112.689237',
       gmapsQuery: 'Wiraraja Industrial Estate Bangkalan',
+      driveId: '1TlW7EOSJ2ggKSgcjefKLan_-QmzWByYM', // 18-wiraraja-bangkalan.jpg
       deskripsi: 'Batas area reklamasi berbatasan dengan alur pelayaran kapal.'
     },
     {
@@ -515,14 +551,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Kec. Muara Jawa dan Kec. Samboja, Kab. Kutai Kartanegara; KPI Kariangau, Kec. Balikpapan Barat, Kota Balikpapan, Kalimantan Timur',
       sektorRaw: 'Industri Perikanan',
       ringkasanKawasan: 'Kec. Muara Jawa, Kec. Samboja, KPI Kariangau',
+      mainPointName: '1. Kec. Muara Jawa',
       pemrakarsa: 'Investor (Masterplan; dukungan infrastruktur dan perizinan Pemda)',
       luas: 'Budidaya udang 251,75 ha (lahan masyarakat Rp 30.000–150.000/m²); KPI Kariangau 5 ha (lahan masyarakat Rp 1,5–2 juta/m²)',
       nilai: 'CAPEX Rp 843,05 M; NPV Rp 697,30 M; payback 7 th 11 bln; pendanaan 70% pinjaman, 30% ekuitas (WACC 1,070% & IRR 1,673% sesuai tertulis, perlu dicek)',
       zonasi: 'Tidak dicantumkan',
       lat: -0.866347,
       lng: 117.260678,
-      coordText: '1. Kec. Muara Jawa : -0.866347, 117.260678. 2. Kec Samboja : -1.128336, 117.030792 3. KPi Kariangau : -1.186533, 116.785764',
       gmapsQuery: 'KPI Kariangau Balikpapan',
+      driveId: '16Hidx58yO7lh1l_fmQQ2rn57ip9bxGJZ', // 19-udang-kukar.jpg
       deskripsi: 'Budidaya terpadu: pembenihan, pembesaran, pengolahan, cold storage. Dari BPPK Balikpapan ke lokasi ±86 km; Pelabuhan Kaltim Kariangau Terminal 3,7 km; Bandara Sepinggan 24,9 km. Air baku Sungai Wain (262 L/dtk) dan Waduk Samboja (200 L/dtk). Listrik PLTGU Senipah 117 MW dan PLTU Teluk Balikpapan 2×110 MW. Ada jaringan fiber optik.',
       subPoints: [
         { name: '2. Kec Samboja', lat: -1.128336, lng: 117.030792, note: 'Budidaya Udang Terintegrasi' },
@@ -536,14 +573,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: '1. Kepulauan Derawan (Kab. Berau), 2. TWA Pulau Sangalaki (Kab. Berau), 3. Pulau Miang (Kab. Kutai Timur), 4. Pangempang Coral Reef (Muara Badak, Kutai Kartanegara), 5. Pulau Segajah (Kab. Berau / Bontang), 6. Pantai Ambalat (Samboja, Kutai Kartanegara), 7. Pantai Nipah-Nipah (Penajam Paser Utara)',
       sektorRaw: 'Wisata Bahari',
       ringkasanKawasan: 'Pulau Derawan, Pulau Sangalaki, Pulau Miang, Pangempang Muara Badak, Pulau Segajah, Pantai Ambalat, Pantai Nipah-Nipah',
+      mainPointName: '1. Kepulauan Derawan',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Tidak dicantumkan di buku (7 destinasi wisata bahari)',
       nilai: 'Tidak dicantumkan di buku',
       zonasi: 'Tidak dicantumkan di buku',
       lat: 2.284581,
       lng: 118.242561,
-      coordText: '1. Pulau Derawan (2.284581, 118.242561); 2. Pulau Sangalaki (2.085163, 118.400359); 3. Pulau Miang (0.730783, 118.012483); 4. Pangempang Muara Badak (-0.228638, 117.416484); 5. Pulau Segajah (0.151706, 117.558889); 6. Pantai Ambalat Samboja (-1.124886, 117.040972); 7. Pantai Nipah-Nipah (-1.295889, 116.760600).',
       gmapsQuery: 'Kepulauan Derawan Kalimantan Timur',
+      driveId: '1k08JaGuEbk_8b_rgBxasxYPt9zwQOYOs', // 20-wisata-kaltim.jpg
       deskripsi: '1. Kepulauan Derawan (diving, snorkeling, melihat penyu dan hiu paus); 2. TWA Pulau Sangalaki (pengamatan pari manta dan penyu hijau bertelur); 3. Pulau Miang (snorkeling, diving, hiu paus); 4. Pangempang Coral Reef (menyelam melihat terumbu karang); 5. Pulau Segajah (snorkeling dan wisata pulau pasir timbul); 6. Pantai Ambalat (bersantai di bawah pohon pinus dan glamping); 7. Pantai Nipah-Nipah (pemandangan teluk dekat wilayah IKN).',
       subPoints: [
         { name: '2. Pulau Sangalaki', lat: 2.085163, lng: 118.400359, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' },
@@ -561,14 +599,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'WK Mahakam, WK Sanga Sanga, WK East Kalimantan & Attaka, Lapangan Karamba (WK Wain PC), Blok Giga, Blok Gula & Samboja, Kalimantan Timur',
       sektorRaw: 'Migas',
       ringkasanKawasan: 'WK Mahakam, WK Sanga Sanga, WK East Kalimantan & Attaka, Lapangan Karamba, Blok Gula & Samboja',
+      mainPointName: '1. WK Mahakam',
       pemrakarsa: 'PT Pertamina Hulu Mahakam (PHM), PT Pertamina Hulu Sanga Sanga (PHSS), PT Pertamina Hulu Kalimantan Timur (PHKT), PT ISOG & SKK Migas',
       luas: 'Wilayah kerja berupa area (bukan titik)',
       nilai: 'Operasional hulu migas & temuan blok/sumur baru (2026)',
       zonasi: 'Tidak dicantumkan',
       lat: -1.255877,
       lng: 116.814251,
-      coordText: '1. WK Mahakam: -1.255877, 116.814251; 2. WK Sanga Sanga: -0.329521, 117.428637; 3. WK East Kalimantan & Attaka: -1.269297, 116.826628; 4. Lapangan Karamba WK Wain PC: -1.224169, 116.670103; 5. Blok Giga: Belum tersedia; 6. Blok Gula & Samboja: -0.9267778, 117.2056944',
       gmapsQuery: 'Balikpapan Kalimantan Timur',
+      driveId: '1I1WynBVyhce_ahqC0SkmCIlMWV66Uoww', // 21-migas-kaltim.jpg
       deskripsi: 'WK Mahakam (PHM): Lapangan Handil, Bekapai, Tunu, Tambora, Peciko, Sisi Nubi, South Mahakam (termasuk pengembangan Jumelai). WK Sanga Sanga (PHSS): antara lain Lapangan Mutiara di Kutai Kartanegara. WK East Kalimantan & Attaka (PHKT): area lepas pantai; pengembangan baru Lapangan Sejadi. Lapangan Karamba (WK Wain PC, PT ISOG): bersinergi dengan infrastruktur PHKT untuk pasokan gas ke Kilang Unit V Balikpapan. Temuan & Blok Baru (2026 bersama SKK Migas): cadangan baru di Blok Giga dan Blok Gula; 13 sumur minyak baru di kawasan transmigrasi Samboja, Kutai Kartanegara.',
       subPoints: [
         { name: '2. WK Sanga Sanga', lat: -0.329521, lng: 117.428637, note: 'Potensi Minyak dan Gas Bumi Kalimantan Timur' },
@@ -589,8 +628,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -6.812211,
       lng: 108.803181,
-      coordText: '-6.812211, 108.803181',
       gmapsQuery: 'Sentra Garam Ambulu Cirebon',
+      driveId: '1RdVKVAjHlRdTnQt_DQegaozY06v5H2fN', // 22-garam-ambulu.jpg
       deskripsi: 'Kawasan produksi garam modern berbasis geomembran dan teknologi tunnel; kantor dan laboratorium mutu; peralatan produksi; kemitraan inti-plasma berbasis BUMP.'
     },
     {
@@ -605,8 +644,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -6.306569,
       lng: 108.356511,
-      coordText: '-6.306569, 108.356511',
       gmapsQuery: 'Pabean Udik Indramayu',
+      driveId: '1uWIp6I9771wCLfh_QNECG-_BSux7bSm3', // 23-galangan-indramayu.jpg
       deskripsi: 'Layanan pembangunan, docking, perbaikan, modifikasi, pengujian, dan sertifikasi kapal; target melayani ±5% kapal di Indramayu. Tahun 2024 produksi perikanan tangkap 167.441 ton dengan 6.074 kapal.'
     },
     {
@@ -616,14 +655,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Pelabuhanratu (Sukabumi); Cisolok; Pameungpeuk (Garut); Pangandaran; Indramayu; Subang; Cirebon, Jawa Barat',
       sektorRaw: 'Industri Perikanan',
       ringkasanKawasan: 'Pelabuhanratu, Cisolok, Pameungpeuk, Pangandaran, Indramayu, Subang, Cirebon',
+      mainPointName: '1. Pelabuhanratu',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -6.989923,
       lng: 106.54323,
-      coordText: '1. Pelabuhanratu (-6.989923, 106.543230); 2. Cisolok (-6.952488, 106.441766); 3. Pameungpeuk (-7.661788, 107.686484); 4. Pangandaran (-7.682213, 108.671891); 5. Indramayu (-6.307343, 108.357077); 6. Subang (-6.243516, 107.903083); 7. Cirebon (-6.733488, 108.582203).',
       gmapsQuery: 'Pelabuhanratu Sukabumi',
+      driveId: '1so6aK3X_R1T0qQLipCEyK6DB-gYfj9Wx', // 24-tangkap-jabar.jpg
       deskripsi: 'Modernisasi kapal dan smart fishing; Pelabuhan perikanan dan TPI; Cold storage dan pembekuan; Industri pengolahan ikan dan ekspor; Distribusi hasil tangkapan digital.',
       subPoints: [
         { name: '2. Cisolok', lat: -6.952488, lng: 106.441766, note: 'Perikanan Tangkap Modern' },
@@ -641,14 +681,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Pantura: Indramayu, Subang, Karawang, Bekasi, Cirebon; Pansela: Sukabumi, Garut, Tasikmalaya, Cianjur, Pangandaran, Jawa Barat',
       sektorRaw: 'Industri Perikanan',
       ringkasanKawasan: 'Indramayu, Subang, Karawang, Bekasi, Cirebon, Sukabumi, Garut, Tasikmalaya, Cianjur, Pangandaran',
+      mainPointName: 'Pantura: Indramayu',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -6.306035,
       lng: 108.294062,
-      coordText: 'Pantura: Indramayu (-6.306035, 108.294062); Subang (-6.268739, 107.681217); Karawang (-6.094073, 107.429464); Bekasi (-6.087701, 107.018406); Cirebon (-6.804645, 108.688413). Pansela: Sukabumi (-7.356641, 106.438047); Garut (-7.599377, 107.633482); Tasikmalaya (-7.787238, 108.161548); Cianjur (-7.433387, 106.811581); Pangandaran (-7.712777, 108.493443)',
       gmapsQuery: 'Indramayu Jawa Barat',
+      driveId: '1akD-6HWzsquRwjvJrp9AC6XbEyJpfvGO', // 25-budidaya-jabar.jpg
       deskripsi: 'Udang vaname intensif; Kerapu, kakap, komoditas bernilai tinggi; Rumput laut; Kerang dan komoditas laut lain; Hatchery; Budidaya berbasis IoT dan AI.',
       subPoints: [
         { name: 'Subang', lat: -6.268739, lng: 107.681217, note: 'Budidaya Laut dan Tambak Modern' },
@@ -669,21 +710,22 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Indramayu; Subang; Karawang; Cirebon; Sukabumi; Pangandaran, Jawa Barat',
       sektorRaw: 'Industri Perikanan',
       ringkasanKawasan: 'Indramayu, Subang, Karawang, Cirebon, Sukabumi, Pangandaran',
+      mainPointName: 'Indramayu',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -6.318258,
       lng: 108.326027,
-      coordText: 'indramayu (-6.318258, 108.326027), subang (-6.226526, 107.652838). karawang (-6.176795, 107.539331), cirebon (-6.752872, 108.591029), sukabumi (-7.029098, 106.544304), pangandaran (-7.690529, 108.663933)',
       gmapsQuery: 'Cirebon Jawa Barat',
+      driveId: '19XWlD9_UCalyH7iS9s2aMf3O1rUufAHa', // 26-pengolahan-jabar.jpg
       deskripsi: 'Pengalengan ikan; Fillet dan ikan beku; Pengolahan udang dan cumi; Tepung dan minyak ikan; Kolagen, gelatin, bioteknologi kelautan; Pakan ikan dan udang.',
       subPoints: [
-        { name: 'subang', lat: -6.226526, lng: 107.652838, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
-        { name: 'karawang', lat: -6.176795, lng: 107.539331, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
-        { name: 'cirebon', lat: -6.752872, lng: 108.591029, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
-        { name: 'sukabumi', lat: -7.029098, lng: 106.544304, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
-        { name: 'pangandaran', lat: -7.690529, lng: 108.663933, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' }
+        { name: 'Subang', lat: -6.226526, lng: 107.652838, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'Karawang', lat: -6.176795, lng: 107.539331, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'Cirebon', lat: -6.752872, lng: 108.591029, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'Sukabumi', lat: -7.029098, lng: 106.544304, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'Pangandaran', lat: -7.690529, lng: 108.663933, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' }
       ]
     },
     {
@@ -693,14 +735,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Indramayu; Cirebon; Karawang, Jawa Barat',
       sektorRaw: 'Industri Garam',
       ringkasanKawasan: 'Indramayu, Cirebon, Karawang',
+      mainPointName: '1. Indramayu',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -6.483763,
       lng: 108.529891,
-      coordText: '1. Indramayu (-6.483763, 108.529891); 2. Cirebon (-6.803138, 108.667953); 3. Karawang (-6.186538, 107.584609).',
       gmapsQuery: 'Karawang Jawa Barat',
+      driveId: '1ntC_CrYm-gPhx0gXurBCRoYbzNgxH6NO', // 27-garam-industri-jabar.jpg
       deskripsi: 'Revitalisasi lahan garam; Teknologi geomembran; Pabrik pemurnian garam; Garam industri untuk pangan, farmasi, manufaktur.',
       subPoints: [
         { name: '2. Cirebon', lat: -6.803138, lng: 108.667953, note: 'Garam Industri' },
@@ -714,14 +757,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Pangandaran; Batu Karas; Palabuhanratu; Ujung Genteng; Ciletuh; Rancabuaya; Pesisir selatan Cianjur, Jawa Barat',
       sektorRaw: 'Wisata Bahari',
       ringkasanKawasan: 'Pangandaran, Batu Karas, Palabuhanratu, Ujung Genteng, Ciletuh, Rancabuaya, Pesisir selatan Cianjur',
+      mainPointName: '1. Pangandaran',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -7.691963,
       lng: 108.663578,
-      coordText: '1. Pangandaran (-7.691963, 108.663578); 2. Batukaras (-7.737558, 108.497589); 3. Palabuhanratu (-6.984275, 106.542303); 4. Ujung Genteng (-7.378781, 106.407675); 5. Ciletuh (-7.182413, 106.461703); 6. Rancabuaya (-7.527802, 107.477898); 7. Cianjur (-7.460468, 107.129351).',
       gmapsQuery: 'Pangandaran Jawa Barat',
+      driveId: '10e9sRYwZgcp1Wsc7X54we1HY6L8vsBeJ', // 28-wisata-jabar.jpg
       deskripsi: 'Resort dan hotel ekowisata; Marina dan wisata kapal; Selam dan snorkeling; Surfing dan olahraga air; Wisata konservasi mangrove; Wisata bahari terpadu ekonomi masyarakat.',
       subPoints: [
         { name: '2. Batukaras', lat: -7.737558, lng: 108.497589, note: 'Wisata Bahari Jawa Barat' },
@@ -739,19 +783,20 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Perairan selatan Sukabumi, Garut, Tasikmalaya, Pangandaran; Perairan utara Jawa Barat',
       sektorRaw: 'Energi',
       ringkasanKawasan: 'Sukabumi, Garut, Tasikmalaya, Pangandaran, Perairan utara Jawa Barat',
+      mainPointName: '1. Perairan Selatan Sukabumi',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -7.425947,
       lng: 106.687664,
-      coordText: '1. Peairan Selatan Sukambumi : -7.425947, 106.687664 2. Garut : -7.5991417, 107.6273083 3. Tasikmalaya : -7.7914333, 108.1778306 2. Pangandran : -7.805850, 108.474047',
       gmapsQuery: 'Garut Selatan Jawa Barat',
+      driveId: '1nlIQFV8ZPuESdTYZNgSrFtHOLXssImFx', // 29-ebt-jabar.jpg
       deskripsi: 'Energi gelombang; Energi arus laut; Angin lepas pantai; PLTS terapung; Infrastruktur pendukung.',
       subPoints: [
         { name: '2. Garut', lat: -7.5991417, lng: 107.6273083, note: 'Energi Baru Terbarukan Berbasis Laut' },
         { name: '3. Tasikmalaya', lat: -7.7914333, lng: 108.1778306, note: 'Energi Baru Terbarukan Berbasis Laut' },
-        { name: '2. Pangandran', lat: -7.80585, lng: 108.474047, note: 'Energi Baru Terbarukan Berbasis Laut' }
+        { name: '4. Pangandaran', lat: -7.80585, lng: 108.474047, note: 'Energi Baru Terbarukan Berbasis Laut' }
       ]
     },
     {
@@ -766,8 +811,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -6.189883,
       lng: 107.893123,
-      coordText: '-6.189883, 107.893123',
       gmapsQuery: 'Pesisir Karawang Jawa Barat',
+      driveId: '1zR4uoT56l1s5L5Vb2H1FVYaFAOeflH7Z', // 30-karbon-biru-jabar.jpg
       deskripsi: 'Restorasi mangrove; Proyek karbon biru; Konservasi lamun; Wisata edukasi pesisir; Pembiayaan jasa lingkungan.'
     },
     {
@@ -782,8 +827,8 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Industri; Zona Pelabuhan Laut',
       lat: -6.101589,
       lng: 106.948233,
-      coordText: '-6.101589, 106.948233',
       gmapsQuery: 'KBN Marunda Jakarta Utara',
+      driveId: '17h2_a-ASjRUulF-2pwd_4v4WC5Ny0cPA', // 31-kbn-marunda.jpg
       deskripsi: 'Infrastruktur & industri: jaringan tol laut, Giant Sea Wall, optimalisasi pelabuhan umum dan khusus, reklamasi kawasan industri; Permukiman: penataan kampung pesisir, tower rusunawa pesisir; Ekonomi pesisir: ekowisata dan pemberdayaan UMKM; Lingkungan: tanggul pantai, pompa dan pintu air, IPAL terpadu.'
     },
     {
@@ -793,14 +838,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lokasi: 'Kec. Gringsing, Kec. Banyuputih, dan Kec. Subah, Batang, Jawa Tengah',
       sektorRaw: 'Kawasan Industri',
       ringkasanKawasan: 'Kec. Gringsing, Kec. Banyuputih, Kec. Subah',
+      mainPointName: '1. Kec. Gringsing',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Kluster 1 seluas 3.100 ha (kavling industri 56,31%, RTH 18,71%, jalan–saluran 11,65%)',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Zona Pelabuhan Perikanan; Zona Pariwisata; Zona Pengelolaan Ekosistem Pesisir; Zona Perikanan Tangkap',
       lat: -6.930232,
       lng: 109.964289,
-      coordText: '1. Kec. Gringsing (-6.930232, 109.964289); 2. Kec. Banyuputih (-6.921638, 109.941266); 3. Kec. Subah (-6.919813, 109.912063).',
       gmapsQuery: 'Kawasan Industri Terpadu Batang',
+      driveId: '1ZWqmpHVfnc24h5o7w5aNMbRJbRm4oVJV', // 32-ki-batang.jpg
       deskripsi: 'Sektor: logam dasar, kimia/farmasi, makanan, tekstil, furnitur, elektronik, otomotif, pergudangan. Logistik: dry port, stasiun, pelabuhan, jalan primer–sekunder. Fasilitas: utilitas, pengolahan air dan limbah, drainase, fasilitas publik, pendidikan, perumahan.',
       subPoints: [
         { name: '2. Kec. Banyuputih', lat: -6.921638, lng: 109.941266, note: 'Kawasan Industri Batang Terpadu' },
@@ -819,22 +865,53 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Zona Industri; Zona Fasilitas Umum; Zona Perikanan Tangkap; Zona Pariwisata',
       lat: -6.9743028,
       lng: 110.3279139,
-      coordText: '-6.9743028, 110.3279139',
       gmapsQuery: 'Kawasan Industri Wijayakusuma Semarang',
+      driveId: '17yjkIXfwRW_VijOrh728RgRAGL7-2v05', // 33-ki-wijayakusuma.jpg
       deskripsi: '116 tenant (88 aktif), 147 plot terjual. Jenis industri: garment, gudang dan distribusi, kayu dan furnitur, makanan dan cold storage, plastik, logam, washing dan dyeing, material konstruksi, kimia, komponen listrik.'
     }
   ];
 
-  const profilesData = rawProfiles.map((p) => ({
-    ...p,
-    sektor: mapSektorToCard(p.sektorRaw)
-  }));
+  const profilesData = rawProfiles.map((p) => {
+    const sektor = mapSektorToCard(p.sektorRaw);
+    const imageSources = buildDriveSources(p.driveId, sektor);
+    return {
+      ...p,
+      sektor,
+      image: imageSources[0],
+      imageSources
+    };
+  });
 
   function getRingkasanTanpaKoordinat(item) {
     if (item.ringkasanKawasan) {
       return `Sektor ${item.sektorRaw} • ${item.ringkasanKawasan}`;
     }
     return `Sektor ${item.sektorRaw}`;
+  }
+
+  function getAllProfilePoints(item) {
+    const pts = [];
+    if (hasValidCoord(item)) {
+      pts.push({
+        label: item.mainPointName || item.title,
+        lat: item.lat,
+        lng: item.lng,
+        isPrimary: true
+      });
+    }
+    if (Array.isArray(item.subPoints)) {
+      item.subPoints.forEach((sp) => {
+        if (typeof sp.lat === 'number' && typeof sp.lng === 'number' && Number.isFinite(sp.lat) && Number.isFinite(sp.lng)) {
+          pts.push({
+            label: sp.name,
+            lat: sp.lat,
+            lng: sp.lng,
+            isPrimary: false
+          });
+        }
+      });
+    }
+    return pts;
   }
 
   // =========================================================================
@@ -1032,19 +1109,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!item || !detailModal) return;
 
     const currentToken = ++modalOpenToken;
-    const valid = hasValidCoord(item);
-    const center = valid ? [item.lat, item.lng] : [-2.5, 111.0];
-    const zoom = valid ? 13 : 5;
+    const points = getAllProfilePoints(item);
+    const hasPoints = points.length > 0;
+    const fallbackCenter = [-2.5, 111.0];
+    const fallbackZoom = 5;
 
-    const bannerImg = document.getElementById('modalImg');
-    const fbUrl = fallbackImages[item.sektor] || fallbackImages['Wisata Bahari'];
-    if (bannerImg) {
-      bannerImg.onerror = function onImgError() {
-        this.onerror = null;
-        this.src = fbUrl;
-      };
-      bannerImg.src = item.image || sectorImages[item.sektor] || fbUrl;
-    }
+    const bannerImg =
+      document.getElementById('modalImg') ||
+      detailModal.querySelector('.modal-banner img, .modal-hero img, .detail-img img, img');
+    applyImageSources(
+      bannerImg,
+      item.imageSources || [item.image || sectorImages[item.sektor] || fallbackImages['Wisata Bahari']]
+    );
 
     const setText = (id, val) => {
       const el = document.getElementById(id);
@@ -1059,14 +1135,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setText('mLuas', item.luas);
     setText('mNilai', item.nilai);
     setText('mZonasi', item.zonasi);
-    setText('mKoordinat', item.coordText);
     setText('mDeskripsi', item.deskripsi);
-    setText(
-      'modalMapNote',
-      valid
-        ? `Koordinat acuan: ${item.coordText}.`
-        : `Koordinat titik belum tersedia di dokumen (${item.coordText}). Peta menampilkan cakupan wilayah.`
-    );
+
+    const coordRow = document.getElementById('mKoordinat')?.closest('.spec-row');
+    if (coordRow) coordRow.style.display = 'none';
+
+    const mapNoteEl = document.getElementById('modalMapNote');
+    if (mapNoteEl) mapNoteEl.style.display = 'none';
 
     if (modalRzStatusPill) {
       modalRzStatusPill.textContent = item.sektorRaw;
@@ -1074,12 +1149,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const gmapsLink = document.getElementById('btnModalGmaps');
     if (gmapsLink) {
-      gmapsLink.href = valid
-        ? `https://www.google.com/maps?q=${item.lat},${item.lng}`
+      gmapsLink.href = hasPoints
+        ? `https://www.google.com/maps?q=${points[0].lat},${points[0].lng}`
         : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
             item.gmapsQuery || `${item.title} ${item.provinsi}`
           )}`;
-      gmapsLink.textContent = valid ? 'Buka di Google Maps' : 'Cari di Google Maps';
+      gmapsLink.textContent = hasPoints ? 'Buka di Google Maps' : 'Cari di Google Maps';
     }
 
     const btnModalAjukan = document.getElementById('btnModalAjukan');
@@ -1099,10 +1174,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       if (currentToken !== modalOpenToken || typeof L === 'undefined') return;
 
+      const initialCenter = hasPoints ? [points[0].lat, points[0].lng] : fallbackCenter;
+      const initialZoom = hasPoints ? 11 : fallbackZoom;
+
       if (!modalMap) {
         modalMap = L.map('modalMiniMap', {
-          center,
-          zoom,
+          center: initialCenter,
+          zoom: initialZoom,
           preferCanvas: true
         });
 
@@ -1115,33 +1193,46 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       modalMap.invalidateSize();
-      modalMap.setView(center, zoom);
       modalMarkersLayer.clearLayers();
 
-      if (valid) {
-        L.marker([item.lat, item.lng])
-          .addTo(modalMarkersLayer)
-          .bindPopup(
-            `<strong>[${escapeHtml(item.no)}] ${escapeHtml(item.title)}</strong><br>${escapeHtml(item.sektorRaw)}`
-          )
-          .openPopup();
-      }
+      const col = sectorColors[item.sektor] || '#0284c7';
+      const latLngs = [];
 
-      if (Array.isArray(item.subPoints)) {
-        item.subPoints.forEach((sp) => {
-          if (typeof sp.lat !== 'number' || typeof sp.lng !== 'number') return;
-          L.circleMarker([sp.lat, sp.lng], {
-            radius: 6,
-            color: '#fff',
+      points.forEach((pt) => {
+        latLngs.push([pt.lat, pt.lng]);
+        const singleCoordText = formatSingleCoord(pt.lat, pt.lng);
+
+        if (pt.isPrimary && points.length === 1) {
+          L.marker([pt.lat, pt.lng])
+            .addTo(modalMarkersLayer)
+            .bindPopup(
+              `<strong>${escapeHtml(pt.label)}</strong><br><small>${escapeHtml(item.sektorRaw)}</small><br><span>${escapeHtml(singleCoordText)}</span>`
+            )
+            .openPopup();
+        } else {
+          L.circleMarker([pt.lat, pt.lng], {
+            radius: pt.isPrimary ? 8 : 7,
+            color: '#ffffff',
             weight: 2,
-            fillColor: '#0284c7',
-            fillOpacity: 0.92
+            fillColor: col,
+            fillOpacity: 0.95
           })
             .addTo(modalMarkersLayer)
             .bindPopup(
-              `<strong>${escapeHtml(sp.name)}</strong><br><small>${escapeHtml(sp.note || item.sektorRaw)}</small>`
+              `<strong>${escapeHtml(pt.label)}</strong><br><small>${escapeHtml(item.sektorRaw)}</small><br><span>${escapeHtml(singleCoordText)}</span>`
             );
+        }
+      });
+
+      if (latLngs.length > 1) {
+        modalMap.fitBounds(L.latLngBounds(latLngs), {
+          padding: [36, 36],
+          maxZoom: 12
         });
+      } else if (latLngs.length === 1) {
+        modalMap.setView(latLngs[0], 13);
+      } else {
+        modalMap.setView(fallbackCenter, fallbackZoom);
       }
     }, 200);
   }
@@ -1164,7 +1255,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 7. PETA SEBARAN UTAMA: FILTER PROVINSI + IKON BASEMAP + DAFTAR TITIK
+  // 7. PETA SEBARAN UTAMA: 1 PROFIL = 1 TITIK AWAL + IKON BASEMAP + DAFTAR
   // =========================================================================
   const overviewMapEl = document.getElementById('overviewMap');
   const mapProvBtns = document.querySelectorAll('.map-prov-btn');
@@ -1269,80 +1360,54 @@ document.addEventListener('DOMContentLoaded', () => {
       const bounds = [];
 
       subset.forEach((item) => {
+        if (!hasValidCoord(item)) return;
+
         const col = sectorColors[item.sektor] || '#0284c7';
         const infoRingkas = getRingkasanTanpaKoordinat(item);
+        const multiLoc = hasMultipleLocations(item);
+        const coordHtml = multiLoc
+          ? ''
+          : `<p style="margin:0 0 8px;font-size:11.5px;font-weight:700;color:#0f172a;">${escapeHtml(
+              formatSingleCoord(item.lat, item.lng)
+            )}</p>`;
 
-        if (hasValidCoord(item)) {
-          const icon = L.divIcon({
-            className: 'ov-pin',
-            html: `<div style="background:${col};color:#fff;font-weight:800;font-size:10px;min-width:26px;height:26px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.45);">${escapeHtml(
+        const icon = L.divIcon({
+          className: 'ov-pin',
+          html: `<div style="background:${col};color:#fff;font-weight:800;font-size:10px;min-width:26px;height:26px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.45);">${escapeHtml(
+            item.no
+          )}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+
+        const marker = L.marker([item.lat, item.lng], { icon }).addTo(markersLayer);
+        marker.bindPopup(`
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:220px;">
+            <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">PROFIL ${escapeHtml(
               item.no
-            )}</div>`,
-            iconSize: [26, 26],
-            iconAnchor: [13, 13]
-          });
+            )} • ${escapeHtml(item.provinsi)}</span>
+            <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13.5px;">${escapeHtml(item.title)}</h4>
+            <p style="margin:0 0 ${multiLoc ? '8px' : '3px'};font-size:11.5px;color:#475569;">${escapeHtml(
+              infoRingkas
+            )}</p>
+            ${coordHtml}
+            <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
+              item.no
+            )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:7px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;">Buka Katalog Lengkap</button>
+          </div>
+        `);
 
-          const marker = L.marker([item.lat, item.lng], { icon }).addTo(markersLayer);
-          marker.bindPopup(`
-            <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:220px;">
-              <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">PROFIL ${escapeHtml(
-                item.no
-              )} • ${escapeHtml(item.provinsi)}</span>
-              <h4 style="margin:6px 0 4px;color:#0369a1;font-size:13.5px;">${escapeHtml(item.title)}</h4>
-              <p style="margin:0 0 8px;font-size:11.5px;color:#475569;">${escapeHtml(infoRingkas)}</p>
-              <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
-                item.no
-              )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:7px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;">Buka Katalog Lengkap</button>
-            </div>
-          `);
+        marker.on('popupopen', (e) => {
+          const popupNode = e.popup.getElement();
+          if (!popupNode) return;
+          const btn = popupNode.querySelector('.popup-detail-btn');
+          if (btn) {
+            btn.onclick = () => openDetailModal(btn.dataset.no);
+          }
+        });
 
-          marker.on('popupopen', (e) => {
-            const popupNode = e.popup.getElement();
-            if (!popupNode) return;
-            const btn = popupNode.querySelector('.popup-detail-btn');
-            if (btn) {
-              btn.onclick = () => openDetailModal(btn.dataset.no);
-            }
-          });
-
-          markerRefs[item.no] = marker;
-          bounds.push([item.lat, item.lng]);
-        }
-
-        if (Array.isArray(item.subPoints)) {
-          item.subPoints.forEach((sp) => {
-            if (typeof sp.lat !== 'number' || typeof sp.lng !== 'number') return;
-            L.circleMarker([sp.lat, sp.lng], {
-              radius: 7,
-              color: '#ffffff',
-              weight: 2,
-              fillColor: col,
-              fillOpacity: 0.95
-            })
-              .bindPopup(
-                `<div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:210px;">
-                  <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">SUB-TITIK ${escapeHtml(
-                    item.no
-                  )} • ${escapeHtml(item.provinsi)}</span>
-                  <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${escapeHtml(sp.name)}</h4>
-                  <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Sektor ${escapeHtml(
-                    item.sektorRaw
-                  )}</p>
-                  <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
-                    item.no
-                  )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${escapeHtml(
-                  item.no
-                )}</button>
-                </div>`
-              )
-              .on('popupopen', (e) => {
-                const btn = e.popup.getElement()?.querySelector('.popup-detail-btn');
-                if (btn) btn.onclick = () => openDetailModal(btn.dataset.no);
-              })
-              .addTo(markersLayer);
-            bounds.push([sp.lat, sp.lng]);
-          });
-        }
+        markerRefs[item.no] = marker;
+        bounds.push([item.lat, item.lng]);
       });
 
       if (provFilter === 'all') {
@@ -1354,82 +1419,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (mapIndexList) {
-        const indexRows = [];
-        subset.forEach((item) => {
-          const col = sectorColors[item.sektor] || '#0284c7';
-          const ringkasanDaftar = item.ringkasanKawasan
-            ? `${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)} &bull; ${escapeHtml(item.ringkasanKawasan)}`
-            : `${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)}`;
+        mapIndexList.innerHTML = subset
+          .map((item) => {
+            const col = sectorColors[item.sektor] || '#0284c7';
+            const ringkasanDaftar = item.ringkasanKawasan
+              ? `${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)} &bull; ${escapeHtml(item.ringkasanKawasan)}`
+              : `${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)}`;
 
-          indexRows.push(`
-            <button type="button" class="map-index-item" data-no="${escapeHtml(item.no)}">
-              <span class="idx-pin" style="background:${col};">${escapeHtml(item.no)}</span>
-              <span class="idx-text">
-                <strong>${escapeHtml(item.title)}</strong>
-                <span>${ringkasanDaftar}</span>
-              </span>
-            </button>
-          `);
-
-          if (Array.isArray(item.subPoints)) {
-            item.subPoints.forEach((sp) => {
-              if (typeof sp.lat !== 'number' || typeof sp.lng !== 'number') return;
-              indexRows.push(`
-                <button type="button" class="map-index-item sub-index-item" data-no="${escapeHtml(
-                  item.no
-                )}" data-lat="${escapeHtml(sp.lat)}" data-lng="${escapeHtml(
-                sp.lng
-              )}" data-subname="${escapeHtml(sp.name)}">
-                  <span class="idx-pin" style="background:${col};opacity:0.85;">${escapeHtml(item.no)}</span>
-                  <span class="idx-text">
-                    <strong>${escapeHtml(sp.name)}</strong>
-                    <span>${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)}</span>
-                  </span>
-                </button>
-              `);
-            });
-          }
-        });
-
-        mapIndexList.innerHTML = indexRows.join('');
+            return `
+              <button type="button" class="map-index-item" data-no="${escapeHtml(item.no)}">
+                <span class="idx-pin" style="background:${col};">${escapeHtml(item.no)}</span>
+                <span class="idx-text">
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <span>${ringkasanDaftar}</span>
+                </span>
+              </button>
+            `;
+          })
+          .join('');
 
         mapIndexList.querySelectorAll('.map-index-item').forEach((btn) => {
           btn.addEventListener('click', () => {
             const no = btn.dataset.no;
-            const subLat = parseFloat(btn.dataset.lat);
-            const subLng = parseFloat(btn.dataset.lng);
-            const profilItem = profilesData.find((p) => p.no === no);
-            if (!Number.isNaN(subLat) && !Number.isNaN(subLng)) {
-              const col = sectorColors[profilItem?.sektor] || '#0284c7';
-              ovMap.setView([subLat, subLng], 12);
-              L.popup()
-                .setLatLng([subLat, subLng])
-                .setContent(
-                  `<div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:200px;">
-                    <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">SUB-TITIK ${escapeHtml(
-                      no
-                    )}</span>
-                    <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${escapeHtml(
-                      btn.dataset.subname
-                    )}</h4>
-                    <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Sektor ${escapeHtml(
-                      profilItem?.sektorRaw || ''
-                    )}</p>
-                    <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
-                      no
-                    )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${escapeHtml(
-                    no
-                  )}</button>
-                  </div>`
-                )
-                .openOn(ovMap);
-              setTimeout(() => {
-                document.querySelectorAll('.leaflet-popup .popup-detail-btn').forEach((b) => {
-                  b.onclick = () => openDetailModal(b.dataset.no);
-                });
-              }, 30);
-              return;
-            }
             const m = markerRefs[no];
             if (m) {
               ovMap.setView(m.getLatLng(), 11);
