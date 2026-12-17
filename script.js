@@ -1095,7 +1095,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6A. TEMPLATE KHUSUS PER PROFIL & PENENTUAN TATA LETAK OTOMATIS
+  // 6A. TEMPLATE KHUSUS PER PROFIL (01-33, TERMASUK 15A-15F)
   // =========================================================================
   const richProfileLayouts = {
     '01': {
@@ -1446,6 +1446,613 @@ document.addEventListener('DOMContentLoaded', () => {
       `
     },
 
+    '06': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Ringkasan Proyek Pantai Ngliyep</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; 1/2</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>Kebutuhan Investasi</span><strong>Rp 24 Miliar</strong></div>
+            <div class="rich-kv"><span>OPEX</span><strong>~Rp 172 Juta/tahun</strong></div>
+            <div class="rich-kv"><span>Status KKPRL</span><strong>Belum Ada</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Pemrakarsa / Subjek</span><strong>Perumda Jasa Yasa</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pariwisata</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Darat</span><strong>13,5 Ha</strong></div>
+            <div class="rich-kv"><span>Luas Ruang Laut</span><strong>1,25 Ha (Potensial)</strong></div>
+            <div class="rich-kv span-2"><span>Status Kawasan</span><strong>Kawasan Strategis Pariwisata Kab. Malang (&plusmn;62&ndash;65 km dari pusat Kota Malang)</strong></div>
+          </div>
+          <div class="rich-chips" style="margin-top:10px;">
+            <span class="rich-chip accent">Wisata Pantai &amp; Adventure</span>
+            <span class="rich-chip accent">Sunset / Sunrise</span>
+            <span class="rich-chip accent">Pantai Pasir Putih</span>
+            <span class="rich-chip accent">Wisata Budaya</span>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Sar-Pras, Ekosistem &amp; Kebutuhan Pengembangan</h4>
+            <span class="rich-tag teal">Jawa Timur &bull; 2/2</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Sar-Pras &amp; Ekosistem</h5>
+              <ul class="rich-list">
+                <li>Akses jalan aspal roda 4</li>
+                <li>Air tanah dan listrik tersedia</li>
+                <li>Sinyal lemah (perlu penguatan BTS)</li>
+                <li>Gazebo, resort, dan camping ground operasional</li>
+                <li>Ekosistem mangrove padat (Rhizophora, Avicennia)</li>
+              </ul>
+            </div>
+            <div class="rich-pillar amber">
+              <h5>Kebutuhan &amp; Progres Kajian</h5>
+              <ul class="rich-list">
+                <li>Pengembangan fasilitas kawasan wisata</li>
+                <li>Penguasaan lahan darat</li>
+                <li>Kajian kelayakan investasi sedang disusun</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '07': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Indikator Finansial &amp; Skema Investasi</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; 1/2</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 449,5 M</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>18,23%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 70,2 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>4 Tahun 3 Bulan</strong></div>
+            <div class="rich-kv"><span>Luas Pabrik (PIER)</span><strong>2 Ha</strong></div>
+            <div class="rich-kv"><span>Luas Tambak (Rejoso)</span><strong>10 Ha (12 km)</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Pemrakarsa / Lokasi</span><strong>Kawasan Industri PIER / Mitra Investor</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Industri dan Perikanan Budidaya</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Kapasitas Produksi, Akses &amp; Pasar Ekspor</h4>
+            <span class="rich-tag teal">Jawa Timur &bull; 2/2</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Konsep Nol Limbah &amp; Produksi</h5>
+              <ul class="rich-list">
+                <li>Udang beku: 960 ton/tahun</li>
+                <li>Kitosan: 90,6 ton/tahun</li>
+                <li>Skema investasi langsung atau kemitraan petani tambak</li>
+                <li>Lahan PIER beli atau sewa (Rp 250 ribu/m&sup2;/tahun; tax allowance)</li>
+              </ul>
+            </div>
+            <div class="rich-pillar amber">
+              <h5>Akses Logistik &amp; Pasar Ekspor</h5>
+              <ul class="rich-list">
+                <li>Dekat Pelabuhan Tanjung Perak &amp; Bandara Juanda (&plusmn;50 menit)</li>
+                <li>Pasar ekspor: AS, Jepang, Uni Eropa, Tiongkok, ASEAN</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `
+    },
+
+    '08': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Wisata Bahari &amp; Resort Boom Marina</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 296,8 M</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>23,45%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 1.148,8 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>6 th 11 bln</strong></div>
+            <div class="rich-kv"><span>Nilai Terminal</span><strong>Rp 11.353,0 M</strong></div>
+            <div class="rich-kv"><span>NPVI</span><strong>3,87</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Luas Lahan</span><strong>130.000 m&sup2;</strong></div>
+            <div class="rich-kv"><span>Kapasitas Tambatan</span><strong>192 (74 dry berth + 118 wet berth)</strong></div>
+            <div class="rich-kv span-2"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Laut</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Konsep Destinasi Terpadu</h4>
+            <span class="rich-tag teal">Banyuwangi</span>
+          </div>
+          <div class="rich-chips">
+            <span class="rich-chip accent">Marina &amp; Klub Yacht</span>
+            <span class="rich-chip accent">Resort Marina</span>
+            <span class="rich-chip accent">Zona Komersial</span>
+            <span class="rich-chip accent">Dekat Pulau Bali</span>
+          </div>
+          <ul class="rich-list" style="margin-top:10px;">
+            <li>Destinasi wisata bahari terpadu meliputi pelabuhan dan klub yacht, resort marina, serta zona komersial seperti toko suvenir</li>
+            <li>Kawasan pantai luas dengan lokasi strategis dekat Pulau Bali</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '09': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Theme Park Boom Marina</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 163,9 M</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>37,27%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 5.915,5 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>4 th 7 bln</strong></div>
+            <div class="rich-kv"><span>Nilai Terminal</span><strong>Rp 143.209,4 M</strong></div>
+            <div class="rich-kv"><span>NPVI</span><strong>51,55</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Luas Lahan</span><strong>200.000 m&sup2;</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Tidak dicantumkan</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Daya Tarik &amp; Segmen Pasar</h4>
+            <span class="rich-tag teal">Banyuwangi</span>
+          </div>
+          <ul class="rich-list">
+            <li>Taman rekreasi yang diminati wisatawan, terutama segmen anak-anak dan remaja</li>
+            <li>Terintegrasi dalam pengembangan destinasi wisata bahari terpadu Boom Marina</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '10': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Eco Park Boom Marina</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>IRR</span><strong>32,72%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 2.052,9 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>5 th 2 bln</strong></div>
+            <div class="rich-kv"><span>Nilai Terminal</span><strong>Rp 48.997,2 M</strong></div>
+            <div class="rich-kv"><span>Luas Lahan</span><strong>85.000 m&sup2;</strong></div>
+            <div class="rich-kv"><span>CAPEX</span><strong>Tidak dicantumkan</strong></div>
+          </div>
+          <div class="rich-kv" style="margin-top:10px;">
+            <span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Laut</strong>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Keunggulan Lokasi</h4>
+            <span class="rich-tag teal">Ekowisata</span>
+          </div>
+          <ul class="rich-list">
+            <li>Ekowisata yang diminati wisatawan pencinta alam terbuka</li>
+            <li>Lokasi unik di pulau yang dikelilingi laut pada kawasan Boom Marina, Banyuwangi</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '11': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Hotel Boom Marina</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 122,1 M</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>25,27%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 671,4 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>5 th 6 bln</strong></div>
+            <div class="rich-kv"><span>Nilai Terminal</span><strong>Rp 14.771,1 M</strong></div>
+            <div class="rich-kv"><span>NPVI</span><strong>5,50</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Luas Lahan</span><strong>26.000 m&sup2;</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Tidak dicantumkan</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Daya Tarik Properti</h4>
+            <span class="rich-tag teal">Akomodasi Pesisir</span>
+          </div>
+          <ul class="rich-list">
+            <li>Akses langsung ke pantai dengan pemandangan laut dari kamar</li>
+            <li>Didukung tren kunjungan wisatawan ke Banyuwangi yang terus meningkat</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '12': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pengembangan Pelabuhan Probolinggo</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; 1/2</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 7,9 T</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>19,29%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 1,1 T</strong></div>
+            <div class="rich-kv"><span>BEP</span><strong>12 Tahun</strong></div>
+            <div class="rich-kv"><span>Luas Lahan</span><strong>60 Ha (Reklamasi, HGB)</strong></div>
+            <div class="rich-kv"><span>Kapasitas</span><strong>600 ribu TEUs/tahun</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Pemrakarsa</span><strong>BUMD PT Petrogas Jatim Utama</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Laut; Zona Pelabuhan Perikanan</strong></div>
+            <div class="rich-kv span-2"><span>Skema &amp; Konsesi</span><strong>JOB atau BOT, konsesi 64 tahun sejak Desember 2017</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Keunggulan Teknis &amp; Konektivitas</h4>
+            <span class="rich-tag teal">Jawa Timur &bull; 2/2</span>
+          </div>
+          <ul class="rich-list">
+            <li>Gerbang hinterland pertanian, perikanan, industri, dan distribusi Indonesia Timur</li>
+            <li>Penyangga Pelabuhan Tanjung Perak yang sudah padat dan mengalami sedimentasi</li>
+            <li>Perairan terlindung (tinggi gelombang maksimal 1,5 m) dengan alur hingga &minus;20 mLWS</li>
+            <li>Terhubung langsung dengan jaringan jalan tol dan jalur kereta api</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '13': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan LNG Hub Probolinggo</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; 1/2</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 1,4 T</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>14,6%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 515 M</strong></div>
+            <div class="rich-kv"><span>BEP</span><strong>7 Tahun</strong></div>
+            <div class="rich-kv"><span>Luas Lahan</span><strong>5 Ha (Kosong Eksisting)</strong></div>
+            <div class="rich-kv"><span>Skema KSP</span><strong>30 Tahun</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Pemrakarsa</span><strong>BUMD PT Petrogas Jatim Utama</strong></div>
+            <div class="rich-kv"><span>Model Kerjasama</span><strong>JVC dan JOB/KSO (MFP &amp; barge ISO-container)</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Proyeksi Permintaan &amp; Pasokan Energi</h4>
+            <span class="rich-tag amber">Jawa Timur &bull; 2/2</span>
+          </div>
+          <ul class="rich-list">
+            <li>Jawa Timur diproyeksikan defisit gas mulai 2028 dan pasokan turun tajam pada 2030</li>
+            <li>Permintaan koridor Jember&ndash;Probolinggo&ndash;Banyuwangi sekitar &plusmn;156 MMSCFD</li>
+            <li>Prioritas pasokan LNG dari Bontang, Tangguh, dan Masela</li>
+            <li>Distribusi melalui pipa PGN/Pertagas atau moda iso-container</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '14': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Tambak Udang Supra Intensif Lamongan</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>Keuntungan / Tahun</span><strong>Rp 4,22 M</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>175%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 13,68 M</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>7,7 Bulan</strong></div>
+            <div class="rich-kv"><span>Lahan Proyek</span><strong>2 Ha</strong></div>
+            <div class="rich-kv"><span>Lahan Potensial</span><strong>20.487 Ha</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Skema</span><strong>Kemitraan dan jasa pengelolaan</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Perikanan Budidaya</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Kinerja Produksi &amp; Pasar Ekspor</h4>
+            <span class="rich-tag teal">Paciran, Lamongan</span>
+          </div>
+          <ul class="rich-list">
+            <li>Produksi mencapai 17.047 ton (2022), tertinggi di Jawa Timur</li>
+            <li>Tujuan ekspor utama: Amerika Serikat, Jepang, dan Belgia</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '15A': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan Perikanan (PPP) Puger</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; Jember</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Skema</span><strong>Pengelola PPP (Aset Pemerintah; Sewa)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Perikanan Tangkap</strong></div>
+            <div class="rich-kv"><span>Luas Area</span><strong>697,75 m&sup2;</strong></div>
+            <div class="rich-kv"><span>Kapasitas</span><strong>3&ndash;5 ton/bulan</strong></div>
+            <div class="rich-kv span-2"><span>Tarif Sewa Area Lahan</span><strong>Rp 14,65 juta/tahun</strong></div>
+          </div>
+        </div>
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Peluang Usaha</h4>
+            <span class="rich-tag teal">Skema Sewa</span>
+          </div>
+          <ul class="rich-list">
+            <li>Fasilitas handling dan packing hasil perikanan tangkap</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '15B': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan Perikanan (PPP) Muncar</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; Banyuwangi</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Skema</span><strong>Pengelola PPP (Aset Pemerintah; Sewa)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Perikanan</strong></div>
+          </div>
+        </div>
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>5 Peluang Usaha &amp; Tarif Sewa / Tahun</h4>
+            <span class="rich-tag teal">Skema Sewa</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Cold Storage 400 ton (2 &times; 4.000 m&sup2;)</span><strong>Rp 84,0 juta/tahun</strong></div>
+            <div class="rich-kv"><span>Pabrik Es 400 balok/hari (3.000 m&sup2;)</span><strong>Rp 63,0 juta/tahun</strong></div>
+            <div class="rich-kv"><span>Handling &amp; Packing 10 ton (2.000 m&sup2;)</span><strong>Rp 42,0 juta/tahun</strong></div>
+            <div class="rich-kv"><span>SPBN Non-Subsidi 12.000 L (500 m&sup2;)</span><strong>Rp 10,5 juta/tahun</strong></div>
+            <div class="rich-kv span-2"><span>Kios Ikan 50 lapak (1.000 m&sup2;)</span><strong>Rp 21,0 juta/tahun</strong></div>
+          </div>
+        </div>
+      `
+    },
+
+    '15C': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan Perikanan (IPP) Grajagan</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; Banyuwangi</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Skema</span><strong>Pengelola IPP (Aset Pemerintah; Sewa)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Perikanan</strong></div>
+            <div class="rich-kv"><span>Fasilitas &amp; Luas</span><strong>SPBN Subsidi 24.000 liter (1.000 m&sup2;)</strong></div>
+            <div class="rich-kv"><span>Tarif Sewa</span><strong>Rp 21,0 juta/tahun</strong></div>
+          </div>
+        </div>
+      `
+    },
+
+    '15D': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan Perikanan (IPP) Pancer</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; Banyuwangi</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Skema</span><strong>Pengelola IPP (Aset Pemerintah; Sewa)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Perikanan</strong></div>
+          </div>
+        </div>
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>3 Peluang Usaha &amp; Tarif Sewa / Tahun</h4>
+            <span class="rich-tag teal">Skema Sewa</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Cold Storage 150 ton (2.500 m&sup2;)</span><strong>Rp 52,5 juta/tahun</strong></div>
+            <div class="rich-kv"><span>Handling &amp; Packing 3 ton (350 m&sup2;)</span><strong>Rp 7,35 juta/tahun</strong></div>
+            <div class="rich-kv span-2"><span>SPBN Bersubsidi 12.000 liter (500 m&sup2;)</span><strong>Rp 10,5 juta/tahun</strong></div>
+          </div>
+        </div>
+      `
+    },
+
+    '15E': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan Perikanan (PPP) Mayangan</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; Kota Probolinggo</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Skema</span><strong>Pengelola PPP (Aset Pemerintah; Sewa Lahan)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Perikanan</strong></div>
+          </div>
+        </div>
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>3 Peluang Usaha &amp; Nilai Investasi</h4>
+            <span class="rich-tag teal">Skema Sewa Lahan</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pasar Ikan Sehat 2 ton/hari (4.000 m&sup2;)</span><strong>Rp 7,0 Miliar</strong></div>
+            <div class="rich-kv"><span>Bunker / Storage BBM 5.000 kl (540 m&sup2;)</span><strong>Rp 3,0 Miliar</strong></div>
+            <div class="rich-kv span-2"><span>Cold Storage 200 ton (4.000 m&sup2;)</span><strong>Rp 20,0 Miliar</strong></div>
+          </div>
+        </div>
+      `
+    },
+
+    '15F': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pelabuhan Perikanan (IPP) Paiton</h4>
+            <span class="rich-tag sky">Jawa Timur &bull; Kab. Probolinggo</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Pemrakarsa / Aset</span><strong>Pengelola IPP (Aset Pemprov Jatim)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Perikanan</strong></div>
+            <div class="rich-kv"><span>Docking Kapal (8 kapal 10&ndash;20 GT)</span><strong>Rp 58,0 juta/tahun</strong></div>
+            <div class="rich-kv"><span>Gedung Processing 2.500 ton/th (7&times;12 m)</span><strong>Rp 48,0 juta/tahun</strong></div>
+          </div>
+        </div>
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Catatan Lokasi</h4>
+            <span class="rich-tag teal">IPP Paiton</span>
+          </div>
+          <ul class="rich-list">
+            <li>Fasilitas docking berada di sisi utara TPI baru, dekat rencana area bongkar muat</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '16': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Kawasan Ekonomi Khusus Gresik (JIIPE)</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>Pengembangan Industri</span><strong>&plusmn;1.019 Ha</strong></div>
+            <div class="rich-kv"><span>Industri Eksisting</span><strong>&plusmn;1.761 Ha</strong></div>
+            <div class="rich-kv"><span>Area Pelabuhan</span><strong>&plusmn;501 Ha</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>KKPRL PLTS Terapung</span><strong>&plusmn;146,18 Ha (&plusmn;148 MWp)</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Laut</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Integrasi Darat&ndash;Laut &amp; Energi</h4>
+            <span class="rich-tag teal">Manyar, Gresik</span>
+          </div>
+          <ul class="rich-list">
+            <li>Perluasan pelabuhan dari 406 ha menjadi 501 ha (+95 ha berdasarkan PP 71/2021)</li>
+            <li>Pengembangan PLTS terapung &plusmn;148 MWp di perairan dangkal seluas 146,18 ha (PKKPRL)</li>
+            <li>Kawasan industri, pelabuhan, dan energi terbarukan terintegrasi dalam satu tata ruang darat&ndash;laut</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '17': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Kawasan Industri i-Sentra Lamongan</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Lokasi</span><strong>Pesisir Paciran, Kab. Lamongan</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Perikanan Tangkap</strong></div>
+            <div class="rich-kv span-2"><span>Pengajuan Perluasan Zona Pelabuhan Laut</span><strong>&plusmn;292,65 Ha</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Peluang Pengembangan</h4>
+            <span class="rich-tag teal">Konektivitas Laut</span>
+          </div>
+          <ul class="rich-list">
+            <li>Perluasan zona pelabuhan laut di perairan Laut Jawa tepat di depan kawasan</li>
+            <li>Pembangunan flyover/causeway yang menghubungkan kawasan industri darat dengan zona pelabuhan</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '18': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Wiraraja Industrial Estate III Bangkalan</h4>
+            <span class="rich-tag sky">Jawa Timur</span>
+          </div>
+          <div class="rich-kv-grid">
+            <div class="rich-kv"><span>Lokasi</span><strong>Kabupaten Bangkalan, Jawa Timur</strong></div>
+            <div class="rich-kv"><span>Zonasi Ruang Laut</span><strong>Zona Pelabuhan Laut</strong></div>
+            <div class="rich-kv"><span>Rencana Reklamasi Area A2</span><strong>&plusmn;54 Ha</strong></div>
+            <div class="rich-kv"><span>Status Perizinan</span><strong>Memerlukan KKPRL</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Catatan Tata Ruang</h4>
+            <span class="rich-tag amber">Alur Pelayaran</span>
+          </div>
+          <ul class="rich-list">
+            <li>Batas area reklamasi A2 berbatasan langsung dengan alur pelayaran kapal sehingga memerlukan penyesuaian teknis dan KKPRL</li>
+          </ul>
+        </div>
+      `
+    },
+
     '19': {
       layout: 'stack',
       html: `
@@ -1599,6 +2206,324 @@ document.addEventListener('DOMContentLoaded', () => {
           <ul class="rich-list">
             <li>Penemuan cadangan migas baru di Blok Giga dan Blok Gula</li>
             <li>Temuan 13 sumur minyak baru di kawasan transmigrasi Samboja, Kutai Kartanegara, yang dikerjasamakan dengan SKK Migas</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '22': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Sentra Garam Ambulu</h4>
+            <span class="rich-tag sky">Jawa Barat &bull; Cirebon</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>Nilai Investasi</span><strong>IDR 109 Miliar</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>31,1%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>IDR 68,8 Miliar</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>2,86 Tahun</strong></div>
+            <div class="rich-kv"><span>Proyeksi Pendapatan</span><strong>IDR 90 Miliar</strong></div>
+            <div class="rich-kv"><span>Konsesi</span><strong>80 Tahun</strong></div>
+          </div>
+          <div class="rich-kv-grid" style="margin-top:10px;">
+            <div class="rich-kv"><span>Pemrakarsa</span><strong>PT Sentra Garam Ambulu</strong></div>
+            <div class="rich-kv"><span>Kapasitas Lahan</span><strong>100 Ha (12 siklus/th; 20.000 ton/th)</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Teknologi &amp; Skema Kemitraan</h4>
+            <span class="rich-tag teal">Sentrapreneur</span>
+          </div>
+          <ul class="rich-list">
+            <li>Kawasan produksi garam modern berbasis geomembran dan teknologi tunnel</li>
+            <li>Dilengkapi kantor, laboratorium mutu, dan peralatan produksi</li>
+            <li>Skema kemitraan inti&ndash;plasma berbasis BUMP (Badan Usaha Milik Petani)</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '23': {
+      layout: 'stack',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Pengembangan Galangan Kapal Indramayu</h4>
+            <span class="rich-tag sky">Jawa Barat &bull; KPBU / PPP</span>
+          </div>
+          <div class="rich-kv-grid cols-3">
+            <div class="rich-kv"><span>CAPEX</span><strong>Rp 200 Miliar</strong></div>
+            <div class="rich-kv"><span>OPEX</span><strong>Rp 2,22 Miliar</strong></div>
+            <div class="rich-kv"><span>IRR</span><strong>13,86%</strong></div>
+            <div class="rich-kv"><span>NPV</span><strong>Rp 285,39 Miliar</strong></div>
+            <div class="rich-kv"><span>Payback Period</span><strong>6 Tahun</strong></div>
+            <div class="rich-kv"><span>Lahan Efektif</span><strong>&plusmn;1,7 Ha (pot. 5 Ha)</strong></div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Layanan Galangan &amp; Potensi Pasar</h4>
+            <span class="rich-tag teal">Pabean Udik</span>
+          </div>
+          <ul class="rich-list">
+            <li>Kapasitas hingga 5 jalur slipway</li>
+            <li>Layanan pembangunan, docking, perbaikan, modifikasi, pengujian, dan sertifikasi kapal</li>
+            <li>Target melayani &plusmn;5% kapal di Indramayu (2024: produksi tangkap 167.441 ton dengan 6.074 kapal)</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '24': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>7 Lokasi Perikanan Tangkap Modern</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Pelabuhanratu (Sukabumi)</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> Cisolok</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Pameungpeuk (Garut)</div>
+            <div class="rich-island-item"><span class="rich-island-code">4</span> Pangandaran</div>
+            <div class="rich-island-item"><span class="rich-island-code">5</span> Indramayu</div>
+            <div class="rich-island-item"><span class="rich-island-code">6</span> Subang</div>
+            <div class="rich-island-item"><span class="rich-island-code">7</span> Cirebon</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Peluang Investasi Utama</h4>
+            <span class="rich-tag teal">Industri Perikanan</span>
+          </div>
+          <ul class="rich-list">
+            <li>Modernisasi kapal dan smart fishing</li>
+            <li>Pelabuhan perikanan dan TPI</li>
+            <li>Cold storage dan pembekuan</li>
+            <li>Industri pengolahan ikan dan ekspor</li>
+            <li>Distribusi hasil tangkapan digital</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '25': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Sebaran 10 Wilayah Pantura &amp; Pansela</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-pillar-grid">
+            <div class="rich-pillar">
+              <h5>Pantura (5 Wilayah)</h5>
+              <ul class="rich-list">
+                <li>Indramayu</li>
+                <li>Subang</li>
+                <li>Karawang</li>
+                <li>Bekasi</li>
+                <li>Cirebon</li>
+              </ul>
+            </div>
+            <div class="rich-pillar teal">
+              <h5>Pansela (5 Wilayah)</h5>
+              <ul class="rich-list">
+                <li>Sukabumi</li>
+                <li>Garut</li>
+                <li>Tasikmalaya</li>
+                <li>Cianjur</li>
+                <li>Pangandaran</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Komoditas &amp; Teknologi Budidaya</h4>
+            <span class="rich-tag teal">IoT &amp; AI</span>
+          </div>
+          <ul class="rich-list">
+            <li>Udang vaname intensif</li>
+            <li>Kerapu, kakap, dan komoditas bernilai tinggi</li>
+            <li>Rumput laut</li>
+            <li>Kerang dan komoditas laut lain</li>
+            <li>Hatchery</li>
+            <li>Budidaya berbasis IoT dan AI</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '26': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>6 Wilayah Pengolahan &amp; Hilirisasi</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Indramayu</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> Subang</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Karawang</div>
+            <div class="rich-island-item"><span class="rich-island-code">4</span> Cirebon</div>
+            <div class="rich-island-item"><span class="rich-island-code">5</span> Sukabumi</div>
+            <div class="rich-island-item"><span class="rich-island-code">6</span> Pangandaran</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Fokus Hilirisasi Produk</h4>
+            <span class="rich-tag teal">Nilai Tambah</span>
+          </div>
+          <ul class="rich-list">
+            <li>Pengalengan ikan</li>
+            <li>Fillet dan ikan beku</li>
+            <li>Pengolahan udang dan cumi</li>
+            <li>Tepung dan minyak ikan</li>
+            <li>Kolagen, gelatin, bioteknologi kelautan</li>
+            <li>Pakan ikan dan udang</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '27': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>3 Lokasi Garam Industri</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Indramayu</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> Cirebon</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Karawang</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Program Pengembangan</h4>
+            <span class="rich-tag teal">Industri Garam</span>
+          </div>
+          <ul class="rich-list">
+            <li>Revitalisasi lahan garam</li>
+            <li>Penerapan teknologi geomembran</li>
+            <li>Pabrik pemurnian garam</li>
+            <li>Garam industri untuk sektor pangan, farmasi, dan manufaktur</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '28': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>7 Destinasi Wisata Bahari</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Pangandaran</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> Batu Karas</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Palabuhanratu</div>
+            <div class="rich-island-item"><span class="rich-island-code">4</span> Ujung Genteng</div>
+            <div class="rich-island-item"><span class="rich-island-code">5</span> Ciletuh</div>
+            <div class="rich-island-item"><span class="rich-island-code">6</span> Rancabuaya</div>
+            <div class="rich-island-item"><span class="rich-island-code">7</span> Pesisir Selatan Cianjur</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Peluang Pengembangan Wisata</h4>
+            <span class="rich-tag teal">Ekonomi Masyarakat</span>
+          </div>
+          <ul class="rich-list">
+            <li>Resort dan hotel ekowisata</li>
+            <li>Marina dan wisata kapal</li>
+            <li>Selam dan snorkeling</li>
+            <li>Surfing dan olahraga air</li>
+            <li>Wisata konservasi mangrove</li>
+            <li>Wisata bahari terpadu ekonomi masyarakat</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '29': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>Wilayah Potensi EBT Laut</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Perairan Selatan Sukabumi</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> Garut</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Tasikmalaya</div>
+            <div class="rich-island-item"><span class="rich-island-code">4</span> Pangandaran</div>
+            <div class="rich-island-item"><span class="rich-island-code">5</span> Perairan Utara Jawa Barat</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Jenis Energi Terbarukan</h4>
+            <span class="rich-tag amber">Energi Bersih</span>
+          </div>
+          <ul class="rich-list">
+            <li>Energi gelombang</li>
+            <li>Energi arus laut</li>
+            <li>Angin lepas pantai</li>
+            <li>PLTS terapung</li>
+            <li>Infrastruktur pendukung</li>
+          </ul>
+        </div>
+      `
+    },
+
+    '30': {
+      layout: 'split',
+      html: `
+        <div class="rich-card highlight">
+          <div class="rich-card-head">
+            <h4>4 Wilayah Pesisir Karbon Biru</h4>
+            <span class="rich-tag sky">Jawa Barat</span>
+          </div>
+          <div class="rich-island-grid">
+            <div class="rich-island-item"><span class="rich-island-code">1</span> Pesisir Karawang</div>
+            <div class="rich-island-item"><span class="rich-island-code">2</span> Subang</div>
+            <div class="rich-island-item"><span class="rich-island-code">3</span> Indramayu</div>
+            <div class="rich-island-item"><span class="rich-island-code">4</span> Bekasi</div>
+          </div>
+        </div>
+
+        <div class="rich-card">
+          <div class="rich-card-head">
+            <h4>Fokus Kegiatan Ekosistem</h4>
+            <span class="rich-tag teal">Karbon Biru</span>
+          </div>
+          <ul class="rich-list">
+            <li>Restorasi mangrove</li>
+            <li>Proyek karbon biru</li>
+            <li>Konservasi lamun</li>
+            <li>Wisata edukasi pesisir</li>
+            <li>Pembiayaan jasa lingkungan</li>
           </ul>
         </div>
       `
