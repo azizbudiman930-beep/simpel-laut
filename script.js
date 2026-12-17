@@ -1,5 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Toggle Navigasi Mobile
+  'use strict';
+
+  // =========================================================================
+  // 0. UTILITAS UMUM
+  // =========================================================================
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hasValidCoord(item) {
+    return Boolean(
+      item &&
+        typeof item.lat === 'number' &&
+        typeof item.lng === 'number' &&
+        Number.isFinite(item.lat) &&
+        Number.isFinite(item.lng)
+    );
+  }
+
+  // =========================================================================
+  // 1. TOGGLE NAVIGASI MOBILE
+  // =========================================================================
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
 
@@ -7,35 +33,40 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
       mainNav.classList.toggle('active');
     });
-    mainNav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => mainNav.classList.remove('active'));
+
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+      });
     });
   }
 
-  // 2. Foto, Warna & Konfigurasi Sektor
+  // =========================================================================
+  // 2. KONFIGURASI SEKTOR, WARNA, FOTO & BATAS PROVINSI
+  // =========================================================================
   const sectorMeta = {
     'Wisata Bahari': {
-      desc: 'Resort pesisir, ekowisata pulau kecil, wisata selam/snorkeling, marina & wisata bahari terpadu.',
+      desc: 'Resort pesisir, ekowisata pulau kecil, wisata selam atau snorkeling, marina dan wisata bahari terpadu.',
       themeClass: 'banner-theme-sky',
       bannerImg: 'https://lh3.googleusercontent.com/d/1VpKDjZbBULPM4OpC3SFNIGSQd4qgcqIe'
     },
     'Kawasan Industri': {
-      desc: 'Kawasan industri pesisir, KEK, galangan kapal, manufaktur & hilirisasi kelautan.',
+      desc: 'Kawasan industri pesisir, KEK, galangan kapal, manufaktur dan hilirisasi kelautan.',
       themeClass: 'banner-theme-coral',
       bannerImg: 'https://lh3.googleusercontent.com/d/1rQegluvTXVtngzwDGnYtzXQMS7NhNh1g'
     },
     'Perikanan & Garam': {
-      desc: 'Budidaya perikanan laut/payau, pengolahan hasil laut, rantai dingin & industri garam.',
+      desc: 'Budidaya perikanan laut atau payau, pengolahan hasil laut, rantai dingin dan industri garam.',
       themeClass: 'banner-theme-emerald',
       bannerImg: 'https://lh3.googleusercontent.com/d/1RHvag0030u8I3Ji3IYufyItH92BaE5U3'
     },
     'Kepelabuhanan': {
-      desc: 'Pelabuhan perikanan, pelabuhan laut, terminal logistik, alur pelayaran & penunjang maritim.',
+      desc: 'Pelabuhan perikanan, pelabuhan laut, terminal logistik, alur pelayaran dan penunjang maritim.',
       themeClass: 'banner-theme-amber',
       bannerImg: 'https://lh3.googleusercontent.com/d/1-35cE8qOj8mHzC--w3vYpDcUgDmiLlmi'
     },
     'Energi & Migas': {
-      desc: 'Infrastruktur energi berbasis laut, regasifikasi/LNG, karbon biru & potensi hulu-hilir migas.',
+      desc: 'Infrastruktur energi berbasis laut, regasifikasi atau LNG, karbon biru dan potensi hulu-hilir migas.',
       themeClass: 'banner-theme-violet',
       bannerImg: 'https://lh3.googleusercontent.com/d/1HWIuVxXU8tMUBgu_5QDYkCsCSX3VPvHm'
     }
@@ -75,6 +106,17 @@ document.addEventListener('DOMContentLoaded', () => {
     'Kalimantan Timur': [[-2.50, 115.20], [2.60, 119.10]]
   };
 
+  const kawasanCategoryColors = {
+    'Perikanan Tangkap': '#06b6d4',
+    'Perikanan Budidaya & Garam': '#10b981',
+    'Pariwisata': '#0ea5e9',
+    'Kawasan Industri': '#ef4444',
+    'Pelabuhan': '#f59e0b',
+    'Konservasi & Pesisir': '#22c55e',
+    'Energi & Pertambangan': '#8b5cf6',
+    'Kawasan Lainnya': '#64748b'
+  };
+
   function mapSektorToCard(rawSektor) {
     const s = String(rawSektor || '').toLowerCase();
     if (s.includes('wisata') || s.includes('ekowisata')) return 'Wisata Bahari';
@@ -87,7 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Perikanan & Garam';
   }
 
-  // 3. Database 01–33 (38 Profil) — Koordinat & Sub-Lokasi Disinkronkan dari Excel
+  // =========================================================================
+  // 3. DATABASE PROFIL INVESTASI (01-33)
+  // =========================================================================
   const rawProfiles = [
     {
       no: '01',
@@ -104,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
       coordText: 'A. Desa Sawarna (-6.977952, 106.298097); B. Desa Sawarna Timur (-6.994954, 106.355026); C. Desa Cilograng (-6.990778, 106.363533); D. Desa Cireundeu (-6.989202, 106.382724).',
       gmapsQuery: 'Pantai Legon Pari Sawarna',
       image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85',
-      deskripsi: 'Kawasan wisata pesisir dengan hotel dan resort bintang 4 ke atas. Daya tarik: view sunset/sunrise, pantai pasir putih, tebing pesisir. Belum ada bangunan wisata oleh pengelola; warung, homestay, dan gazebo dibangun masyarakat berdasarkan perjanjian. Akses jalan roda 2; air sumur; listrik PLN; internet Starlink. Tidak ditemukan terumbu karang, lamun, dan mangrove. Kedalaman surut <1 m, pasang ±6 m; kecerahan ±3 m. Kebutuhan: aksesibilitas, listrik dan telekomunikasi, air baku, fasilitas kawasan, pengolahan limbah. Catatan: nama pemrakarsa sejalan dengan Pantai Legon Pari di Desa Sawarna (bersama Pulo Manuk & Karang Bokor).',
+      deskripsi: 'Kawasan wisata pesisir dengan hotel dan resort bintang 4 ke atas. Daya tarik: view sunset atau sunrise, pantai pasir putih, tebing pesisir. Belum ada bangunan wisata oleh pengelola; warung, homestay, dan gazebo dibangun masyarakat berdasarkan perjanjian. Akses jalan roda 2; air sumur; listrik PLN; internet Starlink. Tidak ditemukan terumbu karang, lamun, dan mangrove. Kedalaman surut <1 m, pasang ±6 m; kecerahan ±3 m. Kebutuhan: aksesibilitas, listrik dan telekomunikasi, air baku, fasilitas kawasan, pengolahan limbah. Catatan: nama pemrakarsa sejalan dengan Pantai Legon Pari di Desa Sawarna (bersama Pulo Manuk dan Karang Bokor).',
       subPoints: [
         { name: 'B. Desa Sawarna Timur', lat: -6.994954, lng: 106.355026, note: 'Pantai Sawarna' },
         { name: 'C. Desa Cilograng', lat: -6.990778, lng: 106.363533, note: 'Pantai Sawarna' },
@@ -529,7 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -1.255877,
       lng: 116.814251,
-      coordText: '1. WK Mahakam: -1.255877, 116.814251 , 2. WK Sanga Sanga : -0.329521, 117.428637 , 3. WK East Kalimantan & Attaka : -1.269297, 116.826628 , 4. Lapangan Karamba WK Wain PC: -1.224169, 116.670103, 5. Blok Giga : , 6. Blok Gula & Samboja : -0.9267778, 117.2056944',
+      coordText: '1. WK Mahakam: -1.255877, 116.814251; 2. WK Sanga Sanga: -0.329521, 117.428637; 3. WK East Kalimantan & Attaka: -1.269297, 116.826628; 4. Lapangan Karamba WK Wain PC: -1.224169, 116.670103; 5. Blok Giga: Belum tersedia; 6. Blok Gula & Samboja: -0.9267778, 117.2056944',
       gmapsQuery: 'Balikpapan Kalimantan Timur',
       deskripsi: 'WK Mahakam (PHM): Lapangan Handil, Bekapai, Tunu, Tambora, Peciko, Sisi Nubi, South Mahakam (termasuk pengembangan Jumelai). WK Sanga Sanga (PHSS): antara lain Lapangan Mutiara di Kutai Kartanegara. WK East Kalimantan & Attaka (PHKT): area lepas pantai; pengembangan baru Lapangan Sejadi. Lapangan Karamba (WK Wain PC, PT ISOG): bersinergi dengan infrastruktur PHKT untuk pasokan gas ke Kilang Unit V Balikpapan. Temuan & Blok Baru (2026 bersama SKK Migas): cadangan baru di Blok Giga dan Blok Gula; 13 sumur minyak baru di kawasan transmigrasi Samboja, Kutai Kartanegara.',
       subPoints: [
@@ -677,14 +721,14 @@ document.addEventListener('DOMContentLoaded', () => {
       zonasi: 'Tidak dicantumkan',
       lat: -7.691963,
       lng: 108.663578,
-      coordText: '1. Pangandaran (-7.691963, 108.663578); 2. Batukaras (-7.737558, 108.497589); 3. Palabuhanratu (6.984275, 106.542303); 4. Ujung genteng (-7.378781, 106.407675); 5. Ciletuh (7.182413, 106.461703); 6. Rancabuaya (-7.527802, 107.477898); 7. Cianjur (-7.460468, 107.129351).',
+      coordText: '1. Pangandaran (-7.691963, 108.663578); 2. Batukaras (-7.737558, 108.497589); 3. Palabuhanratu (-6.984275, 106.542303); 4. Ujung Genteng (-7.378781, 106.407675); 5. Ciletuh (-7.182413, 106.461703); 6. Rancabuaya (-7.527802, 107.477898); 7. Cianjur (-7.460468, 107.129351).',
       gmapsQuery: 'Pangandaran Jawa Barat',
       deskripsi: 'Resort dan hotel ekowisata; Marina dan wisata kapal; Selam dan snorkeling; Surfing dan olahraga air; Wisata konservasi mangrove; Wisata bahari terpadu ekonomi masyarakat.',
       subPoints: [
         { name: '2. Batukaras', lat: -7.737558, lng: 108.497589, note: 'Wisata Bahari Jawa Barat' },
-        { name: '3. Palabuhanratu', lat: 6.984275, lng: 106.542303, note: 'Wisata Bahari Jawa Barat' },
-        { name: '4. Ujung genteng', lat: -7.378781, lng: 106.407675, note: 'Wisata Bahari Jawa Barat' },
-        { name: '5. Ciletuh', lat: 7.182413, lng: 106.461703, note: 'Wisata Bahari Jawa Barat' },
+        { name: '3. Palabuhanratu', lat: -6.984275, lng: 106.542303, note: 'Wisata Bahari Jawa Barat' },
+        { name: '4. Ujung Genteng', lat: -7.378781, lng: 106.407675, note: 'Wisata Bahari Jawa Barat' },
+        { name: '5. Ciletuh', lat: -7.182413, lng: 106.461703, note: 'Wisata Bahari Jawa Barat' },
         { name: '6. Rancabuaya', lat: -7.527802, lng: 107.477898, note: 'Wisata Bahari Jawa Barat' },
         { name: '7. Cianjur', lat: -7.460468, lng: 107.129351, note: 'Wisata Bahari Jawa Barat' }
       ]
@@ -780,47 +824,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  const profilesData = rawProfiles.map(p => ({
+  const profilesData = rawProfiles.map((p) => ({
     ...p,
     sektor: mapSektorToCard(p.sektorRaw)
   }));
 
-  function hasValidCoord(item) {
-    return (
-      item &&
-      typeof item.lat === 'number' &&
-      typeof item.lng === 'number' &&
-      Number.isFinite(item.lat) &&
-      Number.isFinite(item.lng)
-    );
-  }
-
-  // File kawasan gabungan & individual di folder data/
+  // =========================================================================
+  // 4. LOADER DATA KAWASAN / RENCANA ZONASI (LOKAL DATA/ + FALLBACK DRIVE)
+  // =========================================================================
   const allAreaJsonFile = 'data/profil_investasi_allarea.json';
-  const fallbackAreaFiles = [
-    'data/kaltim_k_alurlaut.json',
-    'data/kaltim_k_pemanfaatanumum.json',
-    'data/kaltim_k_konservasi.json',
-    'data/jabar_k_konservasilainnya.json',
-    'data/jabar_k_konservasimaritim.json',
-    'data/jabar_k_pemanfaatanumum.json',
-    'data/kalbar_k_kkp3k.json',
-    'data/kalbar_k_cagaralam.json',
-    'data/kalbar_k_kkp.json',
-    'data/kalbar_k_pemanfaatanumum.json',
-    'data/jateng_ksnt_ppkt.json',
-    'data/jkt_k_cagaralam.json',
-    'data/jkt_k_hutanlindung.json',
-    'data/jkt_k_konservasiperairan.json',
-    'data/jkt_k_pemanfaatanumum.json',
-    'data/jkt_k_suakamargasatwa.json',
-    'data/banten_k_konservasimaritim.json',
-    'data/banten_k_konservasilainnya.json',
-    'data/banten_k_pemanfaatanumum.json',
-    'data/jatim_k_konservasi.json',
-    'data/jatim_k_pemanfaatanumum.json',
-    'data/jateng_k_pemanfaatanumum.json',
-    'data/jateng_k_konservasi.json'
+  const areaSources = [
+    { local: 'data/kaltim_k_pemanfaatanumum.json', driveId: '1K55AmtPLhGk13mwQ-ONIMUpKe4Sw5oJL', name: 'kaltim_k_pemanfaatanumum.json' },
+    { local: 'data/kaltim_k_konservasi.json', driveId: '1zw35Ymbbh6jtcl7tOgm_oGV60Di3JwBJ', name: 'kaltim_k_konservasi.json' },
+    { local: 'data/kaltim_k_alurlaut.json', driveId: '1Tzyrf1YDqvljPsC2y7OSiJZ7ZGTyiLIS', name: 'kaltim_k_alurlaut.json' },
+    { local: 'data/kalbar_k_pemanfaatanumum.json', driveId: '115-5De7vHbEDyJi4M_vzXUqig8uXfyrV', name: 'kalbar_k_pemanfaatanumum.json' },
+    { local: 'data/kalbar_k_kkp3k.json', driveId: '1EC5kmETvzCaQH2jebagvVOE5NvS1MzFG', name: 'kalbar_k_kkp3k.json' },
+    { local: 'data/kalbar_k_kkp.json', driveId: '10jxgQ2j-_9JF0QN7bPAGztIvGxWtzvSn', name: 'kalbar_k_kkp.json' },
+    { local: 'data/kalbar_k_cagaralam.json', driveId: '1TPm3ZksdeQWum-Nb63gREwdhbQ-r8T0g', name: 'kalbar_k_cagaralam.json' },
+    { local: 'data/jkt_k_suakamargasatwa.json', driveId: '1rs5-RVaJ_dIvlY0ry4kYY1Q9U-USBiHW', name: 'jkt_k_suakamargasatwa.json' },
+    { local: 'data/jkt_k_pemanfaatanumum.json', driveId: '1QAkD-AGPtPD4Uw4ALIk69o4P6_6LgsSm', name: 'jkt_k_pemanfaatanumum.json' },
+    { local: 'data/jkt_k_konservasiperairan.json', driveId: '1HohHFTnyg2jcE77j3yMq6rYDFsXEcckZ', name: 'jkt_k_konservasiperairan.json' },
+    { local: 'data/jkt_k_hutanlindung.json', driveId: '17M2dVj0BMIfzZABtKCV9z4iuJIXN_19L', name: 'jkt_k_hutanlindung.json' },
+    { local: 'data/jkt_k_cagaralam.json', driveId: '1Pw64f361OdQn8Z5xi-1ljwO_9RGDf7bj', name: 'jkt_k_cagaralam.json' },
+    { local: 'data/jatim_k_oemanfaatanumum.json', driveId: '1Qm4sJD6HUfE--8zgIjl5zceZmVGCQdaO', name: 'jatim_k_oemanfaatanumum.json' },
+    { local: 'data/jatim_k_konservasi.json', driveId: '1KJ2OotlGtYKh3Ua9LoDmq5wpCKn6UalB', name: 'jatim_k_konservasi.json' },
+    { local: 'data/jateng_ksnt_ppkt.json', driveId: '181VHOoTgxbN5B2GrtZooMbUF-brX1D_t', name: 'jateng_ksnt_ppkt.json' },
+    { local: 'data/jateng_k_pemanfaatanumum.json', driveId: '1nIPQenIBGo4gYG4oiOEog1u9uQWkYLuP', name: 'jateng_k_pemanfaatanumum.json' },
+    { local: 'data/jateng_k_konservasi.json', driveId: '1mV-fQDxJxTG9zCG2A5o5zIOBQk4BvNJu', name: 'jateng_k_konservasi.json' },
+    { local: 'data/jabar_k_pemanfaatanumum.json', driveId: '1Gr1HgfP8mmuhqpNpnJkjiU3G4m9XTFVx', name: 'jabar_k_pemanfaatanumum.json' },
+    { local: 'data/jabar_k_konservasimaritim.json', driveId: '1mz4TX7MLxiYkdKr8TCincYn-85NWW9XD', name: 'jabar_k_konservasimaritim.json' },
+    { local: 'data/jabar_k_konservasilainnya.json', driveId: '1nvrwyryxib0I2N2RXwL_tRdXwwSlUwfw', name: 'jabar_k_konservasilainnya.json' },
+    { local: 'data/banten_k_pemanfaatanumum.json', driveId: '18KS3qv8W9U152LL8EW6yRhcMcaKwsDzo', name: 'banten_k_pemanfaatanumum.json' },
+    { local: 'data/banten_k_konservasimaritim.json', driveId: '1YtZ2dGJsjFrQruDlCURBMp4YIqjh_RZf', name: 'banten_k_konservasimaritim.json' },
+    { local: 'data/banten_k_konservasilainnya.json', driveId: '1Lq93rn_nU05ZoeJhpibaQVjTTpuOyLFu', name: 'banten_k_konservasilainnya.json' }
   ];
 
   let allAreaFeaturesCache = null;
@@ -828,22 +864,137 @@ document.addEventListener('DOMContentLoaded', () => {
   function extractFeaturesFromJson(json) {
     if (!json) return [];
     if (Array.isArray(json)) {
-      return json.flatMap(item => extractFeaturesFromJson(item));
+      return json.flatMap((item) => extractFeaturesFromJson(item));
     }
     if (typeof json !== 'object') return [];
     if (json.type === 'FeatureCollection' && Array.isArray(json.features)) {
-      return json.features.filter(f => f && f.geometry);
+      return json.features.filter((f) => f && f.geometry);
     }
     if (json.type === 'Feature' && json.geometry) {
       return [json];
     }
-    if (['Point', 'MultiPoint', 'LineString', 'MultiLineString', 'Polygon', 'MultiPolygon', 'GeometryCollection'].includes(json.type)) {
+    if (
+      ['Point', 'MultiPoint', 'LineString', 'MultiLineString', 'Polygon', 'MultiPolygon', 'GeometryCollection'].includes(
+        json.type
+      )
+    ) {
       return [{ type: 'Feature', properties: {}, geometry: json }];
     }
     if (Array.isArray(json.features)) {
-      return json.features.filter(f => f && f.geometry);
+      return json.features.filter((f) => f && f.geometry);
     }
     return [];
+  }
+
+  function utmToLngLat(easting, northing, zone = 48, isSouthern = true) {
+    const a = 6378137.0;
+    const f = 1 / 298.257223563;
+    const k0 = 0.9996;
+    const e2 = f * (2 - f);
+    const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    const ep2 = e2 / (1 - e2);
+
+    const x = easting - 500000.0;
+    const y = isSouthern ? northing - 10000000.0 : northing;
+
+    const m = y / k0;
+    const mu = m / (a * (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 * e2 * e2) / 256));
+
+    const phi1 =
+      mu +
+      ((3 * e1) / 2 - (27 * Math.pow(e1, 3)) / 32) * Math.sin(2 * mu) +
+      ((21 * Math.pow(e1, 2)) / 16 - (55 * Math.pow(e1, 4)) / 32) * Math.sin(4 * mu) +
+      ((151 * Math.pow(e1, 3)) / 96) * Math.sin(6 * mu) +
+      ((1097 * Math.pow(e1, 4)) / 512) * Math.sin(8 * mu);
+
+    const sinPhi1 = Math.sin(phi1);
+    const cosPhi1 = Math.cos(phi1);
+    const tanPhi1 = Math.tan(phi1);
+
+    const n1 = a / Math.sqrt(1 - e2 * sinPhi1 * sinPhi1);
+    const t1 = tanPhi1 * tanPhi1;
+    const c1 = ep2 * cosPhi1 * cosPhi1;
+    const r1 = (a * (1 - e2)) / Math.pow(1 - e2 * sinPhi1 * sinPhi1, 1.5);
+    const d = x / (n1 * k0);
+
+    const latRad =
+      phi1 -
+      ((n1 * tanPhi1) / r1) *
+        ((d * d) / 2 -
+          ((5 + 3 * t1 + 10 * c1 - 4 * c1 * c1 - 9 * ep2) * Math.pow(d, 4)) / 24 +
+          ((61 + 90 * t1 + 298 * c1 + 45 * t1 * t1 - 252 * ep2 - 3 * c1 * c1) * Math.pow(d, 6)) / 720);
+
+    const lonOrigin = ((zone - 1) * 6 - 180 + 3) * (Math.PI / 180);
+    const lngRad =
+      lonOrigin +
+      (d -
+        ((1 + 2 * t1 + c1) * Math.pow(d, 3)) / 6 +
+        ((5 - 2 * c1 + 28 * t1 - 3 * c1 * c1 + 8 * ep2 + 24 * t1 * t1) * Math.pow(d, 5)) / 120) /
+        cosPhi1;
+
+    return [
+      Number((lngRad * (180 / Math.PI)).toFixed(6)),
+      Number((latRad * (180 / Math.PI)).toFixed(6))
+    ];
+  }
+
+  function guessUtmZone(easting, northing, hintText = '') {
+    const s = String(hintText || '').toLowerCase();
+    if (s.includes('kalimantan timur') || s.includes('kaltim') || s.includes('50s') || s.includes('50n')) {
+      return { zone: 50, isSouthern: northing > 5000000 };
+    }
+    if (s.includes('kalimantan barat') || s.includes('kalbar') || s.includes('49s') || s.includes('49n')) {
+      return { zone: 49, isSouthern: northing > 5000000 };
+    }
+    if (s.includes('jawa timur') || s.includes('jatim') || s.includes('49s')) {
+      return { zone: 49, isSouthern: true };
+    }
+    if (s.includes('jawa tengah') || s.includes('jateng')) {
+      return { zone: 49, isSouthern: true };
+    }
+    if (easting >= 600000 && northing > 9500000) {
+      return { zone: 50, isSouthern: true };
+    }
+    return { zone: 48, isSouthern: true };
+  }
+
+  function normalizeCoordinatePair(pair, hintText = '') {
+    if (!Array.isArray(pair) || pair.length < 2) return pair;
+    const x = Number(pair[0]);
+    const y = Number(pair[1]);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return pair;
+
+    if (Math.abs(x) <= 180 && Math.abs(y) <= 90) {
+      return pair.slice(0, 2);
+    }
+
+    if (Math.abs(x) > 180 && Math.abs(y) > 1000) {
+      const { zone, isSouthern } = guessUtmZone(x, y, hintText);
+      return utmToLngLat(x, y, zone, isSouthern);
+    }
+
+    return pair.slice(0, 2);
+  }
+
+  function sanitizeCoordsRecursive(coords, hintText = '') {
+    if (!Array.isArray(coords) || coords.length === 0) return coords;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      return normalizeCoordinatePair(coords, hintText);
+    }
+    return coords.map((item) => sanitizeCoordsRecursive(item, hintText));
+  }
+
+  function sanitizeGeometry(geometry, hintText = '') {
+    if (!geometry || !geometry.type) return null;
+    if (geometry.type === 'GeometryCollection' && Array.isArray(geometry.geometries)) {
+      const geoms = geometry.geometries.map((g) => sanitizeGeometry(g, hintText)).filter(Boolean);
+      return geoms.length ? { type: 'GeometryCollection', geometries: geoms } : null;
+    }
+    if (!geometry.coordinates) return null;
+    return {
+      type: geometry.type,
+      coordinates: sanitizeCoordsRecursive(geometry.coordinates, hintText)
+    };
   }
 
   function normalizeProvName(raw) {
@@ -856,6 +1007,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (s.includes('kalimantan barat') || s.includes('kalbar')) return 'Kalimantan Barat';
     if (s.includes('kalimantan timur') || s.includes('kaltim')) return 'Kalimantan Timur';
     return 'Kawasan Umum';
+  }
+
+  function extractFirstLonLat(geometry) {
+    if (!geometry) return null;
+    const stack = [geometry.coordinates || geometry.geometries || []];
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      if (!Array.isArray(cur) || cur.length === 0) continue;
+      if (typeof cur[0] === 'number' && typeof cur[1] === 'number') {
+        const [lng, lat] = normalizeCoordinatePair(cur);
+        if (Number.isFinite(lng) && Number.isFinite(lat) && Math.abs(lng) <= 180 && Math.abs(lat) <= 90) {
+          return [lng, lat];
+        }
+      } else {
+        for (let i = cur.length - 1; i >= 0; i--) {
+          stack.push(cur[i]);
+        }
+      }
+    }
+    return null;
   }
 
   function detectProvFromFeature(feature, jsonRoot, sourceLabel = '') {
@@ -883,11 +1054,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const norm = normalizeProvName(candidate);
     if (norm !== 'Kawasan Umum') return norm;
 
-    const coordsStr = JSON.stringify(feature.geometry || '').slice(0, 600);
-    const nums = coordsStr.match(/-?\d+\.\d+/g);
-    if (nums && nums.length >= 2) {
-      const lng = parseFloat(nums[0]);
-      const lat = parseFloat(nums[1]);
+    const pt = extractFirstLonLat(feature && feature.geometry);
+    if (pt) {
+      const [lng, lat] = pt;
       if (lng >= 105.0 && lng <= 106.8 && lat >= -7.2 && lat <= -5.7) return 'Banten';
       if (lng >= 106.6 && lng <= 107.0 && lat >= -6.4 && lat <= -5.2) return 'DKI Jakarta';
       if (lng >= 106.3 && lng <= 108.9 && lat >= -7.9 && lat <= -5.8) return 'Jawa Barat';
@@ -958,7 +1127,8 @@ document.addEventListener('DOMContentLoaded', () => {
       labelText.includes('cagar') ||
       labelText.includes('lindung') ||
       labelText.includes('suaka') ||
-      labelText.includes('kkp')
+      labelText.includes('kkp') ||
+      labelText.includes('ksn')
     ) {
       return 'Konservasi & Pesisir';
     }
@@ -975,93 +1145,126 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Kawasan Lainnya';
   }
 
-  const kawasanCategoryColors = {
-    'Perikanan Tangkap': '#06b6d4',
-    'Perikanan Budidaya & Garam': '#10b981',
-    'Pariwisata': '#0ea5e9',
-    'Kawasan Industri': '#ef4444',
-    'Pelabuhan': '#f59e0b',
-    'Konservasi & Pesisir': '#22c55e',
-    'Energi & Pertambangan': '#8b5cf6',
-    'Kawasan Lainnya': '#64748b'
-  };
+  function simplifyRing(ring, step = 3) {
+    if (!Array.isArray(ring) || ring.length <= 16) return ring;
+    const out = [];
+    for (let i = 0; i < ring.length; i += step) {
+      out.push(ring[i]);
+    }
+    const first = ring[0];
+    const last = ring[ring.length - 1];
+    if (first && last && first[0] === last[0] && first[1] === last[1]) {
+      if (out.length === 0 || out[0][0] !== first[0] || out[0][1] !== first[1]) {
+        out.unshift(first);
+      }
+      const prev = out[out.length - 1];
+      if (!prev || prev[0] !== last[0] || prev[1] !== last[1]) {
+        out.push(last);
+      }
+      return out.length >= 4 ? out : ring;
+    }
+    const prev = out[out.length - 1];
+    if (last && (!prev || prev[0] !== last[0] || prev[1] !== last[1])) {
+      out.push(last);
+    }
+    return out.length >= 2 ? out : ring;
+  }
 
-  function simplifyCoords(coords, step) {
+  function simplifyCoords(coords, step = 3) {
     if (!Array.isArray(coords) || coords.length === 0) return coords;
     if (typeof coords[0] === 'number') return coords;
     if (typeof coords[0][0] === 'number') {
-      if (coords.length <= 24) return coords;
-      const out = [];
-      for (let i = 0; i < coords.length; i += step) {
-        out.push(coords[i]);
-      }
-      const last = coords[coords.length - 1];
-      const prev = out[out.length - 1];
-      if (prev[0] !== last[0] || prev[1] !== last[1]) out.push(last);
-      return out.length >= 4 ? out : coords;
+      return simplifyRing(coords, step);
     }
-    return coords.map(ring => simplifyCoords(ring, step));
+    return coords.map((ring) => simplifyCoords(ring, step));
   }
 
-  function lightenFeaturesForFastRender(features, step = 4, maxFeatures = 2500) {
-    const sliced = features.slice(0, maxFeatures).map(f => {
-      if (!f || !f.geometry || !f.geometry.coordinates) return f;
-      return {
-        type: 'Feature',
-        properties: {},
-        geometry: {
-          type: f.geometry.type,
-          coordinates: simplifyCoords(f.geometry.coordinates, step)
-        }
-      };
-    });
+  function lightenFeaturesForFastRender(features, step = 3, maxFeatures = 2500) {
+    const sliced = features
+      .slice(0, maxFeatures)
+      .map((f) => {
+        if (!f || !f.geometry) return null;
+        const cleanGeom = sanitizeGeometry(f.geometry);
+        if (!cleanGeom || !cleanGeom.coordinates) return null;
+        return {
+          type: 'Feature',
+          properties: {},
+          geometry: {
+            type: cleanGeom.type,
+            coordinates: simplifyCoords(cleanGeom.coordinates, step)
+          }
+        };
+      })
+      .filter(Boolean);
     return { type: 'FeatureCollection', features: sliced };
+  }
+
+  async function tryFetchJsonFromUrls(urls) {
+    for (const url of urls) {
+      if (!url) continue;
+      try {
+        const res = await fetch(url, { cache: 'default' });
+        if (!res.ok) continue;
+        const text = await res.text();
+        const trimmed = text.trim();
+        if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) continue;
+        return JSON.parse(trimmed);
+      } catch (_err) {
+        // Coba URL kandidat berikutnya
+      }
+    }
+    return null;
   }
 
   async function fetchAllAreaFeatures() {
     if (allAreaFeaturesCache) return allAreaFeaturesCache;
+
+    const buildNormalizedEntries = (rawList, jsonRoot, label) =>
+      rawList
+        .map((f) => {
+          const prov = detectProvFromFeature(f, jsonRoot, label);
+          const category = detectKawasanCategory(f, jsonRoot, label);
+          const cleanGeom = sanitizeGeometry(f.geometry, `${prov} ${label}`);
+          if (!cleanGeom) return null;
+          return {
+            prov,
+            category,
+            color: kawasanCategoryColors[category] || '#0284c7',
+            feature: {
+              type: 'Feature',
+              properties: f.properties || {},
+              geometry: cleanGeom
+            }
+          };
+        })
+        .filter(Boolean);
+
     try {
       const res = await fetch(allAreaJsonFile, { cache: 'no-cache' });
       if (res.ok) {
         const json = await res.json();
         const rawList = extractFeaturesFromJson(json);
-        allAreaFeaturesCache = rawList.map(f => {
-          const prov = detectProvFromFeature(f, json, allAreaJsonFile);
-          const category = detectKawasanCategory(f, json, allAreaJsonFile);
-          return {
-            prov,
-            category,
-            color: kawasanCategoryColors[category] || '#0284c7',
-            feature: f
-          };
-        });
-        return allAreaFeaturesCache;
+        if (rawList.length > 0) {
+          allAreaFeaturesCache = buildNormalizedEntries(rawList, json, allAreaJsonFile);
+          return allAreaFeaturesCache;
+        }
       }
-    } catch (_e) {
-      // Fallback ke file JSON per kawasan jika profil_investasi_allarea.json belum ada
+    } catch (_err) {
+      // Lanjut ke pemuatan per file kawasan (lokal / Google Drive)
     }
 
     const collected = [];
     await Promise.all(
-      fallbackAreaFiles.map(async filePath => {
-        try {
-          const r = await fetch(filePath, { cache: 'no-cache' });
-          if (!r.ok) return;
-          const j = await r.json();
-          const feats = extractFeaturesFromJson(j);
-          feats.forEach(f => {
-            const prov = detectProvFromFeature(f, j, filePath);
-            const category = detectKawasanCategory(f, j, filePath);
-            collected.push({
-              prov,
-              category,
-              color: kawasanCategoryColors[category] || '#0284c7',
-              feature: f
-            });
-          });
-        } catch (_err) {
-          // Abaikan file yang tidak ditemukan
-        }
+      areaSources.map(async (src) => {
+        const candidateUrls = [
+          src.local,
+          src.driveId ? `https://drive.usercontent.google.com/download?id=${src.driveId}&export=download&confirm=t` : null,
+          src.driveId ? `https://drive.google.com/uc?export=download&id=${src.driveId}` : null
+        ];
+        const json = await tryFetchJsonFromUrls(candidateUrls);
+        if (!json) return;
+        const feats = extractFeaturesFromJson(json);
+        collected.push(...buildNormalizedEntries(feats, json, src.name));
       })
     );
 
@@ -1069,10 +1272,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return allAreaFeaturesCache;
   }
 
-  // 4. Populate Dropdown Lokasi di Formulir (#fProfil)
+  // =========================================================================
+  // 5. ISI DROPDOWN LOKASI DI FORMULIR (#fProfil)
+  // =========================================================================
   const fProfilSelect = document.getElementById('fProfil');
   if (fProfilSelect) {
-    profilesData.forEach(item => {
+    profilesData.forEach((item) => {
       const opt = document.createElement('option');
       opt.value = `[Profil ${item.no} - ${item.provinsi}] ${item.title}`;
       opt.textContent = `[${item.no}] ${item.title} (${item.provinsi})`;
@@ -1080,7 +1285,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Navigasi Halaman Per Sektor (#homeView vs #sectorPageView)
+  // =========================================================================
+  // 6. NAVIGASI BERANDA (#homeView) & HALAMAN SEKTOR (#sectorPageView)
+  // =========================================================================
   const homeView = document.getElementById('homeView');
   const sectorPageView = document.getElementById('sectorPageView');
   const btnBackHome = document.getElementById('btnBackHome');
@@ -1099,9 +1306,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (switcherPillsContainer) {
     const sectorNames = Object.keys(sectorMeta);
     switcherPillsContainer.innerHTML = sectorNames
-      .map(sec => `<button type="button" data-sector="${sec}">${sec}</button>`)
+      .map((sec) => `<button type="button" data-sector="${escapeHtml(sec)}">${escapeHtml(sec)}</button>`)
       .join('');
-    switcherPillsContainer.querySelectorAll('button').forEach(btn => {
+    switcherPillsContainer.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => openSectorPage(btn.dataset.sector));
     });
   }
@@ -1110,7 +1317,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!activeSectorName || !sectorSimpleList) return;
     const kw = (sectorPageSearch ? sectorPageSearch.value : '').toLowerCase().trim();
 
-    const filtered = profilesData.filter(item => {
+    const filtered = profilesData.filter((item) => {
       const matchSec = item.sektor === activeSectorName;
       const hay = `${item.no} ${item.title} ${item.sektorRaw} ${item.provinsi} ${item.lokasi} ${item.pemrakarsa}`.toLowerCase();
       return matchSec && (!kw || hay.includes(kw));
@@ -1127,17 +1334,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sectorSimpleList.innerHTML = filtered
       .map(
-        item => `
-      <button type="button" class="simple-name-row" data-no="${item.no}">
+        (item) => `
+      <button type="button" class="simple-name-row" data-no="${escapeHtml(item.no)}">
         <div class="sn-left">
-          <span class="sn-badge">PROFIL ${item.no}</span>
+          <span class="sn-badge">PROFIL ${escapeHtml(item.no)}</span>
           <div>
-            <span class="sn-title">${item.title}</span>
-            <span class="sn-sub">${item.pemrakarsa} &bull; ${item.sektorRaw}</span>
+            <span class="sn-title">${escapeHtml(item.title)}</span>
+            <span class="sn-sub">${escapeHtml(item.pemrakarsa)} &bull; ${escapeHtml(item.sektorRaw)}</span>
           </div>
         </div>
         <div class="sn-right">
-          <span class="sn-prov">${item.provinsi}</span>
+          <span class="sn-prov">${escapeHtml(item.provinsi)}</span>
           <span class="sn-cta">Buka Katalog &rarr;</span>
         </div>
       </button>
@@ -1145,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', () => {
       )
       .join('');
 
-    sectorSimpleList.querySelectorAll('.simple-name-row').forEach(row => {
+    sectorSimpleList.querySelectorAll('.simple-name-row').forEach((row) => {
       row.addEventListener('click', () => openDetailModal(row.dataset.no));
     });
   }
@@ -1181,7 +1388,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sectorPageSearch) sectorPageSearch.value = '';
 
     if (switcherPillsContainer) {
-      switcherPillsContainer.querySelectorAll('button').forEach(btn => {
+      switcherPillsContainer.querySelectorAll('button').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.sector === sectorName);
       });
     }
@@ -1214,7 +1421,7 @@ document.addEventListener('DOMContentLoaded', () => {
     history.replaceState(null, '', window.location.pathname);
   }
 
-  sectorCards.forEach(card => {
+  sectorCards.forEach((card) => {
     card.addEventListener('click', () => {
       const sec = card.dataset.sector || card.dataset.sektor;
       if (sec) openSectorPage(sec);
@@ -1226,14 +1433,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (brandHomeLink) {
-    brandHomeLink.addEventListener('click', e => {
+    brandHomeLink.addEventListener('click', (e) => {
       e.preventDefault();
       showHomeView('#beranda');
     });
   }
 
-  document.querySelectorAll('#mainNav a[data-nav="home"]').forEach(link => {
-    link.addEventListener('click', e => {
+  document.querySelectorAll('#mainNav a[data-nav="home"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
       if (sectorPageView && sectorPageView.style.display !== 'none') {
         e.preventDefault();
         showHomeView(link.getAttribute('href'));
@@ -1245,7 +1452,9 @@ document.addEventListener('DOMContentLoaded', () => {
     sectorPageSearch.addEventListener('input', renderSimpleSectorList);
   }
 
-  // 6. Modal Katalog Lengkap + Foto + Peta Mini + Overlay Kawasan
+  // =========================================================================
+  // 7. MODAL DETAIL KATALOG + PETA MINI + OVERLAY KAWASAN RZ
+  // =========================================================================
   const detailModal = document.getElementById('detailModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalRzStatusPill = document.getElementById('modalRzStatusPill');
@@ -1255,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let modalOpenToken = 0;
 
   function openDetailModal(no) {
-    const item = profilesData.find(p => p.no === no);
+    const item = profilesData.find((p) => p.no === no);
     if (!item || !detailModal) return;
 
     const currentToken = ++modalOpenToken;
@@ -1266,7 +1475,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bannerImg = document.getElementById('modalImg');
     const fbUrl = fallbackImages[item.sektor] || fallbackImages['Wisata Bahari'];
     if (bannerImg) {
-      bannerImg.onerror = function () {
+      bannerImg.onerror = function onImgError() {
         this.onerror = null;
         this.src = fbUrl;
       };
@@ -1299,7 +1508,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (gmapsLink) {
       gmapsLink.href = valid
         ? `https://www.google.com/maps?q=${item.lat},${item.lng}`
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.gmapsQuery || `${item.title} ${item.provinsi}`)}`;
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+            item.gmapsQuery || `${item.title} ${item.provinsi}`
+          )}`;
       gmapsLink.textContent = valid ? 'Buka di Google Maps' : 'Cari di Google Maps';
     }
 
@@ -1327,10 +1538,10 @@ document.addEventListener('DOMContentLoaded', () => {
           preferCanvas: true
         });
 
-        L.tileLayer(
-          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-          { attribution: 'Satelit (Esri World Imagery) | LPRL Serang', maxZoom: 18 }
-        ).addTo(modalMap);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Satelit (Esri World Imagery) | LPRL Serang',
+          maxZoom: 18
+        }).addTo(modalMap);
 
         modalRzLayer = L.layerGroup().addTo(modalMap);
         modalMarkersLayer = L.layerGroup().addTo(modalMap);
@@ -1341,23 +1552,27 @@ document.addEventListener('DOMContentLoaded', () => {
       modalRzLayer.clearLayers();
       modalMarkersLayer.clearLayers();
 
-      fetchAllAreaFeatures().then(allFeats => {
+      if (modalRzStatusPill) {
+        modalRzStatusPill.textContent = 'Memuat overlay RZ...';
+      }
+
+      fetchAllAreaFeatures().then((allFeats) => {
         if (currentToken !== modalOpenToken) return;
         modalRzLayer.clearLayers();
-        const matched = allFeats.filter(f => f.prov === item.provinsi);
+        const matched = allFeats.filter((f) => f.prov === item.provinsi);
         if (modalRzStatusPill) {
           modalRzStatusPill.textContent =
             matched.length > 0 ? `${matched.length} Fitur ${item.provinsi}` : 'Fitur Tidak Ditemukan';
         }
         const byCat = new Map();
-        matched.forEach(entry => {
+        matched.forEach((entry) => {
           if (!byCat.has(entry.category)) {
             byCat.set(entry.category, { color: entry.color, features: [] });
           }
           byCat.get(entry.category).features.push(entry.feature);
         });
         byCat.forEach(({ color, features }) => {
-          const lightGeo = lightenFeaturesForFastRender(features, 5, 500);
+          const lightGeo = lightenFeaturesForFastRender(features, 3, 500);
           L.geoJSON(lightGeo, {
             interactive: false,
             style: {
@@ -1373,12 +1588,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (valid) {
         L.marker([item.lat, item.lng])
           .addTo(modalMarkersLayer)
-          .bindPopup(`<strong>[${item.no}] ${item.title}</strong><br>${item.coordText}`)
+          .bindPopup(
+            `<strong>[${escapeHtml(item.no)}] ${escapeHtml(item.title)}</strong><br>${escapeHtml(item.coordText)}`
+          )
           .openPopup();
       }
 
       if (Array.isArray(item.subPoints)) {
-        item.subPoints.forEach(sp => {
+        item.subPoints.forEach((sp) => {
           if (typeof sp.lat !== 'number' || typeof sp.lng !== 'number') return;
           L.circleMarker([sp.lat, sp.lng], {
             radius: 6,
@@ -1388,7 +1605,11 @@ document.addEventListener('DOMContentLoaded', () => {
             fillOpacity: 0.92
           })
             .addTo(modalMarkersLayer)
-            .bindPopup(`<strong>${sp.name}</strong><br>Koordinat: ${sp.lat}, ${sp.lng}<br><small>${sp.note || ''}</small>`);
+            .bindPopup(
+              `<strong>${escapeHtml(sp.name)}</strong><br>Koordinat: ${escapeHtml(sp.lat)}, ${escapeHtml(
+                sp.lng
+              )}<br><small>${escapeHtml(sp.note || '')}</small>`
+            );
         });
       }
     }, 200);
@@ -1403,15 +1624,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeDetailModal);
   if (detailModal) {
-    detailModal.addEventListener('click', e => {
+    detailModal.addEventListener('click', (e) => {
       if (e.target === detailModal) closeDetailModal();
     });
   }
-  document.addEventListener('keydown', e => {
+  document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeDetailModal();
   });
 
-  // 7. Peta Sebaran: Filter Provinsi + Ceklis Per Kawasan + Legenda Kiri Bawah
+  // =========================================================================
+  // 8. PETA SEBARAN UTAMA: FILTER PROVINSI + KONTROL LAYER + DAFTAR TITIK
+  // =========================================================================
   const overviewMapEl = document.getElementById('overviewMap');
   const mapProvBtns = document.querySelectorAll('.map-prov-btn');
   const mapIndexList = document.getElementById('mapIndexList');
@@ -1430,10 +1653,10 @@ document.addEventListener('DOMContentLoaded', () => {
       { attribution: 'Satelit &copy; Esri, Maxar, Earthstar Geographics | LPRL Serang', maxZoom: 18 }
     );
 
-    const osmLayer = L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      { attribution: '&copy; OpenStreetMap contributors | LPRL Serang', maxZoom: 19 }
-    );
+    const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors | LPRL Serang',
+      maxZoom: 19
+    });
 
     satLayer.addTo(ovMap);
 
@@ -1505,8 +1728,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    document.querySelectorAll('input[name="ovBasemap"]').forEach(radio => {
-      radio.addEventListener('change', e => {
+    document.querySelectorAll('input[name="ovBasemap"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
         if (e.target.value === 'osm') {
           if (ovMap.hasLayer(satLayer)) ovMap.removeLayer(satLayer);
           osmLayer.addTo(ovMap);
@@ -1523,8 +1746,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .map(
           ([cat, col]) => `
         <div class="map-floating-legend-row">
-          <span class="zone-swatch" style="background:${col};"></span>
-          <span>${cat}</span>
+          <span class="zone-swatch" style="background:${escapeHtml(col)};"></span>
+          <span>${escapeHtml(cat)}</span>
         </div>
       `
         )
@@ -1533,10 +1756,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getAvailableCategoriesForCurrentProv() {
       const result = [];
-      categoryGroupMap.forEach(group => {
+      categoryGroupMap.forEach((group) => {
         if (currentProvFilter === 'all') {
           let total = 0;
-          group.buckets.forEach(b => {
+          group.buckets.forEach((b) => {
             total += b.features.length;
           });
           if (total > 0) result.push(group);
@@ -1550,7 +1773,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function ensureBucketLayerBuilt(group, bucket) {
       if (bucket.builtLayer) return bucket.builtLayer;
-      const lightGeo = lightenFeaturesForFastRender(bucket.features, 4, 2500);
+      const lightGeo = lightenFeaturesForFastRender(bucket.features, 3, 2500);
       bucket.builtLayer = L.geoJSON(lightGeo, {
         interactive: false,
         style: {
@@ -1564,7 +1787,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function syncKawasanLayers() {
-      categoryGroupMap.forEach(group => {
+      categoryGroupMap.forEach((group) => {
         group.buckets.forEach((bucket, provName) => {
           const matchesProv = currentProvFilter === 'all' || provName === currentProvFilter;
           const shouldShow = matchesProv && group.checked && bucket.features.length > 0;
@@ -1591,17 +1814,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       checklistEl.innerHTML = cats
         .map(
-          group => `
+          (group) => `
         <label class="zone-check-item">
-          <input type="checkbox" class="ov-cat-cb" data-cat="${encodeURIComponent(group.category)}" ${group.checked ? 'checked' : ''}>
-          <span class="zone-swatch" style="background:${group.color};"></span>
-          <span>${group.category}</span>
+          <input type="checkbox" class="ov-cat-cb" data-cat="${encodeURIComponent(group.category)}" ${
+            group.checked ? 'checked' : ''
+          }>
+          <span class="zone-swatch" style="background:${escapeHtml(group.color)};"></span>
+          <span>${escapeHtml(group.category)}</span>
         </label>
       `
         )
         .join('');
 
-      checklistEl.querySelectorAll('.ov-cat-cb').forEach(cb => {
+      checklistEl.querySelectorAll('.ov-cat-cb').forEach((cb) => {
         cb.addEventListener('change', () => {
           const cat = decodeURIComponent(cb.dataset.cat);
           const group = categoryGroupMap.get(cat);
@@ -1616,12 +1841,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderKeteranganLegend();
 
-    fetchAllAreaFeatures().then(allFeats => {
+    fetchAllAreaFeatures().then((allFeats) => {
       if (rzLayerStatus) {
         rzLayerStatus.textContent =
           allFeats.length > 0
-            ? `${allFeats.length} fitur kawasan termuat dari folder data/. Pilih provinsi, lalu ceklis kawasan di panel kanan atas.`
-            : 'Data kawasan belum termuat di folder data/ (pastikan dijalankan lewat web server / localhost).';
+            ? `${allFeats.length} fitur kawasan termuat. Pilih provinsi, lalu ceklis kawasan di panel kanan atas.`
+            : 'Data kawasan belum termuat (pastikan file Drive publik atau tersedia di folder data/).';
       }
 
       allFeats.forEach(({ prov, category, color, feature }) => {
@@ -1645,7 +1870,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (btnAll) {
         btnAll.addEventListener('click', () => {
-          getAvailableCategoriesForCurrentProv().forEach(group => {
+          getAvailableCategoriesForCurrentProv().forEach((group) => {
             group.checked = true;
           });
           renderKawasanChecklist();
@@ -1654,7 +1879,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (btnNone) {
         btnNone.addEventListener('click', () => {
-          getAvailableCategoriesForCurrentProv().forEach(group => {
+          getAvailableCategoriesForCurrentProv().forEach((group) => {
             group.checked = false;
           });
           renderKawasanChecklist();
@@ -1670,9 +1895,7 @@ document.addEventListener('DOMContentLoaded', () => {
       markerRefs = {};
 
       const subset =
-        provFilter === 'all'
-          ? profilesData
-          : profilesData.filter(p => p.provinsi === provFilter);
+        provFilter === 'all' ? profilesData : profilesData.filter((p) => p.provinsi === provFilter);
 
       if (mapLegendTitle) {
         mapLegendTitle.textContent =
@@ -1683,13 +1906,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const bounds = [];
 
-      subset.forEach(item => {
+      subset.forEach((item) => {
         const col = sectorColors[item.sektor] || '#0284c7';
 
         if (hasValidCoord(item)) {
           const icon = L.divIcon({
             className: 'ov-pin',
-            html: `<div style="background:${col};color:#fff;font-weight:800;font-size:10px;min-width:26px;height:26px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.45);">${item.no}</div>`,
+            html: `<div style="background:${col};color:#fff;font-weight:800;font-size:10px;min-width:26px;height:26px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.45);">${escapeHtml(
+              item.no
+            )}</div>`,
             iconSize: [26, 26],
             iconAnchor: [13, 13]
           });
@@ -1697,19 +1922,23 @@ document.addEventListener('DOMContentLoaded', () => {
           const marker = L.marker([item.lat, item.lng], { icon }).addTo(markersLayer);
           marker.bindPopup(`
             <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:220px;">
-              <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">PROFIL ${item.no} • ${item.provinsi}</span>
-              <h4 style="margin:6px 0 4px;color:#0369a1;font-size:13.5px;">${item.title}</h4>
-              <p style="margin:0 0 8px;font-size:11.5px;color:#475569;">${item.coordText}</p>
-              <button type="button" class="popup-detail-btn" data-no="${item.no}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:7px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;">Buka Katalog Lengkap</button>
+              <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">PROFIL ${escapeHtml(
+                item.no
+              )} • ${escapeHtml(item.provinsi)}</span>
+              <h4 style="margin:6px 0 4px;color:#0369a1;font-size:13.5px;">${escapeHtml(item.title)}</h4>
+              <p style="margin:0 0 8px;font-size:11.5px;color:#475569;">${escapeHtml(item.coordText)}</p>
+              <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
+                item.no
+              )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:7px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;">Buka Katalog Lengkap</button>
             </div>
           `);
 
-          marker.on('popupopen', e => {
+          marker.on('popupopen', (e) => {
             const popupNode = e.popup.getElement();
             if (!popupNode) return;
             const btn = popupNode.querySelector('.popup-detail-btn');
             if (btn) {
-              btn.addEventListener('click', () => openDetailModal(btn.dataset.no));
+              btn.onclick = () => openDetailModal(btn.dataset.no);
             }
           });
 
@@ -1718,7 +1947,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (Array.isArray(item.subPoints)) {
-          item.subPoints.forEach(sp => {
+          item.subPoints.forEach((sp) => {
             if (typeof sp.lat !== 'number' || typeof sp.lng !== 'number') return;
             L.circleMarker([sp.lat, sp.lng], {
               radius: 7,
@@ -1729,15 +1958,25 @@ document.addEventListener('DOMContentLoaded', () => {
             })
               .bindPopup(
                 `<div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:210px;">
-                  <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">SUB-TITIK ${item.no} • ${item.provinsi}</span>
-                  <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${sp.name}</h4>
-                  <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Koordinat: ${sp.lat}, ${sp.lng}<br><span style="color:#64748b;">Profil: ${sp.note || item.title}</span></p>
-                  <button type="button" class="popup-detail-btn" data-no="${item.no}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${item.no}</button>
+                  <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">SUB-TITIK ${escapeHtml(
+                    item.no
+                  )} • ${escapeHtml(item.provinsi)}</span>
+                  <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${escapeHtml(sp.name)}</h4>
+                  <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Koordinat: ${escapeHtml(
+                    sp.lat
+                  )}, ${escapeHtml(sp.lng)}<br><span style="color:#64748b;">Profil: ${escapeHtml(
+                  sp.note || item.title
+                )}</span></p>
+                  <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
+                    item.no
+                  )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${escapeHtml(
+                  item.no
+                )}</button>
                 </div>`
               )
-              .on('popupopen', e => {
+              .on('popupopen', (e) => {
                 const btn = e.popup.getElement()?.querySelector('.popup-detail-btn');
-                if (btn) btn.addEventListener('click', () => openDetailModal(btn.dataset.no));
+                if (btn) btn.onclick = () => openDetailModal(btn.dataset.no);
               })
               .addTo(markersLayer);
             bounds.push([sp.lat, sp.lng]);
@@ -1757,29 +1996,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (mapIndexList) {
         const indexRows = [];
-        subset.forEach(item => {
+        subset.forEach((item) => {
           const col = sectorColors[item.sektor] || '#0284c7';
           const coordInfo = hasValidCoord(item)
-            ? `${item.sektorRaw} &bull; ${item.lat}, ${item.lng}`
-            : `${item.sektorRaw} &bull; Koordinat belum tersedia`;
+            ? `${escapeHtml(item.sektorRaw)} &bull; ${escapeHtml(item.lat)}, ${escapeHtml(item.lng)}`
+            : `${escapeHtml(item.sektorRaw)} &bull; Koordinat belum tersedia`;
+
           indexRows.push(`
-            <button type="button" class="map-index-item" data-no="${item.no}">
-              <span class="idx-pin" style="background:${col};">${item.no}</span>
+            <button type="button" class="map-index-item" data-no="${escapeHtml(item.no)}">
+              <span class="idx-pin" style="background:${col};">${escapeHtml(item.no)}</span>
               <span class="idx-text">
-                <strong>${item.title}</strong>
-                <span>${item.provinsi} &bull; ${coordInfo}</span>
+                <strong>${escapeHtml(item.title)}</strong>
+                <span>${escapeHtml(item.provinsi)} &bull; ${coordInfo}</span>
               </span>
             </button>
           `);
+
           if (Array.isArray(item.subPoints)) {
-            item.subPoints.forEach(sp => {
+            item.subPoints.forEach((sp) => {
               if (typeof sp.lat !== 'number' || typeof sp.lng !== 'number') return;
               indexRows.push(`
-                <button type="button" class="map-index-item sub-index-item" data-no="${item.no}" data-lat="${sp.lat}" data-lng="${sp.lng}" data-subname="${sp.name.replace(/"/g, '&quot;')}">
-                  <span class="idx-pin" style="background:${col};opacity:0.85;">${item.no}</span>
+                <button type="button" class="map-index-item sub-index-item" data-no="${escapeHtml(
+                  item.no
+                )}" data-lat="${escapeHtml(sp.lat)}" data-lng="${escapeHtml(
+                sp.lng
+              )}" data-subname="${escapeHtml(sp.name)}">
+                  <span class="idx-pin" style="background:${col};opacity:0.85;">${escapeHtml(item.no)}</span>
                   <span class="idx-text">
-                    <strong>${sp.name}</strong>
-                    <span>${item.provinsi} &bull; ${sp.lat}, ${sp.lng}</span>
+                    <strong>${escapeHtml(sp.name)}</strong>
+                    <span>${escapeHtml(item.provinsi)} &bull; ${escapeHtml(sp.lat)}, ${escapeHtml(sp.lng)}</span>
                   </span>
                 </button>
               `);
@@ -1789,28 +2034,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
         mapIndexList.innerHTML = indexRows.join('');
 
-        mapIndexList.querySelectorAll('.map-index-item').forEach(btn => {
+        mapIndexList.querySelectorAll('.map-index-item').forEach((btn) => {
           btn.addEventListener('click', () => {
             const no = btn.dataset.no;
             const subLat = parseFloat(btn.dataset.lat);
             const subLng = parseFloat(btn.dataset.lng);
             if (!Number.isNaN(subLat) && !Number.isNaN(subLng)) {
-              const col = sectorColors[profilesData.find(p => p.no === no)?.sektor] || '#0284c7';
+              const col = sectorColors[profilesData.find((p) => p.no === no)?.sektor] || '#0284c7';
               ovMap.setView([subLat, subLng], 12);
               L.popup()
                 .setLatLng([subLat, subLng])
                 .setContent(
                   `<div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:200px;">
-                    <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">SUB-TITIK ${no}</span>
-                    <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${btn.dataset.subname}</h4>
-                    <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Koordinat: ${subLat}, ${subLng}</p>
-                    <button type="button" class="popup-detail-btn" data-no="${no}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${no}</button>
+                    <span style="background:${col};color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">SUB-TITIK ${escapeHtml(
+                      no
+                    )}</span>
+                    <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${escapeHtml(
+                      btn.dataset.subname
+                    )}</h4>
+                    <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Koordinat: ${escapeHtml(
+                      subLat
+                    )}, ${escapeHtml(subLng)}</p>
+                    <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
+                      no
+                    )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${escapeHtml(
+                    no
+                  )}</button>
                   </div>`
                 )
                 .openOn(ovMap);
               setTimeout(() => {
-                document.querySelectorAll('.leaflet-popup .popup-detail-btn').forEach(b => {
-                  b.addEventListener('click', () => openDetailModal(b.dataset.no));
+                document.querySelectorAll('.leaflet-popup .popup-detail-btn').forEach((b) => {
+                  b.onclick = () => openDetailModal(b.dataset.no);
                 });
               }, 30);
               return;
@@ -1829,9 +2084,9 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => ovMap.invalidateSize(), 100);
     }
 
-    mapProvBtns.forEach(btn => {
+    mapProvBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        mapProvBtns.forEach(b => b.classList.remove('active'));
+        mapProvBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         updateOverviewMap(btn.dataset.prov);
       });
@@ -1840,7 +2095,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateOverviewMap('all');
   }
 
-  // 8. Slider / Carousel Alur Penerbitan KKPRL (1-7 penuh sampai akhir)
+  // =========================================================================
+  // 9. SLIDER ALUR PENERBITAN KKPRL (TAHAP 1–7)
+  // =========================================================================
   const alurTrack = document.getElementById('alurStepsTrack');
   const alurViewport = document.getElementById('alurCarouselViewport');
   const alurPrevBtn = document.getElementById('alurPrevBtn');
@@ -1870,10 +2127,12 @@ document.addEventListener('DOMContentLoaded', () => {
       alurIndex = Math.min(Math.max(0, alurIndex), maxIdx);
 
       const gap = parseFloat(getComputedStyle(alurTrack).gap) || 16;
-      const viewportWidth = alurViewport ? alurViewport.clientWidth : alurTrack.parentElement?.clientWidth || 0;
+      const viewportWidth = alurViewport
+        ? alurViewport.clientWidth
+        : alurTrack.parentElement?.clientWidth || 0;
       const cardWidth = viewportWidth > 0 ? (viewportWidth - gap * (visible - 1)) / visible : 0;
 
-      cards.forEach(card => {
+      cards.forEach((card) => {
         if (cardWidth > 0) {
           card.style.flex = `0 0 ${cardWidth}px`;
           card.style.width = `${cardWidth}px`;
@@ -1881,7 +2140,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       const stepWidth = cardWidth > 0 ? cardWidth + gap : (cards[0]?.getBoundingClientRect().width || 0) + gap;
-      const maxOffset = Math.max(0, totalCards * stepWidth - gap - viewportWidth);
+      const totalTrackWidth = totalCards * stepWidth - gap;
+      const maxOffset = Math.max(0, totalTrackWidth - viewportWidth);
       const offset = Math.min(alurIndex * stepWidth, maxOffset);
       alurTrack.style.transform = `translate3d(-${offset}px, 0, 0)`;
 
@@ -1914,10 +2174,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!alurDotsBar) return;
       const maxIdx = getMaxIndex();
       alurIndex = Math.min(Math.max(0, alurIndex), maxIdx);
-      alurDotsBar.innerHTML = Array.from({ length: maxIdx + 1 }, (_, i) => {
-        return `<button type="button" class="alur-dot-btn ${i === alurIndex ? 'active' : ''}" data-idx="${i}" aria-label="Tahap ${i + 1}"></button>`;
-      }).join('');
-      alurDotsBar.querySelectorAll('.alur-dot-btn').forEach(dot => {
+      alurDotsBar.innerHTML = Array.from(
+        { length: maxIdx + 1 },
+        (_, i) =>
+          `<button type="button" class="alur-dot-btn ${
+            i === alurIndex ? 'active' : ''
+          }" data-idx="${i}" aria-label="Tahap ${i + 1}"></button>`
+      ).join('');
+
+      alurDotsBar.querySelectorAll('.alur-dot-btn').forEach((dot) => {
         dot.addEventListener('click', () => {
           alurIndex = Number(dot.dataset.idx);
           updateAlurSlider();
@@ -1949,7 +2214,9 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(updateAlurSlider);
   }
 
-  // 9. Formulir Minat Investasi (#minatForm) -> Email & WhatsApp
+  // =========================================================================
+  // 10. FORMULIR MINAT INVESTASI & KONSULTASI (#minatForm)
+  // =========================================================================
   const minatForm = document.getElementById('minatForm');
   const btnWaSubmit = document.getElementById('btnWaSubmit');
   const formStatus = document.getElementById('formStatus');
@@ -1967,13 +2234,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (minatForm && formStatus) {
-    minatForm.addEventListener('submit', e => {
+    minatForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const v = getFormValues();
       const subject = encodeURIComponent(`[${v.jenis}] ${v.profil} - ${v.instansi}`);
       const body = encodeURIComponent(
         `Yth. Kepala Loka Penataan Ruang Laut Serang,\n\n` +
-          `Kami menyampaikan permohonan / minat terkait pemanfaatan ruang laut:\n\n` +
+          `Kami menyampaikan permohonan atau minat terkait pemanfaatan ruang laut:\n\n` +
           `Nama PIC         : ${v.nama}\n` +
           `Instansi/PT      : ${v.instansi}\n` +
           `Email            : ${v.email}\n` +
@@ -2009,10 +2276,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 10. Cek Hash URL saat halaman dimuat
+  // =========================================================================
+  // 11. SINKRONISASI HASH URL SAAT HALAMAN DIMUAT
+  // =========================================================================
   if (window.location.hash.startsWith('#sektor=')) {
     const secParam = decodeURIComponent(window.location.hash.replace('#sektor=', ''));
-    if (profilesData.some(p => p.sektor === secParam)) {
+    if (profilesData.some((p) => p.sektor === secParam)) {
       openSectorPage(secParam, false);
     }
   }
