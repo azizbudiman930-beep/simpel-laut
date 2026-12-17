@@ -106,17 +106,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'Kalimantan Timur': [[-2.50, 115.20], [2.60, 119.10]]
   };
 
-  const kawasanCategoryColors = {
-    'Perikanan Tangkap': '#06b6d4',
-    'Perikanan Budidaya & Garam': '#10b981',
-    'Pariwisata': '#0ea5e9',
-    'Kawasan Industri': '#ef4444',
-    'Pelabuhan': '#f59e0b',
-    'Konservasi & Pesisir': '#22c55e',
-    'Energi & Pertambangan': '#8b5cf6',
-    'Kawasan Lainnya': '#64748b'
-  };
-
   function mapSektorToCard(rawSektor) {
     const s = String(rawSektor || '').toLowerCase();
     if (s.includes('wisata') || s.includes('ekowisata')) return 'Wisata Bahari';
@@ -139,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Banten',
       lokasi: 'Desa Sawarna dan Desa Sawarna Timur (Kec. Bayah); Desa Cilograng dan Desa Cireundeu (Kec. Cilograng), Kabupaten Lebak, Banten',
       sektorRaw: 'Wisata Bahari',
+      ringkasanKawasan: 'Desa Sawarna, Desa Sawarna Timur, Desa Cilograng, Desa Cireundeu',
       pemrakarsa: 'PT Legon Pari Mustika',
       luas: 'Ruang laut 10,17 Ha | Ruang darat 870 Ha',
       nilai: 'Kebutuhan investasi Rp 109 M; realisasi Rp 40 M; KKPRL terbit untuk 4 lokasi; AMDAL dan SPPL; izin usaha dalam proses',
@@ -161,6 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Banten',
       lokasi: 'Delapan pulau kecil di perairan Banten: 2A Pulau Lima (Teluk Banten), 2B Pulau Sangiang (Selat Sunda), 2C Pulau Panjang (Teluk Banten), 2D Pulau Tunda (Kec. Tirtayasa, Kab. Serang), 2E Pulau Liwungan (Kab. Pandeglang), 2F Pulau Umang, 2G Pulau Merak Kecil, 2H Pulau Merak Besar',
       sektorRaw: 'Wisata Bahari',
+      ringkasanKawasan: 'Pulau Lima, Pulau Sangiang, Pulau Panjang, Pulau Tunda, Pulau Liwungan, Pulau Umang, Pulau Merak Kecil, Pulau Merak Besar',
       pemrakarsa: 'Tidak dicantumkan (katalog web: LPRL Serang / mitra wisata bahari)',
       luas: 'Tidak dicantumkan (P. Tunda ±289,79 ha; P. Sangiang ±700 ha)',
       nilai: 'Tidak dicantumkan; terbuka untuk kemitraan dan investasi wisata bahari',
@@ -255,9 +246,9 @@ document.addEventListener('DOMContentLoaded', () => {
       luas: 'Pabrik 2 Ha (PIER) dan tambak 10 Ha di Rejoso',
       nilai: 'CAPEX Rp 449,5 M; IRR 18,23%; NPV Rp 70,2 M; payback 4 tahun 3 bulan; investasi langsung atau kemitraan petani tambak; lahan PIER beli atau sewa (Rp 250 ribu/m²/tahun; tax allowance)',
       zonasi: 'Zona Industri dan Perikanan Budidaya (sesuai katalog web)',
-      lat: -7.6415,
-      lng: 112.8365,
-      coordText: '-7.6415, 112.8365',
+      lat: -7.640221,
+      lng: 112.821524,
+      coordText: '-7.640221, 112.821524',
       gmapsQuery: 'PIER Pasuruan',
       deskripsi: 'Konsep nol limbah: udang beku 960 ton dan kitosan 90,6 ton per tahun. Dekat Tanjung Perak dan Juanda (±50 menit). Pasar ekspor: AS, Jepang, Uni Eropa, Tiongkok, ASEAN.'
     },
@@ -511,9 +502,9 @@ document.addEventListener('DOMContentLoaded', () => {
       luas: 'Rencana reklamasi area A2 ±54 ha',
       nilai: 'Tidak dicantumkan; memerlukan KKPRL',
       zonasi: 'Zona Pelabuhan Laut',
-      lat: 1.057681,
-      lng: 104.128561,
-      coordText: '1.057681, 104.128561',
+      lat: -7.31668,
+      lng: 112.689237,
+      coordText: '-7.31668, 112.689237',
       gmapsQuery: 'Wiraraja Industrial Estate Bangkalan',
       deskripsi: 'Batas area reklamasi berbatasan dengan alur pelayaran kapal.'
     },
@@ -523,6 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Kalimantan Timur',
       lokasi: 'Kec. Muara Jawa dan Kec. Samboja, Kab. Kutai Kartanegara; KPI Kariangau, Kec. Balikpapan Barat, Kota Balikpapan, Kalimantan Timur',
       sektorRaw: 'Industri Perikanan',
+      ringkasanKawasan: 'Kec. Muara Jawa, Kec. Samboja, KPI Kariangau',
       pemrakarsa: 'Investor (Masterplan; dukungan infrastruktur dan perizinan Pemda)',
       luas: 'Budidaya udang 251,75 ha (lahan masyarakat Rp 30.000–150.000/m²); KPI Kariangau 5 ha (lahan masyarakat Rp 1,5–2 juta/m²)',
       nilai: 'CAPEX Rp 843,05 M; NPV Rp 697,30 M; payback 7 th 11 bln; pendanaan 70% pinjaman, 30% ekuitas (WACC 1,070% & IRR 1,673% sesuai tertulis, perlu dicek)',
@@ -543,6 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Kalimantan Timur',
       lokasi: '1. Kepulauan Derawan (Kab. Berau), 2. TWA Pulau Sangalaki (Kab. Berau), 3. Pulau Miang (Kab. Kutai Timur), 4. Pangempang Coral Reef (Muara Badak, Kutai Kartanegara), 5. Pulau Segajah (Kab. Berau / Bontang), 6. Pantai Ambalat (Samboja, Kutai Kartanegara), 7. Pantai Nipah-Nipah (Penajam Paser Utara)',
       sektorRaw: 'Wisata Bahari',
+      ringkasanKawasan: 'Pulau Derawan, Pulau Sangalaki, Pulau Miang, Pangempang Muara Badak, Pulau Segajah, Pantai Ambalat, Pantai Nipah-Nipah',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Tidak dicantumkan di buku (7 destinasi wisata bahari)',
       nilai: 'Tidak dicantumkan di buku',
@@ -567,6 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Kalimantan Timur',
       lokasi: 'WK Mahakam, WK Sanga Sanga, WK East Kalimantan & Attaka, Lapangan Karamba (WK Wain PC), Blok Giga, Blok Gula & Samboja, Kalimantan Timur',
       sektorRaw: 'Migas',
+      ringkasanKawasan: 'WK Mahakam, WK Sanga Sanga, WK East Kalimantan & Attaka, Lapangan Karamba, Blok Gula & Samboja',
       pemrakarsa: 'PT Pertamina Hulu Mahakam (PHM), PT Pertamina Hulu Sanga Sanga (PHSS), PT Pertamina Hulu Kalimantan Timur (PHKT), PT ISOG & SKK Migas',
       luas: 'Wilayah kerja berupa area (bukan titik)',
       nilai: 'Operasional hulu migas & temuan blok/sumur baru (2026)',
@@ -621,6 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Barat',
       lokasi: 'Pelabuhanratu (Sukabumi); Cisolok; Pameungpeuk (Garut); Pangandaran; Indramayu; Subang; Cirebon, Jawa Barat',
       sektorRaw: 'Industri Perikanan',
+      ringkasanKawasan: 'Pelabuhanratu, Cisolok, Pameungpeuk, Pangandaran, Indramayu, Subang, Cirebon',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
@@ -645,6 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Barat',
       lokasi: 'Pantura: Indramayu, Subang, Karawang, Bekasi, Cirebon; Pansela: Sukabumi, Garut, Tasikmalaya, Cianjur, Pangandaran, Jawa Barat',
       sektorRaw: 'Industri Perikanan',
+      ringkasanKawasan: 'Indramayu, Subang, Karawang, Bekasi, Cirebon, Sukabumi, Garut, Tasikmalaya, Cianjur, Pangandaran',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
@@ -672,20 +668,21 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Barat',
       lokasi: 'Indramayu; Subang; Karawang; Cirebon; Sukabumi; Pangandaran, Jawa Barat',
       sektorRaw: 'Industri Perikanan',
+      ringkasanKawasan: 'Indramayu, Subang, Karawang, Cirebon, Sukabumi, Pangandaran',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
       zonasi: 'Tidak dicantumkan',
       lat: -6.318258,
       lng: 108.326027,
-      coordText: 'indramayu (-6.318258, 108.326027), subang (-6.611823, 107.730428). karawang (-6.314300, 107.316388), cirebon (-6.752872, 108.591029), sukabumi (-6.927626, 106.955705), pangandaran (-7.690529, 108.663933)',
+      coordText: 'indramayu (-6.318258, 108.326027), subang (-6.226526, 107.652838). karawang (-6.176795, 107.539331), cirebon (-6.752872, 108.591029), sukabumi (-7.029098, 106.544304), pangandaran (-7.690529, 108.663933)',
       gmapsQuery: 'Cirebon Jawa Barat',
       deskripsi: 'Pengalengan ikan; Fillet dan ikan beku; Pengolahan udang dan cumi; Tepung dan minyak ikan; Kolagen, gelatin, bioteknologi kelautan; Pakan ikan dan udang.',
       subPoints: [
-        { name: 'subang', lat: -6.611823, lng: 107.730428, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
-        { name: 'karawang', lat: -6.3143, lng: 107.316388, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'subang', lat: -6.226526, lng: 107.652838, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'karawang', lat: -6.176795, lng: 107.539331, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
         { name: 'cirebon', lat: -6.752872, lng: 108.591029, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
-        { name: 'sukabumi', lat: -6.927626, lng: 106.955705, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
+        { name: 'sukabumi', lat: -7.029098, lng: 106.544304, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
         { name: 'pangandaran', lat: -7.690529, lng: 108.663933, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' }
       ]
     },
@@ -695,6 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Barat',
       lokasi: 'Indramayu; Cirebon; Karawang, Jawa Barat',
       sektorRaw: 'Industri Garam',
+      ringkasanKawasan: 'Indramayu, Cirebon, Karawang',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
@@ -715,6 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Barat',
       lokasi: 'Pangandaran; Batu Karas; Palabuhanratu; Ujung Genteng; Ciletuh; Rancabuaya; Pesisir selatan Cianjur, Jawa Barat',
       sektorRaw: 'Wisata Bahari',
+      ringkasanKawasan: 'Pangandaran, Batu Karas, Palabuhanratu, Ujung Genteng, Ciletuh, Rancabuaya, Pesisir selatan Cianjur',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
@@ -739,6 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Barat',
       lokasi: 'Perairan selatan Sukabumi, Garut, Tasikmalaya, Pangandaran; Perairan utara Jawa Barat',
       sektorRaw: 'Energi',
+      ringkasanKawasan: 'Sukabumi, Garut, Tasikmalaya, Pangandaran, Perairan utara Jawa Barat',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Lokasi potensial berupa wilayah',
       nilai: 'Tidak dicantumkan',
@@ -792,6 +792,7 @@ document.addEventListener('DOMContentLoaded', () => {
       provinsi: 'Jawa Tengah',
       lokasi: 'Kec. Gringsing, Kec. Banyuputih, dan Kec. Subah, Batang, Jawa Tengah',
       sektorRaw: 'Kawasan Industri',
+      ringkasanKawasan: 'Kec. Gringsing, Kec. Banyuputih, Kec. Subah',
       pemrakarsa: 'Tidak dicantumkan',
       luas: 'Kluster 1 seluas 3.100 ha (kavling industri 56,31%, RTH 18,71%, jalan–saluran 11,65%)',
       nilai: 'Tidak dicantumkan',
@@ -829,451 +830,15 @@ document.addEventListener('DOMContentLoaded', () => {
     sektor: mapSektorToCard(p.sektorRaw)
   }));
 
-  // =========================================================================
-  // 4. LOADER DATA KAWASAN / RENCANA ZONASI (LOKAL DATA/ + FALLBACK DRIVE)
-  // =========================================================================
-  const allAreaJsonFile = 'data/profil_investasi_allarea.json';
-  const areaSources = [
-    { local: 'data/kaltim_k_pemanfaatanumum.json', driveId: '1K55AmtPLhGk13mwQ-ONIMUpKe4Sw5oJL', name: 'kaltim_k_pemanfaatanumum.json' },
-    { local: 'data/kaltim_k_konservasi.json', driveId: '1zw35Ymbbh6jtcl7tOgm_oGV60Di3JwBJ', name: 'kaltim_k_konservasi.json' },
-    { local: 'data/kaltim_k_alurlaut.json', driveId: '1Tzyrf1YDqvljPsC2y7OSiJZ7ZGTyiLIS', name: 'kaltim_k_alurlaut.json' },
-    { local: 'data/kalbar_k_pemanfaatanumum.json', driveId: '115-5De7vHbEDyJi4M_vzXUqig8uXfyrV', name: 'kalbar_k_pemanfaatanumum.json' },
-    { local: 'data/kalbar_k_kkp3k.json', driveId: '1EC5kmETvzCaQH2jebagvVOE5NvS1MzFG', name: 'kalbar_k_kkp3k.json' },
-    { local: 'data/kalbar_k_kkp.json', driveId: '10jxgQ2j-_9JF0QN7bPAGztIvGxWtzvSn', name: 'kalbar_k_kkp.json' },
-    { local: 'data/kalbar_k_cagaralam.json', driveId: '1TPm3ZksdeQWum-Nb63gREwdhbQ-r8T0g', name: 'kalbar_k_cagaralam.json' },
-    { local: 'data/jkt_k_suakamargasatwa.json', driveId: '1rs5-RVaJ_dIvlY0ry4kYY1Q9U-USBiHW', name: 'jkt_k_suakamargasatwa.json' },
-    { local: 'data/jkt_k_pemanfaatanumum.json', driveId: '1QAkD-AGPtPD4Uw4ALIk69o4P6_6LgsSm', name: 'jkt_k_pemanfaatanumum.json' },
-    { local: 'data/jkt_k_konservasiperairan.json', driveId: '1HohHFTnyg2jcE77j3yMq6rYDFsXEcckZ', name: 'jkt_k_konservasiperairan.json' },
-    { local: 'data/jkt_k_hutanlindung.json', driveId: '17M2dVj0BMIfzZABtKCV9z4iuJIXN_19L', name: 'jkt_k_hutanlindung.json' },
-    { local: 'data/jkt_k_cagaralam.json', driveId: '1Pw64f361OdQn8Z5xi-1ljwO_9RGDf7bj', name: 'jkt_k_cagaralam.json' },
-    { local: 'data/jatim_k_oemanfaatanumum.json', driveId: '1Qm4sJD6HUfE--8zgIjl5zceZmVGCQdaO', name: 'jatim_k_oemanfaatanumum.json' },
-    { local: 'data/jatim_k_konservasi.json', driveId: '1KJ2OotlGtYKh3Ua9LoDmq5wpCKn6UalB', name: 'jatim_k_konservasi.json' },
-    { local: 'data/jateng_ksnt_ppkt.json', driveId: '181VHOoTgxbN5B2GrtZooMbUF-brX1D_t', name: 'jateng_ksnt_ppkt.json' },
-    { local: 'data/jateng_k_pemanfaatanumum.json', driveId: '1nIPQenIBGo4gYG4oiOEog1u9uQWkYLuP', name: 'jateng_k_pemanfaatanumum.json' },
-    { local: 'data/jateng_k_konservasi.json', driveId: '1mV-fQDxJxTG9zCG2A5o5zIOBQk4BvNJu', name: 'jateng_k_konservasi.json' },
-    { local: 'data/jabar_k_pemanfaatanumum.json', driveId: '1Gr1HgfP8mmuhqpNpnJkjiU3G4m9XTFVx', name: 'jabar_k_pemanfaatanumum.json' },
-    { local: 'data/jabar_k_konservasimaritim.json', driveId: '1mz4TX7MLxiYkdKr8TCincYn-85NWW9XD', name: 'jabar_k_konservasimaritim.json' },
-    { local: 'data/jabar_k_konservasilainnya.json', driveId: '1nvrwyryxib0I2N2RXwL_tRdXwwSlUwfw', name: 'jabar_k_konservasilainnya.json' },
-    { local: 'data/banten_k_pemanfaatanumum.json', driveId: '18KS3qv8W9U152LL8EW6yRhcMcaKwsDzo', name: 'banten_k_pemanfaatanumum.json' },
-    { local: 'data/banten_k_konservasimaritim.json', driveId: '1YtZ2dGJsjFrQruDlCURBMp4YIqjh_RZf', name: 'banten_k_konservasimaritim.json' },
-    { local: 'data/banten_k_konservasilainnya.json', driveId: '1Lq93rn_nU05ZoeJhpibaQVjTTpuOyLFu', name: 'banten_k_konservasilainnya.json' }
-  ];
-
-  let allAreaFeaturesCache = null;
-
-  function extractFeaturesFromJson(json) {
-    if (!json) return [];
-    if (Array.isArray(json)) {
-      return json.flatMap((item) => extractFeaturesFromJson(item));
+  function getRingkasanTanpaKoordinat(item) {
+    if (item.ringkasanKawasan) {
+      return `Sektor ${item.sektorRaw} • ${item.ringkasanKawasan}`;
     }
-    if (typeof json !== 'object') return [];
-    if (json.type === 'FeatureCollection' && Array.isArray(json.features)) {
-      return json.features.filter((f) => f && f.geometry);
-    }
-    if (json.type === 'Feature' && json.geometry) {
-      return [json];
-    }
-    if (
-      ['Point', 'MultiPoint', 'LineString', 'MultiLineString', 'Polygon', 'MultiPolygon', 'GeometryCollection'].includes(
-        json.type
-      )
-    ) {
-      return [{ type: 'Feature', properties: {}, geometry: json }];
-    }
-    if (Array.isArray(json.features)) {
-      return json.features.filter((f) => f && f.geometry);
-    }
-    return [];
-  }
-
-  function utmToLngLat(easting, northing, zone = 48, isSouthern = true) {
-    const a = 6378137.0;
-    const f = 1 / 298.257223563;
-    const k0 = 0.9996;
-    const e2 = f * (2 - f);
-    const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
-    const ep2 = e2 / (1 - e2);
-
-    const x = easting - 500000.0;
-    const y = isSouthern ? northing - 10000000.0 : northing;
-
-    const m = y / k0;
-    const mu = m / (a * (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 * e2 * e2) / 256));
-
-    const phi1 =
-      mu +
-      ((3 * e1) / 2 - (27 * Math.pow(e1, 3)) / 32) * Math.sin(2 * mu) +
-      ((21 * Math.pow(e1, 2)) / 16 - (55 * Math.pow(e1, 4)) / 32) * Math.sin(4 * mu) +
-      ((151 * Math.pow(e1, 3)) / 96) * Math.sin(6 * mu) +
-      ((1097 * Math.pow(e1, 4)) / 512) * Math.sin(8 * mu);
-
-    const sinPhi1 = Math.sin(phi1);
-    const cosPhi1 = Math.cos(phi1);
-    const tanPhi1 = Math.tan(phi1);
-
-    const n1 = a / Math.sqrt(1 - e2 * sinPhi1 * sinPhi1);
-    const t1 = tanPhi1 * tanPhi1;
-    const c1 = ep2 * cosPhi1 * cosPhi1;
-    const r1 = (a * (1 - e2)) / Math.pow(1 - e2 * sinPhi1 * sinPhi1, 1.5);
-    const d = x / (n1 * k0);
-
-    const latRad =
-      phi1 -
-      ((n1 * tanPhi1) / r1) *
-        ((d * d) / 2 -
-          ((5 + 3 * t1 + 10 * c1 - 4 * c1 * c1 - 9 * ep2) * Math.pow(d, 4)) / 24 +
-          ((61 + 90 * t1 + 298 * c1 + 45 * t1 * t1 - 252 * ep2 - 3 * c1 * c1) * Math.pow(d, 6)) / 720);
-
-    const lonOrigin = ((zone - 1) * 6 - 180 + 3) * (Math.PI / 180);
-    const lngRad =
-      lonOrigin +
-      (d -
-        ((1 + 2 * t1 + c1) * Math.pow(d, 3)) / 6 +
-        ((5 - 2 * c1 + 28 * t1 - 3 * c1 * c1 + 8 * ep2 + 24 * t1 * t1) * Math.pow(d, 5)) / 120) /
-        cosPhi1;
-
-    return [
-      Number((lngRad * (180 / Math.PI)).toFixed(6)),
-      Number((latRad * (180 / Math.PI)).toFixed(6))
-    ];
-  }
-
-  function guessUtmZone(easting, northing, hintText = '') {
-    const s = String(hintText || '').toLowerCase();
-    if (s.includes('kalimantan timur') || s.includes('kaltim') || s.includes('50s') || s.includes('50n')) {
-      return { zone: 50, isSouthern: northing > 5000000 };
-    }
-    if (s.includes('kalimantan barat') || s.includes('kalbar') || s.includes('49s') || s.includes('49n')) {
-      return { zone: 49, isSouthern: northing > 5000000 };
-    }
-    if (s.includes('jawa timur') || s.includes('jatim') || s.includes('49s')) {
-      return { zone: 49, isSouthern: true };
-    }
-    if (s.includes('jawa tengah') || s.includes('jateng')) {
-      return { zone: 49, isSouthern: true };
-    }
-    if (easting >= 600000 && northing > 9500000) {
-      return { zone: 50, isSouthern: true };
-    }
-    return { zone: 48, isSouthern: true };
-  }
-
-  function normalizeCoordinatePair(pair, hintText = '') {
-    if (!Array.isArray(pair) || pair.length < 2) return pair;
-    const x = Number(pair[0]);
-    const y = Number(pair[1]);
-    if (!Number.isFinite(x) || !Number.isFinite(y)) return pair;
-
-    if (Math.abs(x) <= 180 && Math.abs(y) <= 90) {
-      return pair.slice(0, 2);
-    }
-
-    if (Math.abs(x) > 180 && Math.abs(y) > 1000) {
-      const { zone, isSouthern } = guessUtmZone(x, y, hintText);
-      return utmToLngLat(x, y, zone, isSouthern);
-    }
-
-    return pair.slice(0, 2);
-  }
-
-  function sanitizeCoordsRecursive(coords, hintText = '') {
-    if (!Array.isArray(coords) || coords.length === 0) return coords;
-    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
-      return normalizeCoordinatePair(coords, hintText);
-    }
-    return coords.map((item) => sanitizeCoordsRecursive(item, hintText));
-  }
-
-  function sanitizeGeometry(geometry, hintText = '') {
-    if (!geometry || !geometry.type) return null;
-    if (geometry.type === 'GeometryCollection' && Array.isArray(geometry.geometries)) {
-      const geoms = geometry.geometries.map((g) => sanitizeGeometry(g, hintText)).filter(Boolean);
-      return geoms.length ? { type: 'GeometryCollection', geometries: geoms } : null;
-    }
-    if (!geometry.coordinates) return null;
-    return {
-      type: geometry.type,
-      coordinates: sanitizeCoordsRecursive(geometry.coordinates, hintText)
-    };
-  }
-
-  function normalizeProvName(raw) {
-    const s = String(raw || '').toLowerCase();
-    if (s.includes('banten')) return 'Banten';
-    if (s.includes('jakarta') || s.includes('jkt') || s.includes('dki')) return 'DKI Jakarta';
-    if (s.includes('jawa barat') || s.includes('jabar')) return 'Jawa Barat';
-    if (s.includes('jawa tengah') || s.includes('jateng')) return 'Jawa Tengah';
-    if (s.includes('jawa timur') || s.includes('jatim')) return 'Jawa Timur';
-    if (s.includes('kalimantan barat') || s.includes('kalbar')) return 'Kalimantan Barat';
-    if (s.includes('kalimantan timur') || s.includes('kaltim')) return 'Kalimantan Timur';
-    return 'Kawasan Umum';
-  }
-
-  function extractFirstLonLat(geometry) {
-    if (!geometry) return null;
-    const stack = [geometry.coordinates || geometry.geometries || []];
-    while (stack.length > 0) {
-      const cur = stack.pop();
-      if (!Array.isArray(cur) || cur.length === 0) continue;
-      if (typeof cur[0] === 'number' && typeof cur[1] === 'number') {
-        const [lng, lat] = normalizeCoordinatePair(cur);
-        if (Number.isFinite(lng) && Number.isFinite(lat) && Math.abs(lng) <= 180 && Math.abs(lat) <= 90) {
-          return [lng, lat];
-        }
-      } else {
-        for (let i = cur.length - 1; i >= 0; i--) {
-          stack.push(cur[i]);
-        }
-      }
-    }
-    return null;
-  }
-
-  function detectProvFromFeature(feature, jsonRoot, sourceLabel = '') {
-    const props = (feature && feature.properties) || {};
-    const candidate = [
-      props.provinsi,
-      props.PROVINSI,
-      props.prov,
-      props.PROV,
-      props.wadmpr,
-      props.WADMPR,
-      props.sumber,
-      props.file,
-      props.layer,
-      props.nama_file,
-      props.namobj,
-      props.NAMOBJ,
-      feature && feature.provinsi,
-      jsonRoot && (jsonRoot.provinsi || jsonRoot.name),
-      sourceLabel
-    ]
-      .filter(Boolean)
-      .join(' ');
-
-    const norm = normalizeProvName(candidate);
-    if (norm !== 'Kawasan Umum') return norm;
-
-    const pt = extractFirstLonLat(feature && feature.geometry);
-    if (pt) {
-      const [lng, lat] = pt;
-      if (lng >= 105.0 && lng <= 106.8 && lat >= -7.2 && lat <= -5.7) return 'Banten';
-      if (lng >= 106.6 && lng <= 107.0 && lat >= -6.4 && lat <= -5.2) return 'DKI Jakarta';
-      if (lng >= 106.3 && lng <= 108.9 && lat >= -7.9 && lat <= -5.8) return 'Jawa Barat';
-      if (lng >= 108.5 && lng <= 111.8 && lat >= -8.1 && lat <= -6.3) return 'Jawa Tengah';
-      if (lng >= 110.9 && lng <= 114.7 && lat >= -8.9 && lat <= -6.6) return 'Jawa Timur';
-      if (lng >= 108.4 && lng <= 114.2 && lat >= -3.2 && lat <= 2.1) return 'Kalimantan Barat';
-      if (lng >= 115.2 && lng <= 119.1 && lat >= -2.5 && lat <= 2.6) return 'Kalimantan Timur';
-    }
-    return 'Kawasan Umum';
-  }
-
-  function detectKawasanCategory(feature, jsonRoot, sourceLabel = '') {
-    const props = (feature && feature.properties) || {};
-    const labelText = [
-      props.kawasan,
-      props.KAWASAN,
-      props.zona,
-      props.ZONA,
-      props.namobj,
-      props.NAMOBJ,
-      props.nama,
-      props.NAMA,
-      props.ket,
-      props.KET,
-      props.remark,
-      props.REMARK,
-      props.kategori,
-      props.KATEGORI,
-      props.jenis,
-      props.JENIS,
-      props.sumber,
-      props.file,
-      props.layer,
-      props.nama_file,
-      feature && feature.kawasan,
-      feature && feature.zona,
-      feature && feature.sumber,
-      jsonRoot && jsonRoot.name,
-      sourceLabel
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-
-    if (labelText.includes('ptangkap') || labelText.includes('tangkap')) return 'Perikanan Tangkap';
-    if (
-      labelText.includes('pbubidaya') ||
-      labelText.includes('budidaya') ||
-      labelText.includes('garam') ||
-      labelText.includes('pergaraman')
-    ) {
-      return 'Perikanan Budidaya & Garam';
-    }
-    if (labelText.includes('pariwisata') || labelText.includes('wisata')) return 'Pariwisata';
-    if (labelText.includes('industri')) return 'Kawasan Industri';
-    if (
-      labelText.includes('pelabuhan') ||
-      labelText.includes('pelabuhanikan') ||
-      labelText.includes('pelabuhanlaut') ||
-      labelText.includes('alurlaut')
-    ) {
-      return 'Pelabuhan';
-    }
-    if (
-      labelText.includes('konservasi') ||
-      labelText.includes('mangrove') ||
-      labelText.includes('taman') ||
-      labelText.includes('cagar') ||
-      labelText.includes('lindung') ||
-      labelText.includes('suaka') ||
-      labelText.includes('kkp') ||
-      labelText.includes('ksn')
-    ) {
-      return 'Konservasi & Pesisir';
-    }
-    if (
-      labelText.includes('energi') ||
-      labelText.includes('pertambangan') ||
-      labelText.includes('minyak') ||
-      labelText.includes('gas') ||
-      labelText.includes('batubara') ||
-      labelText.includes('pipa')
-    ) {
-      return 'Energi & Pertambangan';
-    }
-    return 'Kawasan Lainnya';
-  }
-
-  function simplifyRing(ring, step = 3) {
-    if (!Array.isArray(ring) || ring.length <= 16) return ring;
-    const out = [];
-    for (let i = 0; i < ring.length; i += step) {
-      out.push(ring[i]);
-    }
-    const first = ring[0];
-    const last = ring[ring.length - 1];
-    if (first && last && first[0] === last[0] && first[1] === last[1]) {
-      if (out.length === 0 || out[0][0] !== first[0] || out[0][1] !== first[1]) {
-        out.unshift(first);
-      }
-      const prev = out[out.length - 1];
-      if (!prev || prev[0] !== last[0] || prev[1] !== last[1]) {
-        out.push(last);
-      }
-      return out.length >= 4 ? out : ring;
-    }
-    const prev = out[out.length - 1];
-    if (last && (!prev || prev[0] !== last[0] || prev[1] !== last[1])) {
-      out.push(last);
-    }
-    return out.length >= 2 ? out : ring;
-  }
-
-  function simplifyCoords(coords, step = 3) {
-    if (!Array.isArray(coords) || coords.length === 0) return coords;
-    if (typeof coords[0] === 'number') return coords;
-    if (typeof coords[0][0] === 'number') {
-      return simplifyRing(coords, step);
-    }
-    return coords.map((ring) => simplifyCoords(ring, step));
-  }
-
-  function lightenFeaturesForFastRender(features, step = 3, maxFeatures = 2500) {
-    const sliced = features
-      .slice(0, maxFeatures)
-      .map((f) => {
-        if (!f || !f.geometry) return null;
-        const cleanGeom = sanitizeGeometry(f.geometry);
-        if (!cleanGeom || !cleanGeom.coordinates) return null;
-        return {
-          type: 'Feature',
-          properties: {},
-          geometry: {
-            type: cleanGeom.type,
-            coordinates: simplifyCoords(cleanGeom.coordinates, step)
-          }
-        };
-      })
-      .filter(Boolean);
-    return { type: 'FeatureCollection', features: sliced };
-  }
-
-  async function tryFetchJsonFromUrls(urls) {
-    for (const url of urls) {
-      if (!url) continue;
-      try {
-        const res = await fetch(url, { cache: 'default' });
-        if (!res.ok) continue;
-        const text = await res.text();
-        const trimmed = text.trim();
-        if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) continue;
-        return JSON.parse(trimmed);
-      } catch (_err) {
-        // Coba URL kandidat berikutnya
-      }
-    }
-    return null;
-  }
-
-  async function fetchAllAreaFeatures() {
-    if (allAreaFeaturesCache) return allAreaFeaturesCache;
-
-    const buildNormalizedEntries = (rawList, jsonRoot, label) =>
-      rawList
-        .map((f) => {
-          const prov = detectProvFromFeature(f, jsonRoot, label);
-          const category = detectKawasanCategory(f, jsonRoot, label);
-          const cleanGeom = sanitizeGeometry(f.geometry, `${prov} ${label}`);
-          if (!cleanGeom) return null;
-          return {
-            prov,
-            category,
-            color: kawasanCategoryColors[category] || '#0284c7',
-            feature: {
-              type: 'Feature',
-              properties: f.properties || {},
-              geometry: cleanGeom
-            }
-          };
-        })
-        .filter(Boolean);
-
-    try {
-      const res = await fetch(allAreaJsonFile, { cache: 'no-cache' });
-      if (res.ok) {
-        const json = await res.json();
-        const rawList = extractFeaturesFromJson(json);
-        if (rawList.length > 0) {
-          allAreaFeaturesCache = buildNormalizedEntries(rawList, json, allAreaJsonFile);
-          return allAreaFeaturesCache;
-        }
-      }
-    } catch (_err) {
-      // Lanjut ke pemuatan per file kawasan (lokal / Google Drive)
-    }
-
-    const collected = [];
-    await Promise.all(
-      areaSources.map(async (src) => {
-        const candidateUrls = [
-          src.local,
-          src.driveId ? `https://drive.usercontent.google.com/download?id=${src.driveId}&export=download&confirm=t` : null,
-          src.driveId ? `https://drive.google.com/uc?export=download&id=${src.driveId}` : null
-        ];
-        const json = await tryFetchJsonFromUrls(candidateUrls);
-        if (!json) return;
-        const feats = extractFeaturesFromJson(json);
-        collected.push(...buildNormalizedEntries(feats, json, src.name));
-      })
-    );
-
-    allAreaFeaturesCache = collected;
-    return allAreaFeaturesCache;
+    return `Sektor ${item.sektorRaw}`;
   }
 
   // =========================================================================
-  // 5. ISI DROPDOWN LOKASI DI FORMULIR (#fProfil)
+  // 4. ISI DROPDOWN LOKASI DI FORMULIR (#fProfil)
   // =========================================================================
   const fProfilSelect = document.getElementById('fProfil');
   if (fProfilSelect) {
@@ -1286,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6. NAVIGASI BERANDA (#homeView) & HALAMAN SEKTOR (#sectorPageView)
+  // 5. NAVIGASI BERANDA (#homeView) & HALAMAN SEKTOR (#sectorPageView)
   // =========================================================================
   const homeView = document.getElementById('homeView');
   const sectorPageView = document.getElementById('sectorPageView');
@@ -1340,7 +905,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="sn-badge">PROFIL ${escapeHtml(item.no)}</span>
           <div>
             <span class="sn-title">${escapeHtml(item.title)}</span>
-            <span class="sn-sub">${escapeHtml(item.pemrakarsa)} &bull; ${escapeHtml(item.sektorRaw)}</span>
+            <span class="sn-sub">Sektor ${escapeHtml(item.sektorRaw)}</span>
           </div>
         </div>
         <div class="sn-right">
@@ -1453,14 +1018,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 7. MODAL DETAIL KATALOG + PETA MINI + OVERLAY KAWASAN RZ
+  // 6. MODAL DETAIL KATALOG + PETA MINI
   // =========================================================================
   const detailModal = document.getElementById('detailModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalRzStatusPill = document.getElementById('modalRzStatusPill');
   let modalMap = null;
   let modalMarkersLayer = null;
-  let modalRzLayer = null;
   let modalOpenToken = 0;
 
   function openDetailModal(no) {
@@ -1500,9 +1064,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setText(
       'modalMapNote',
       valid
-        ? `Koordinat acuan: ${item.coordText}. Zonasi tercatat: ${item.zonasi}.`
-        : `Koordinat titik belum tersedia di dokumen (${item.coordText}). Peta menampilkan cakupan kawasan.`
+        ? `Koordinat acuan: ${item.coordText}.`
+        : `Koordinat titik belum tersedia di dokumen (${item.coordText}). Peta menampilkan cakupan wilayah.`
     );
+
+    if (modalRzStatusPill) {
+      modalRzStatusPill.textContent = item.sektorRaw;
+    }
 
     const gmapsLink = document.getElementById('btnModalGmaps');
     if (gmapsLink) {
@@ -1543,53 +1111,18 @@ document.addEventListener('DOMContentLoaded', () => {
           maxZoom: 18
         }).addTo(modalMap);
 
-        modalRzLayer = L.layerGroup().addTo(modalMap);
         modalMarkersLayer = L.layerGroup().addTo(modalMap);
       }
 
       modalMap.invalidateSize();
       modalMap.setView(center, zoom);
-      modalRzLayer.clearLayers();
       modalMarkersLayer.clearLayers();
-
-      if (modalRzStatusPill) {
-        modalRzStatusPill.textContent = 'Memuat overlay RZ...';
-      }
-
-      fetchAllAreaFeatures().then((allFeats) => {
-        if (currentToken !== modalOpenToken) return;
-        modalRzLayer.clearLayers();
-        const matched = allFeats.filter((f) => f.prov === item.provinsi);
-        if (modalRzStatusPill) {
-          modalRzStatusPill.textContent =
-            matched.length > 0 ? `${matched.length} Fitur ${item.provinsi}` : 'Fitur Tidak Ditemukan';
-        }
-        const byCat = new Map();
-        matched.forEach((entry) => {
-          if (!byCat.has(entry.category)) {
-            byCat.set(entry.category, { color: entry.color, features: [] });
-          }
-          byCat.get(entry.category).features.push(entry.feature);
-        });
-        byCat.forEach(({ color, features }) => {
-          const lightGeo = lightenFeaturesForFastRender(features, 3, 500);
-          L.geoJSON(lightGeo, {
-            interactive: false,
-            style: {
-              color,
-              weight: 1.4,
-              fillColor: color,
-              fillOpacity: 0.2
-            }
-          }).addTo(modalRzLayer);
-        });
-      });
 
       if (valid) {
         L.marker([item.lat, item.lng])
           .addTo(modalMarkersLayer)
           .bindPopup(
-            `<strong>[${escapeHtml(item.no)}] ${escapeHtml(item.title)}</strong><br>${escapeHtml(item.coordText)}`
+            `<strong>[${escapeHtml(item.no)}] ${escapeHtml(item.title)}</strong><br>${escapeHtml(item.sektorRaw)}`
           )
           .openPopup();
       }
@@ -1606,9 +1139,7 @@ document.addEventListener('DOMContentLoaded', () => {
           })
             .addTo(modalMarkersLayer)
             .bindPopup(
-              `<strong>${escapeHtml(sp.name)}</strong><br>Koordinat: ${escapeHtml(sp.lat)}, ${escapeHtml(
-                sp.lng
-              )}<br><small>${escapeHtml(sp.note || '')}</small>`
+              `<strong>${escapeHtml(sp.name)}</strong><br><small>${escapeHtml(sp.note || item.sektorRaw)}</small>`
             );
         });
       }
@@ -1633,13 +1164,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 8. PETA SEBARAN UTAMA: FILTER PROVINSI + KONTROL LAYER + DAFTAR TITIK
+  // 7. PETA SEBARAN UTAMA: FILTER PROVINSI + IKON BASEMAP + DAFTAR TITIK
   // =========================================================================
   const overviewMapEl = document.getElementById('overviewMap');
   const mapProvBtns = document.querySelectorAll('.map-prov-btn');
   const mapIndexList = document.getElementById('mapIndexList');
   const mapLegendTitle = document.getElementById('mapLegendTitle');
-  const rzLayerStatus = document.getElementById('rzLayerStatus');
 
   if (overviewMapEl && typeof L !== 'undefined') {
     ovMap = L.map('overviewMap', {
@@ -1660,30 +1190,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     satLayer.addTo(ovMap);
 
-    let currentProvFilter = 'all';
-    const categoryGroupMap = new Map();
     const markersLayer = L.layerGroup().addTo(ovMap);
     let markerRefs = {};
 
     const controlBox = L.control({ position: 'topright' });
     controlBox.onAdd = () => {
-      const div = L.DomUtil.create('div', 'map-floating-panel');
+      const div = L.DomUtil.create('div', 'basemap-icon-control');
       div.innerHTML = `
-        <div class="modal-panel-topbar" style="margin-bottom:8px;">
-          <span class="modal-panel-title">Layer Kawasan &amp; Basemap</span>
-          <button type="button" class="modal-panel-toggle" id="btnToggleZonePanel">Hide</button>
-        </div>
-        <div class="modal-panel-body" id="ovZonePanelBody">
+        <button type="button" class="basemap-icon-btn" id="btnBasemapIcon" title="Ganti Basemap" aria-label="Ganti Basemap" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </button>
+        <div class="basemap-popover" id="basemapPopover">
+          <span class="basemap-popover-title">Basemap Peta</span>
           <div class="map-basemap-box">
             <label><input type="radio" name="ovBasemap" value="sat" checked> Citra Satelit (Esri)</label>
             <label><input type="radio" name="ovBasemap" value="osm"> Peta Jalan (OSM)</label>
-          </div>
-          <div class="zone-bulk-actions">
-            <button type="button" class="zone-bulk-btn" id="btnZoneAll">On Semua</button>
-            <button type="button" class="zone-bulk-btn" id="btnZoneNone">Off Semua</button>
-          </div>
-          <div class="zone-checklist" id="ovZoneChecklist">
-            <small style="color:#64748b;">Memuat daftar kawasan...</small>
           </div>
         </div>
       `;
@@ -1693,38 +1218,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     controlBox.addTo(ovMap);
 
-    const floatingLegend = L.control({ position: 'bottomleft' });
-    floatingLegend.onAdd = () => {
-      const div = L.DomUtil.create('div', 'map-floating-legend');
-      div.innerHTML = `
-        <div class="modal-panel-topbar">
-          <span class="map-floating-legend-title" style="margin-bottom:0;">Keterangan Kawasan</span>
-          <button type="button" class="modal-panel-toggle" id="btnToggleLegendPanel">Hide</button>
-        </div>
-        <div class="modal-panel-body map-floating-legend-list" id="ovFloatingLegendList"></div>
-      `;
-      L.DomEvent.disableClickPropagation(div);
-      return div;
-    };
-    floatingLegend.addTo(ovMap);
+    const btnBasemapIcon = document.getElementById('btnBasemapIcon');
+    const basemapPopover = document.getElementById('basemapPopover');
 
-    const btnToggleZonePanel = document.getElementById('btnToggleZonePanel');
-    const ovZonePanelBody = document.getElementById('ovZonePanelBody');
-    if (btnToggleZonePanel && ovZonePanelBody) {
-      btnToggleZonePanel.addEventListener('click', () => {
-        const hidden = ovZonePanelBody.style.display === 'none';
-        ovZonePanelBody.style.display = hidden ? 'block' : 'none';
-        btnToggleZonePanel.textContent = hidden ? 'Hide' : 'Show';
+    if (btnBasemapIcon && basemapPopover) {
+      btnBasemapIcon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = basemapPopover.classList.toggle('open');
+        btnBasemapIcon.setAttribute('aria-expanded', String(isOpen));
       });
-    }
 
-    const btnToggleLegendPanel = document.getElementById('btnToggleLegendPanel');
-    const ovFloatingLegendList = document.getElementById('ovFloatingLegendList');
-    if (btnToggleLegendPanel && ovFloatingLegendList) {
-      btnToggleLegendPanel.addEventListener('click', () => {
-        const hidden = ovFloatingLegendList.style.display === 'none';
-        ovFloatingLegendList.style.display = hidden ? 'flex' : 'none';
-        btnToggleLegendPanel.textContent = hidden ? 'Hide' : 'Show';
+      document.addEventListener('click', (e) => {
+        if (!basemapPopover.contains(e.target) && e.target !== btnBasemapIcon) {
+          basemapPopover.classList.remove('open');
+          btnBasemapIcon.setAttribute('aria-expanded', 'false');
+        }
       });
     }
 
@@ -1737,160 +1245,14 @@ document.addEventListener('DOMContentLoaded', () => {
           if (ovMap.hasLayer(osmLayer)) ovMap.removeLayer(osmLayer);
           satLayer.addTo(ovMap);
         }
-      });
-    });
-
-    function renderKeteranganLegend() {
-      if (!ovFloatingLegendList) return;
-      ovFloatingLegendList.innerHTML = Object.entries(kawasanCategoryColors)
-        .map(
-          ([cat, col]) => `
-        <div class="map-floating-legend-row">
-          <span class="zone-swatch" style="background:${escapeHtml(col)};"></span>
-          <span>${escapeHtml(cat)}</span>
-        </div>
-      `
-        )
-        .join('');
-    }
-
-    function getAvailableCategoriesForCurrentProv() {
-      const result = [];
-      categoryGroupMap.forEach((group) => {
-        if (currentProvFilter === 'all') {
-          let total = 0;
-          group.buckets.forEach((b) => {
-            total += b.features.length;
-          });
-          if (total > 0) result.push(group);
-        } else {
-          const b = group.buckets.get(currentProvFilter);
-          if (b && b.features.length > 0) result.push(group);
+        if (basemapPopover && btnBasemapIcon) {
+          basemapPopover.classList.remove('open');
+          btnBasemapIcon.setAttribute('aria-expanded', 'false');
         }
       });
-      return result.sort((a, b) => a.category.localeCompare(b.category, 'id'));
-    }
-
-    function ensureBucketLayerBuilt(group, bucket) {
-      if (bucket.builtLayer) return bucket.builtLayer;
-      const lightGeo = lightenFeaturesForFastRender(bucket.features, 3, 2500);
-      bucket.builtLayer = L.geoJSON(lightGeo, {
-        interactive: false,
-        style: {
-          color: group.color,
-          weight: 1.5,
-          fillColor: group.color,
-          fillOpacity: 0.24
-        }
-      });
-      return bucket.builtLayer;
-    }
-
-    function syncKawasanLayers() {
-      categoryGroupMap.forEach((group) => {
-        group.buckets.forEach((bucket, provName) => {
-          const matchesProv = currentProvFilter === 'all' || provName === currentProvFilter;
-          const shouldShow = matchesProv && group.checked && bucket.features.length > 0;
-          if (shouldShow) {
-            const layer = ensureBucketLayerBuilt(group, bucket);
-            if (!ovMap.hasLayer(layer)) layer.addTo(ovMap);
-          } else if (bucket.builtLayer && ovMap.hasLayer(bucket.builtLayer)) {
-            ovMap.removeLayer(bucket.builtLayer);
-          }
-        });
-      });
-    }
-
-    function renderKawasanChecklist() {
-      const checklistEl = document.getElementById('ovZoneChecklist');
-      if (!checklistEl) return;
-
-      const cats = getAvailableCategoriesForCurrentProv();
-      if (cats.length === 0) {
-        checklistEl.innerHTML = `<small style="color:#64748b;">Tidak ada data kawasan pada provinsi ini.</small>`;
-        syncKawasanLayers();
-        return;
-      }
-
-      checklistEl.innerHTML = cats
-        .map(
-          (group) => `
-        <label class="zone-check-item">
-          <input type="checkbox" class="ov-cat-cb" data-cat="${encodeURIComponent(group.category)}" ${
-            group.checked ? 'checked' : ''
-          }>
-          <span class="zone-swatch" style="background:${escapeHtml(group.color)};"></span>
-          <span>${escapeHtml(group.category)}</span>
-        </label>
-      `
-        )
-        .join('');
-
-      checklistEl.querySelectorAll('.ov-cat-cb').forEach((cb) => {
-        cb.addEventListener('change', () => {
-          const cat = decodeURIComponent(cb.dataset.cat);
-          const group = categoryGroupMap.get(cat);
-          if (!group) return;
-          group.checked = cb.checked;
-          syncKawasanLayers();
-        });
-      });
-
-      syncKawasanLayers();
-    }
-
-    renderKeteranganLegend();
-
-    fetchAllAreaFeatures().then((allFeats) => {
-      if (rzLayerStatus) {
-        rzLayerStatus.textContent =
-          allFeats.length > 0
-            ? `${allFeats.length} fitur kawasan termuat. Pilih provinsi, lalu ceklis kawasan di panel kanan atas.`
-            : 'Data kawasan belum termuat (pastikan file Drive publik atau tersedia di folder data/).';
-      }
-
-      allFeats.forEach(({ prov, category, color, feature }) => {
-        if (!categoryGroupMap.has(category)) {
-          categoryGroupMap.set(category, {
-            category,
-            color,
-            checked: false,
-            buckets: new Map()
-          });
-        }
-        const group = categoryGroupMap.get(category);
-        if (!group.buckets.has(prov)) {
-          group.buckets.set(prov, { features: [], builtLayer: null });
-        }
-        group.buckets.get(prov).features.push(feature);
-      });
-
-      const btnAll = document.getElementById('btnZoneAll');
-      const btnNone = document.getElementById('btnZoneNone');
-
-      if (btnAll) {
-        btnAll.addEventListener('click', () => {
-          getAvailableCategoriesForCurrentProv().forEach((group) => {
-            group.checked = true;
-          });
-          renderKawasanChecklist();
-        });
-      }
-
-      if (btnNone) {
-        btnNone.addEventListener('click', () => {
-          getAvailableCategoriesForCurrentProv().forEach((group) => {
-            group.checked = false;
-          });
-          renderKawasanChecklist();
-        });
-      }
-
-      renderKawasanChecklist();
     });
 
     function updateOverviewMap(provFilter) {
-      currentProvFilter = provFilter;
       markersLayer.clearLayers();
       markerRefs = {};
 
@@ -1908,6 +1270,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       subset.forEach((item) => {
         const col = sectorColors[item.sektor] || '#0284c7';
+        const infoRingkas = getRingkasanTanpaKoordinat(item);
 
         if (hasValidCoord(item)) {
           const icon = L.divIcon({
@@ -1926,7 +1289,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 item.no
               )} • ${escapeHtml(item.provinsi)}</span>
               <h4 style="margin:6px 0 4px;color:#0369a1;font-size:13.5px;">${escapeHtml(item.title)}</h4>
-              <p style="margin:0 0 8px;font-size:11.5px;color:#475569;">${escapeHtml(item.coordText)}</p>
+              <p style="margin:0 0 8px;font-size:11.5px;color:#475569;">${escapeHtml(infoRingkas)}</p>
               <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
                 item.no
               )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:7px;border-radius:6px;font-weight:700;font-size:11.5px;cursor:pointer;">Buka Katalog Lengkap</button>
@@ -1962,11 +1325,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.no
                   )} • ${escapeHtml(item.provinsi)}</span>
                   <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${escapeHtml(sp.name)}</h4>
-                  <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Koordinat: ${escapeHtml(
-                    sp.lat
-                  )}, ${escapeHtml(sp.lng)}<br><span style="color:#64748b;">Profil: ${escapeHtml(
-                  sp.note || item.title
-                )}</span></p>
+                  <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Sektor ${escapeHtml(
+                    item.sektorRaw
+                  )}</p>
                   <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
                     item.no
                   )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${escapeHtml(
@@ -1992,22 +1353,20 @@ document.addEventListener('DOMContentLoaded', () => {
         ovMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
       }
 
-      renderKawasanChecklist();
-
       if (mapIndexList) {
         const indexRows = [];
         subset.forEach((item) => {
           const col = sectorColors[item.sektor] || '#0284c7';
-          const coordInfo = hasValidCoord(item)
-            ? `${escapeHtml(item.sektorRaw)} &bull; ${escapeHtml(item.lat)}, ${escapeHtml(item.lng)}`
-            : `${escapeHtml(item.sektorRaw)} &bull; Koordinat belum tersedia`;
+          const ringkasanDaftar = item.ringkasanKawasan
+            ? `${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)} &bull; ${escapeHtml(item.ringkasanKawasan)}`
+            : `${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)}`;
 
           indexRows.push(`
             <button type="button" class="map-index-item" data-no="${escapeHtml(item.no)}">
               <span class="idx-pin" style="background:${col};">${escapeHtml(item.no)}</span>
               <span class="idx-text">
                 <strong>${escapeHtml(item.title)}</strong>
-                <span>${escapeHtml(item.provinsi)} &bull; ${coordInfo}</span>
+                <span>${ringkasanDaftar}</span>
               </span>
             </button>
           `);
@@ -2024,7 +1383,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span class="idx-pin" style="background:${col};opacity:0.85;">${escapeHtml(item.no)}</span>
                   <span class="idx-text">
                     <strong>${escapeHtml(sp.name)}</strong>
-                    <span>${escapeHtml(item.provinsi)} &bull; ${escapeHtml(sp.lat)}, ${escapeHtml(sp.lng)}</span>
+                    <span>${escapeHtml(item.provinsi)} &bull; Sektor ${escapeHtml(item.sektorRaw)}</span>
                   </span>
                 </button>
               `);
@@ -2039,8 +1398,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const no = btn.dataset.no;
             const subLat = parseFloat(btn.dataset.lat);
             const subLng = parseFloat(btn.dataset.lng);
+            const profilItem = profilesData.find((p) => p.no === no);
             if (!Number.isNaN(subLat) && !Number.isNaN(subLng)) {
-              const col = sectorColors[profilesData.find((p) => p.no === no)?.sektor] || '#0284c7';
+              const col = sectorColors[profilItem?.sektor] || '#0284c7';
               ovMap.setView([subLat, subLng], 12);
               L.popup()
                 .setLatLng([subLat, subLng])
@@ -2052,9 +1412,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h4 style="margin:6px 0 3px;color:#0369a1;font-size:13px;">${escapeHtml(
                       btn.dataset.subname
                     )}</h4>
-                    <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Koordinat: ${escapeHtml(
-                      subLat
-                    )}, ${escapeHtml(subLng)}</p>
+                    <p style="margin:0 0 6px;font-size:11.5px;color:#334155;">Sektor ${escapeHtml(
+                      profilItem?.sektorRaw || ''
+                    )}</p>
                     <button type="button" class="popup-detail-btn" data-no="${escapeHtml(
                       no
                     )}" style="width:100%;background:#0284c7;color:#fff;border:none;padding:6px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;">Buka Katalog Profil ${escapeHtml(
@@ -2096,7 +1456,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 9. SLIDER ALUR PENERBITAN KKPRL (TAHAP 1–7)
+  // 8. SLIDER ALUR PENERBITAN KKPRL (TAHAP 1–7)
   // =========================================================================
   const alurTrack = document.getElementById('alurStepsTrack');
   const alurViewport = document.getElementById('alurCarouselViewport');
@@ -2215,7 +1575,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 10. FORMULIR MINAT INVESTASI & KONSULTASI (#minatForm)
+  // 9. FORMULIR MINAT INVESTASI & KONSULTASI (#minatForm)
   // =========================================================================
   const minatForm = document.getElementById('minatForm');
   const btnWaSubmit = document.getElementById('btnWaSubmit');
@@ -2277,7 +1637,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 11. SINKRONISASI HASH URL SAAT HALAMAN DIMUAT
+  // 10. SINKRONISASI HASH URL SAAT HALAMAN DIMUAT
   // =========================================================================
   if (window.location.hash.startsWith('#sektor=')) {
     const secParam = decodeURIComponent(window.location.hash.replace('#sektor=', ''));
