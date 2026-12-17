@@ -155,12 +155,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 3. DATABASE PROFIL INVESTASI (01-33) — DIPETAKAN SESUAI NAMA FILE
+  // 3. DATABASE PROFIL INVESTASI (01-33) — NAMA DISAMAKAN DENGAN DAFTAR ISI
   // =========================================================================
   const rawProfiles = [
     {
       no: '01',
-      title: 'Pantai Sawarna',
+      title: 'PT Legon Pari Mustika',
       provinsi: 'Banten',
       lokasi: 'Desa Sawarna dan Desa Sawarna Timur (Kec. Bayah); Desa Cilograng dan Desa Cireundeu (Kec. Cilograng), Kabupaten Lebak, Banten',
       sektorRaw: 'Wisata Bahari',
@@ -173,17 +173,17 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.977952,
       lng: 106.298097,
       gmapsQuery: 'Pantai Legon Pari Sawarna',
-      driveId: '17e-xU-9kOsyr7Cbpoo_O-cEIizx6U7TU', // 01-sawarna.jpg
+      driveId: '17e-xU-9kOsyr7Cbpoo_O-cEIizx6U7TU',
       deskripsi: 'Kawasan wisata pesisir dengan hotel dan resort bintang 4 ke atas. Daya tarik: view sunset atau sunrise, pantai pasir putih, tebing pesisir. Belum ada bangunan wisata oleh pengelola; warung, homestay, dan gazebo dibangun masyarakat berdasarkan perjanjian. Akses jalan roda 2; air sumur; listrik PLN; internet Starlink. Tidak ditemukan terumbu karang, lamun, dan mangrove. Kedalaman surut <1 m, pasang ±6 m; kecerahan ±3 m. Kebutuhan: aksesibilitas, listrik dan telekomunikasi, air baku, fasilitas kawasan, pengolahan limbah. Catatan: nama pemrakarsa sejalan dengan Pantai Legon Pari di Desa Sawarna (bersama Pulo Manuk dan Karang Bokor).',
       subPoints: [
-        { name: 'B. Desa Sawarna Timur', lat: -6.994954, lng: 106.355026, note: 'Pantai Sawarna' },
-        { name: 'C. Desa Cilograng', lat: -6.990778, lng: 106.363533, note: 'Pantai Sawarna' },
-        { name: 'D. Desa Cireundeu', lat: -6.989202, lng: 106.382724, note: 'Pantai Sawarna' }
+        { name: 'B. Desa Sawarna Timur', lat: -6.994954, lng: 106.355026, note: 'PT Legon Pari Mustika' },
+        { name: 'C. Desa Cilograng', lat: -6.990778, lng: 106.363533, note: 'PT Legon Pari Mustika' },
+        { name: 'D. Desa Cireundeu', lat: -6.989202, lng: 106.382724, note: 'PT Legon Pari Mustika' }
       ]
     },
     {
       no: '02',
-      title: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)',
+      title: 'Wisata Bahari dan Pulau Kecil',
       provinsi: 'Banten',
       lokasi: 'Delapan pulau kecil di perairan Banten: 2A Pulau Lima (Teluk Banten), 2B Pulau Sangiang (Selat Sunda), 2C Pulau Panjang (Teluk Banten), 2D Pulau Tunda (Kec. Tirtayasa, Kab. Serang), 2E Pulau Liwungan (Kab. Pandeglang), 2F Pulau Umang, 2G Pulau Merak Kecil, 2H Pulau Merak Besar',
       sektorRaw: 'Wisata Bahari',
@@ -196,21 +196,21 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.001096,
       lng: 106.155087,
       gmapsQuery: 'Pulau Tunda Serang Banten',
-      driveId: '1VxxTrVqTbKiIKOZ6WfvW3wa5pupPxMoQ', // 02-pulau-kecil-banten.jpg
+      driveId: '1VxxTrVqTbKiIKOZ6WfvW3wa5pupPxMoQ',
       deskripsi: 'Peluang investasi: fasilitas wisata bahari; wisata selam dan snorkeling; marina dan transportasi wisata bahari; penginapan dan amenitas; restoran dan kuliner pesisir; wisata berbasis masyarakat; ekowisata. Rincian: 2A Pulau Lima (daya dukung wisata studi IPB ~116 orang/hari); 2B Pulau Sangiang (~700 ha, cagar alam); 2C Pulau Panjang (daya dukung wisata studi IPB ~283 orang/hari); 2D Pulau Tunda (~289,79 ha, DITJEN KP3K 2017); 2E Pulau Liwungan (area penelitian terumbu karang); 2F Pulau Umang (cottage & resor menghadap laut); 2G Pulau Merak Kecil; 2H Pulau Merak Besar.',
       subPoints: [
-        { name: 'B. Pulau Sangiang', lat: -5.953682, lng: 105.849605, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
-        { name: 'C. Pulau Panjang', lat: -5.926513, lng: 106.15233, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
-        { name: 'D. Pulau Tunda', lat: -5.813472, lng: 106.284578, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
-        { name: 'E. Pulau Liwungan', lat: -6.490846, lng: 105.722278, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
-        { name: 'F. Pulau Umang', lat: -6.642694, lng: 105.581527, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
-        { name: 'G. Pulau Merak Kecil', lat: -5.941896, lng: 105.997494, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' },
-        { name: 'H. Pulau Merak Besar', lat: -5.933561, lng: 105.989826, note: 'Wisata Bahari & Pulau-Pulau Kecil Banten (Klaster 8 Pulau: 2A–2H)' }
+        { name: 'B. Pulau Sangiang', lat: -5.953682, lng: 105.849605, note: 'Wisata Bahari dan Pulau Kecil' },
+        { name: 'C. Pulau Panjang', lat: -5.926513, lng: 106.15233, note: 'Wisata Bahari dan Pulau Kecil' },
+        { name: 'D. Pulau Tunda', lat: -5.813472, lng: 106.284578, note: 'Wisata Bahari dan Pulau Kecil' },
+        { name: 'E. Pulau Liwungan', lat: -6.490846, lng: 105.722278, note: 'Wisata Bahari dan Pulau Kecil' },
+        { name: 'F. Pulau Umang', lat: -6.642694, lng: 105.581527, note: 'Wisata Bahari dan Pulau Kecil' },
+        { name: 'G. Pulau Merak Kecil', lat: -5.941896, lng: 105.997494, note: 'Wisata Bahari dan Pulau Kecil' },
+        { name: 'H. Pulau Merak Besar', lat: -5.933561, lng: 105.989826, note: 'Wisata Bahari dan Pulau Kecil' }
       ]
     },
     {
       no: '03',
-      title: 'Ekowisata Mangrove Setapuk',
+      title: 'Kelompok Peduli Mangrove Surya Perdana',
       provinsi: 'Kalimantan Barat',
       lokasi: 'Kel. Setapuk Besar, Kec. Singkawang Utara, Kota Singkawang, Kalimantan Barat',
       sektorRaw: 'Ekowisata',
@@ -221,12 +221,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: 0.982667,
       lng: 108.979287,
       gmapsQuery: 'Ekowisata Mangrove Setapuk Singkawang',
-      driveId: '1U448UF6mJerS53AhwOcAdECo8gvNnPkf', // 03-mangrove-setapuk.jpg
+      driveId: '1U448UF6mJerS53AhwOcAdECo8gvNnPkf',
       deskripsi: 'Kawasan ekowisata mangrove (Rhizophora sp., Avicennia sp., kondisi baik). Gapura rusak ringan; track kayu rusak ringan–berat; gazebo, jembatan, menara, pondok rusak berat. Belum ada air dan listrik; sinyal seluler kuat. Kebutuhan: perbaikan tracking dan jembatan, listrik dan telekomunikasi, air bersih, pengolahan limbah. Kegiatan: ekowisata mangrove, wisata edukasi, wisata memancing. Dukungan pemerintah: akses jalan, bibit mangrove, jalur tracking.'
     },
     {
       no: '04',
-      title: 'Taman Sinka Island',
+      title: 'CV Sinka Island Park',
       provinsi: 'Kalimantan Barat',
       lokasi: 'Kel. Sedau, Kec. Singkawang Selatan, Kota Singkawang, Kalimantan Barat',
       sektorRaw: 'Wisata Bahari',
@@ -237,12 +237,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: 0.867222,
       lng: 108.9186112,
       gmapsQuery: 'Sinka Island Park Singkawang',
-      driveId: '1eA7LBkPy_nNUuYE3gsUl2DGq2slhdJk0', // 04-sinka-island.jpg
+      driveId: '1eA7LBkPy_nNUuYE3gsUl2DGq2slhdJk0',
       deskripsi: 'Wisata pantai dan resort. Aspal roda 4; mata air gunung; gardu PLN; sinyal kuat. Area pantai dan kebun binatang operasional; hotel dan restoran kurang terawat; dermaga wisata dan gazebo rusak berat. Kebutuhan: gazebo, dermaga wisata, fasilitas pantai pasir, pengaman pantai. Lokasi di Teluk Karang/Ma\'jantuh / Teluk Makjantu (~8 km selatan kota, ~3 km dari tol Pontianak–Singkawang).'
     },
     {
       no: '05',
-      title: 'Kawasan Industri Ketapang',
+      title: 'Kawasan Industri PT Ketapang Bangun Sarana',
       provinsi: 'Kalimantan Barat',
       lokasi: 'Desa Pagar Mentimun, Kec. Matan Hilir Selatan, Kab. Ketapang, Kalimantan Barat — Proyek Strategis Nasional',
       sektorRaw: 'Kawasan Industri',
@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -2.2322,
       lng: 110.0917,
       gmapsQuery: 'Kawasan Industri Ketapang',
-      driveId: '1Ti9JMb4TfXg8RSjGZRHAPGGd-dXEvAN4', // 05-ki-ketapang.jpg
+      driveId: '1Ti9JMb4TfXg8RSjGZRHAPGGd-dXEvAN4',
       deskripsi: 'PSN (Permenko Perekonomian No. 16/2025, No. 88), pintu logistik ekspor-impor. 3 jetty operasional, 2 selesai, 11 direncanakan. Tenant beroperasi: TUKS, smelter alumina; dalam pembangunan: PLTU, industri soda kaustik, pabrik aluminium. Peluang tenant baru: woodchip, CPO, pipa/pompa baja, logam non-ferous, energi hijau, advanced equipment, IKM.'
     },
     {
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.383636,
       lng: 112.424236,
       gmapsQuery: 'Pantai Ngliyep Malang',
-      driveId: '1X8CTM3ZpBIjZ2X9-eOepU5tu7Vhi94s4', // 06-pantai-ngliyep.jpg
+      driveId: '1X8CTM3ZpBIjZ2X9-eOepU5tu7Vhi94s4',
       deskripsi: 'Wisata pantai dan adventure; sunset/sunrise, pantai pasir putih, wisata budaya. Aspal roda 4, air tanah, listrik tersedia, sinyal lemah (perlu BTS). Gazebo, resort, camping ground operasional. Mangrove padat (Rhizophora, Avicennia). Kebutuhan: pengembangan kawasan, penguasaan lahan darat. Kajian kelayakan investasi sedang disusun; jarak ±62–65 km dari pusat Kota Malang.'
     },
     {
@@ -285,12 +285,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.640221,
       lng: 112.821524,
       gmapsQuery: 'PIER Pasuruan',
-      driveId: '1A6N55xYtqyhJ97eMEnkokIDJPuiMeldh', // 07-udang-pasuruan.jpg
+      driveId: '1A6N55xYtqyhJ97eMEnkokIDJPuiMeldh',
       deskripsi: 'Konsep nol limbah: udang beku 960 ton dan kitosan 90,6 ton per tahun. Dekat Tanjung Perak dan Juanda (±50 menit). Pasar ekspor: AS, Jepang, Uni Eropa, Tiongkok, ASEAN.'
     },
     {
       no: '08',
-      title: 'Zona Marina, Resort & Komersial Boom Marina',
+      title: 'Wisata Bahari dan Resort Boom Marina',
       provinsi: 'Jawa Timur',
       lokasi: 'Boom Marina, Kab. Banyuwangi, Jawa Timur',
       sektorRaw: 'Wisata Bahari',
@@ -301,12 +301,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.20042,
       lng: 114.382146,
       gmapsQuery: 'Boom Marina Banyuwangi',
-      driveId: '1CBSfLEqltxS_wuqP7vIpGfcwlXYNNTjf', // 08-boom-marina-resort.jpg
+      driveId: '1CBSfLEqltxS_wuqP7vIpGfcwlXYNNTjf',
       deskripsi: 'Destinasi wisata terpadu: marina (pelabuhan dan klub yacht), resort marina, dan zona komersial seperti toko suvenir; kawasan pantai luas dekat Pulau Bali.'
     },
     {
       no: '09',
-      title: 'Zona Theme Park Boom Marina',
+      title: 'Theme Park Boom Marina',
       provinsi: 'Jawa Timur',
       lokasi: 'Boom Marina, Kab. Banyuwangi, Jawa Timur',
       sektorRaw: 'Wisata Lainnya',
@@ -317,12 +317,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.212216,
       lng: 114.383362,
       gmapsQuery: 'Boom Marina Banyuwangi',
-      driveId: '1K94SPRRVQ7vjTAACqZHhZ28EZ_5_lfh4', // 09-boom-marina-themepark.jpg
+      driveId: '1K94SPRRVQ7vjTAACqZHhZ28EZ_5_lfh4',
       deskripsi: 'Taman rekreasi diminati wisatawan, terutama anak-anak dan remaja; destinasi wisata terpadu.'
     },
     {
       no: '10',
-      title: 'Zona Eco Park Boom Marina',
+      title: 'Eco Park Boom Marina',
       provinsi: 'Jawa Timur',
       lokasi: 'Boom Marina, Kab. Banyuwangi, Jawa Timur',
       sektorRaw: 'Wisata Bahari (Ekowisata)',
@@ -333,12 +333,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.2060778,
       lng: 114.3816917,
       gmapsQuery: 'Boom Marina Banyuwangi',
-      driveId: '1w6KN-y7szQrfGsqzU-uCMFDC5CypgzHa', // 10-boom-marina-ecopark.jpg
+      driveId: '1w6KN-y7szQrfGsqzU-uCMFDC5CypgzHa',
       deskripsi: 'Ekowisata diminati wisatawan pencinta alam terbuka; lokasi unik di pulau yang dikelilingi laut.'
     },
     {
       no: '11',
-      title: 'Hotel di Boom Marina',
+      title: 'Hotel Boom Marina',
       provinsi: 'Jawa Timur',
       lokasi: 'Boom Marina, Kab. Banyuwangi, Jawa Timur',
       sektorRaw: 'Wisata Bahari',
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.21017,
       lng: 114.383805,
       gmapsQuery: 'Boom Marina Banyuwangi',
-      driveId: '1yazJBQ-t3aJ1NRGt6JXuPzWVnWpOfqrB', // 11-boom-marina-hotel.jpg
+      driveId: '1yazJBQ-t3aJ1NRGt6JXuPzWVnWpOfqrB',
       deskripsi: 'Akses langsung ke pantai dan pemandangan laut dari kamar; kunjungan wisatawan ke Banyuwangi terus meningkat.'
     },
     {
@@ -365,12 +365,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.736017,
       lng: 113.214528,
       gmapsQuery: 'Pelabuhan Probolinggo',
-      driveId: '1sf_LAGRvcqwIGujUDnO-Faey1xyfLJmy', // 12-pelabuhan-probolinggo.jpg
+      driveId: '1sf_LAGRvcqwIGujUDnO-Faey1xyfLJmy',
       deskripsi: 'Gerbang hinterland pertanian, perikanan, industri, Indonesia Timur; penyangga Tanjung Perak yang penuh dan sedimentasi. Terlindung (gelombang maks. 1,5 m), alur hingga -20 mLWS, terhubung tol dan kereta.'
     },
     {
       no: '13',
-      title: 'LNG Hub (Regasifikasi) Probolinggo',
+      title: 'Pelabuhan LNG Hub Probolinggo',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Probolinggo (5 ha di Pelabuhan Probolinggo), Jawa Timur',
       sektorRaw: 'Energi & Kepelabuhanan',
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.729372,
       lng: 113.226967,
       gmapsQuery: 'Pelabuhan Probolinggo',
-      driveId: '1gs31TBZdsdjYZbUUMvfMob24cLLI3egY', // 13-lng-probolinggo.jpg
+      driveId: '1gs31TBZdsdjYZbUUMvfMob24cLLI3egY',
       deskripsi: 'Jatim defisit gas mulai 2028, pasokan turun tajam 2030. Permintaan Jember–Probolinggo–Banyuwangi ±156 MMSCFD. Pasokan LNG prioritas Bontang, Tangguh, Masela; distribusi pipa PGN/Pertagas atau iso-container.'
     },
     {
@@ -397,12 +397,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.865275,
       lng: 112.324108,
       gmapsQuery: 'Tambak Kendangsemangkon Lamongan',
-      driveId: '1-FE0uy6GUdEoJuSaXitAj7LufzP7IvJh', // 14-tambak-lamongan.jpg
+      driveId: '1-FE0uy6GUdEoJuSaXitAj7LufzP7IvJh',
       deskripsi: 'Produksi 17.047 ton (2022), tertinggi di Jawa Timur; ekspor ke AS, Jepang, Belgia.'
     },
     {
       no: '15A',
-      title: 'Pelabuhan Perikanan (PPP) Pantai Puger',
+      title: 'Pelabuhan Perikanan (PPP) Puger',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Jember, Jawa Timur',
       sektorRaw: 'Pelabuhan Perikanan',
@@ -413,12 +413,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.376592,
       lng: 113.476958,
       gmapsQuery: 'PPP Pantai Puger Jember',
-      driveId: '19FYz-jHDiiimSjr3KYuz1grmK2ymlDOL', // 15a-ppp-puger.jpg
+      driveId: '19FYz-jHDiiimSjr3KYuz1grmK2ymlDOL',
       deskripsi: 'Peluang untuk handling dan packing.'
     },
     {
       no: '15B',
-      title: 'Pelabuhan Perikanan (PPP) Pantai Muncar',
+      title: 'Pelabuhan Perikanan (PPP) Muncar',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Banyuwangi, Jawa Timur',
       sektorRaw: 'Pelabuhan Perikanan',
@@ -429,12 +429,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.442413,
       lng: 114.344928,
       gmapsQuery: 'PPP Pantai Muncar Banyuwangi',
-      driveId: '1RXzASViGl6SL-hgMrIq8qXLLFzCag0go', // 15b-ppp-muncar.jpg
+      driveId: '1RXzASViGl6SL-hgMrIq8qXLLFzCag0go',
       deskripsi: 'Lima peluang usaha dengan skema sewa.'
     },
     {
       no: '15C',
-      title: 'Pelabuhan Perikanan (IPP) Pantai Grajagan',
+      title: 'Pelabuhan Perikanan (IPP) Grajagan',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Banyuwangi, Jawa Timur',
       sektorRaw: 'Pelabuhan Perikanan',
@@ -445,12 +445,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -8.596983,
       lng: 114.223658,
       gmapsQuery: 'IPP Pantai Grajagan Banyuwangi',
-      driveId: '1ciDDjjUDPsU_6K6N2H1Ykw7YebzWoeXv', // 15c-ipp-grajagan.jpg
+      driveId: '1ciDDjjUDPsU_6K6N2H1Ykw7YebzWoeXv',
       deskripsi: 'Peluang SPBN subsidi.'
     },
     {
       no: '15D',
-      title: 'Pelabuhan Perikanan (IPP) Pantai Pancer',
+      title: 'Pelabuhan Perikanan (IPP) Pancer',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Banyuwangi, Jawa Timur',
       sektorRaw: 'Pelabuhan Perikanan',
@@ -461,12 +461,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.884469,
       lng: 112.457361,
       gmapsQuery: 'IPP Pantai Pancer Banyuwangi',
-      driveId: '1ziKfGM0fyL8Gelelt2Nj8v7GrQI8DRfs', // 15d-ipp-pancer.jpg
+      driveId: '1ziKfGM0fyL8Gelelt2Nj8v7GrQI8DRfs',
       deskripsi: 'Tiga peluang usaha dengan skema sewa.'
     },
     {
       no: '15E',
-      title: 'Pelabuhan Perikanan (PPP) Pantai Mayangan',
+      title: 'Pelabuhan Perikanan (PPP) Mayangan',
       provinsi: 'Jawa Timur',
       lokasi: 'Kota Probolinggo, Jawa Timur',
       sektorRaw: 'Pelabuhan Perikanan',
@@ -477,12 +477,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.728489,
       lng: 113.224659,
       gmapsQuery: 'PPP Pantai Mayangan Probolinggo',
-      driveId: '1M5nLRRExpnR9K7WUNlhs5dR-cizth-EU', // 15e-ppp-mayangan.jpg
+      driveId: '1M5nLRRExpnR9K7WUNlhs5dR-cizth-EU',
       deskripsi: 'Tiga peluang dengan skema sewa lahan.'
     },
     {
       no: '15F',
-      title: 'Pelabuhan Perikanan (IPP) Pantai Paiton',
+      title: 'Pelabuhan Perikanan (IPP) Paiton',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Probolinggo, Jawa Timur',
       sektorRaw: 'Pelabuhan Perikanan',
@@ -493,12 +493,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.707583,
       lng: 113.526278,
       gmapsQuery: 'IPP Pantai Paiton Probolinggo',
-      driveId: '14wvNc_lJp1NSCfneE1_XjLalW2moiUH0', // 15f-ipp-paiton.jpg
+      driveId: '14wvNc_lJp1NSCfneE1_XjLalW2moiUH0',
       deskripsi: 'Docking di sisi utara TPI baru, dekat rencana bongkar muat.'
     },
     {
       no: '16',
-      title: 'Kawasan Ekonomi Khusus Gresik (JIIPE)',
+      title: 'Kawasan Ekonomi Khusus Gresik',
       provinsi: 'Jawa Timur',
       lokasi: 'Manyar, Kabupaten Gresik, Jawa Timur',
       sektorRaw: 'Kawasan Ekonomi Khusus',
@@ -509,12 +509,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.098814,
       lng: 112.591617,
       gmapsQuery: 'JIIPE Gresik',
-      driveId: '15VYdXogdWTlxsoRJ_GTxblLi2JbwB4-B', // 16-kek-gresik.jpg
+      driveId: '15VYdXogdWTlxsoRJ_GTxblLi2JbwB4-B',
       deskripsi: 'Kawasan industri, pelabuhan, dan energi terbarukan terintegrasi dalam satu tata ruang darat–laut.'
     },
     {
       no: '17',
-      title: 'Kawasan Industri i-Sentra',
+      title: 'Kawasan Industri i-Sentra Lamongan',
       provinsi: 'Jawa Timur',
       lokasi: 'Pesisir Paciran, Kabupaten Lamongan, Jawa Timur',
       sektorRaw: 'Kawasan Industri',
@@ -525,12 +525,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.865544,
       lng: 112.416908,
       gmapsQuery: 'Kawasan Industri i-Sentra Lamongan',
-      driveId: '19RMbTn-V2tM8ZXeLBmH9j_BZVXbvM0kS', // 17-ki-isentra.jpg
+      driveId: '19RMbTn-V2tM8ZXeLBmH9j_BZVXbvM0kS',
       deskripsi: 'Area perluasan berada di perairan Laut Jawa depan kawasan; causeway menghubungkan kawasan industri darat dengan zona pelabuhan.'
     },
     {
       no: '18',
-      title: 'Wiraraja Industrial Estate III',
+      title: 'Wiraraja Industrial Estate III Bangkalan',
       provinsi: 'Jawa Timur',
       lokasi: 'Kabupaten Bangkalan, Jawa Timur',
       sektorRaw: 'Kawasan Industri',
@@ -541,12 +541,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.31668,
       lng: 112.689237,
       gmapsQuery: 'Wiraraja Industrial Estate Bangkalan',
-      driveId: '1TlW7EOSJ2ggKSgcjefKLan_-QmzWByYM', // 18-wiraraja-bangkalan.jpg
+      driveId: '1TlW7EOSJ2ggKSgcjefKLan_-QmzWByYM',
       deskripsi: 'Batas area reklamasi berbatasan dengan alur pelayaran kapal.'
     },
     {
       no: '19',
-      title: 'Budidaya Udang Terintegrasi',
+      title: 'Budidaya Udang Terintegrasi Kutai Kartanegara',
       provinsi: 'Kalimantan Timur',
       lokasi: 'Kec. Muara Jawa dan Kec. Samboja, Kab. Kutai Kartanegara; KPI Kariangau, Kec. Balikpapan Barat, Kota Balikpapan, Kalimantan Timur',
       sektorRaw: 'Industri Perikanan',
@@ -559,16 +559,16 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -0.866347,
       lng: 117.260678,
       gmapsQuery: 'KPI Kariangau Balikpapan',
-      driveId: '16Hidx58yO7lh1l_fmQQ2rn57ip9bxGJZ', // 19-udang-kukar.jpg
+      driveId: '16Hidx58yO7lh1l_fmQQ2rn57ip9bxGJZ',
       deskripsi: 'Budidaya terpadu: pembenihan, pembesaran, pengolahan, cold storage. Dari BPPK Balikpapan ke lokasi ±86 km; Pelabuhan Kaltim Kariangau Terminal 3,7 km; Bandara Sepinggan 24,9 km. Air baku Sungai Wain (262 L/dtk) dan Waduk Samboja (200 L/dtk). Listrik PLTGU Senipah 117 MW dan PLTU Teluk Balikpapan 2×110 MW. Ada jaringan fiber optik.',
       subPoints: [
-        { name: '2. Kec Samboja', lat: -1.128336, lng: 117.030792, note: 'Budidaya Udang Terintegrasi' },
-        { name: '3. KPi Kariangau', lat: -1.186533, lng: 116.785764, note: 'Budidaya Udang Terintegrasi' }
+        { name: '2. Kec Samboja', lat: -1.128336, lng: 117.030792, note: 'Budidaya Udang Terintegrasi Kutai Kartanegara' },
+        { name: '3. KPi Kariangau', lat: -1.186533, lng: 116.785764, note: 'Budidaya Udang Terintegrasi Kutai Kartanegara' }
       ]
     },
     {
       no: '20',
-      title: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)',
+      title: 'Destinasi Wisata Kalimantan Timur',
       provinsi: 'Kalimantan Timur',
       lokasi: '1. Kepulauan Derawan (Kab. Berau), 2. TWA Pulau Sangalaki (Kab. Berau), 3. Pulau Miang (Kab. Kutai Timur), 4. Pangempang Coral Reef (Muara Badak, Kutai Kartanegara), 5. Pulau Segajah (Kab. Berau / Bontang), 6. Pantai Ambalat (Samboja, Kutai Kartanegara), 7. Pantai Nipah-Nipah (Penajam Paser Utara)',
       sektorRaw: 'Wisata Bahari',
@@ -581,15 +581,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: 2.284581,
       lng: 118.242561,
       gmapsQuery: 'Kepulauan Derawan Kalimantan Timur',
-      driveId: '1k08JaGuEbk_8b_rgBxasxYPt9zwQOYOs', // 20-wisata-kaltim.jpg
+      driveId: '1k08JaGuEbk_8b_rgBxasxYPt9zwQOYOs',
       deskripsi: '1. Kepulauan Derawan (diving, snorkeling, melihat penyu dan hiu paus); 2. TWA Pulau Sangalaki (pengamatan pari manta dan penyu hijau bertelur); 3. Pulau Miang (snorkeling, diving, hiu paus); 4. Pangempang Coral Reef (menyelam melihat terumbu karang); 5. Pulau Segajah (snorkeling dan wisata pulau pasir timbul); 6. Pantai Ambalat (bersantai di bawah pohon pinus dan glamping); 7. Pantai Nipah-Nipah (pemandangan teluk dekat wilayah IKN).',
       subPoints: [
-        { name: '2. Pulau Sangalaki', lat: 2.085163, lng: 118.400359, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' },
-        { name: '3. Pulau Miang', lat: 0.730783, lng: 118.012483, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' },
-        { name: '4. Pangempang Muara Badak', lat: -0.228638, lng: 117.416484, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' },
-        { name: '5. Pulau Segajah', lat: 0.151706, lng: 117.558889, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' },
-        { name: '6. Pantai Ambalat Samboja', lat: -1.124886, lng: 117.040972, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' },
-        { name: '7. Pantai Nipah-Nipah', lat: -1.295889, lng: 116.7606, note: 'Destinasi Wisata Bahari Kalimantan Timur (7 Destinasi)' }
+        { name: '2. Pulau Sangalaki', lat: 2.085163, lng: 118.400359, note: 'Destinasi Wisata Kalimantan Timur' },
+        { name: '3. Pulau Miang', lat: 0.730783, lng: 118.012483, note: 'Destinasi Wisata Kalimantan Timur' },
+        { name: '4. Pangempang Muara Badak', lat: -0.228638, lng: 117.416484, note: 'Destinasi Wisata Kalimantan Timur' },
+        { name: '5. Pulau Segajah', lat: 0.151706, lng: 117.558889, note: 'Destinasi Wisata Kalimantan Timur' },
+        { name: '6. Pantai Ambalat Samboja', lat: -1.124886, lng: 117.040972, note: 'Destinasi Wisata Kalimantan Timur' },
+        { name: '7. Pantai Nipah-Nipah', lat: -1.295889, lng: 116.7606, note: 'Destinasi Wisata Kalimantan Timur' }
       ]
     },
     {
@@ -607,7 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -1.255877,
       lng: 116.814251,
       gmapsQuery: 'Balikpapan Kalimantan Timur',
-      driveId: '1I1WynBVyhce_ahqC0SkmCIlMWV66Uoww', // 21-migas-kaltim.jpg
+      driveId: '1I1WynBVyhce_ahqC0SkmCIlMWV66Uoww',
       deskripsi: 'WK Mahakam (PHM): Lapangan Handil, Bekapai, Tunu, Tambora, Peciko, Sisi Nubi, South Mahakam (termasuk pengembangan Jumelai). WK Sanga Sanga (PHSS): antara lain Lapangan Mutiara di Kutai Kartanegara. WK East Kalimantan & Attaka (PHKT): area lepas pantai; pengembangan baru Lapangan Sejadi. Lapangan Karamba (WK Wain PC, PT ISOG): bersinergi dengan infrastruktur PHKT untuk pasokan gas ke Kilang Unit V Balikpapan. Temuan & Blok Baru (2026 bersama SKK Migas): cadangan baru di Blok Giga dan Blok Gula; 13 sumur minyak baru di kawasan transmigrasi Samboja, Kutai Kartanegara.',
       subPoints: [
         { name: '2. WK Sanga Sanga', lat: -0.329521, lng: 117.428637, note: 'Potensi Minyak dan Gas Bumi Kalimantan Timur' },
@@ -629,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.812211,
       lng: 108.803181,
       gmapsQuery: 'Sentra Garam Ambulu Cirebon',
-      driveId: '1RdVKVAjHlRdTnQt_DQegaozY06v5H2fN', // 22-garam-ambulu.jpg
+      driveId: '1RdVKVAjHlRdTnQt_DQegaozY06v5H2fN',
       deskripsi: 'Kawasan produksi garam modern berbasis geomembran dan teknologi tunnel; kantor dan laboratorium mutu; peralatan produksi; kemitraan inti-plasma berbasis BUMP.'
     },
     {
@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.306569,
       lng: 108.356511,
       gmapsQuery: 'Pabean Udik Indramayu',
-      driveId: '1uWIp6I9771wCLfh_QNECG-_BSux7bSm3', // 23-galangan-indramayu.jpg
+      driveId: '1uWIp6I9771wCLfh_QNECG-_BSux7bSm3',
       deskripsi: 'Layanan pembangunan, docking, perbaikan, modifikasi, pengujian, dan sertifikasi kapal; target melayani ±5% kapal di Indramayu. Tahun 2024 produksi perikanan tangkap 167.441 ton dengan 6.074 kapal.'
     },
     {
@@ -663,7 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.989923,
       lng: 106.54323,
       gmapsQuery: 'Pelabuhanratu Sukabumi',
-      driveId: '1so6aK3X_R1T0qQLipCEyK6DB-gYfj9Wx', // 24-tangkap-jabar.jpg
+      driveId: '1so6aK3X_R1T0qQLipCEyK6DB-gYfj9Wx',
       deskripsi: 'Modernisasi kapal dan smart fishing; Pelabuhan perikanan dan TPI; Cold storage dan pembekuan; Industri pengolahan ikan dan ekspor; Distribusi hasil tangkapan digital.',
       subPoints: [
         { name: '2. Cisolok', lat: -6.952488, lng: 106.441766, note: 'Perikanan Tangkap Modern' },
@@ -689,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.306035,
       lng: 108.294062,
       gmapsQuery: 'Indramayu Jawa Barat',
-      driveId: '1akD-6HWzsquRwjvJrp9AC6XbEyJpfvGO', // 25-budidaya-jabar.jpg
+      driveId: '1akD-6HWzsquRwjvJrp9AC6XbEyJpfvGO',
       deskripsi: 'Udang vaname intensif; Kerapu, kakap, komoditas bernilai tinggi; Rumput laut; Kerang dan komoditas laut lain; Hatchery; Budidaya berbasis IoT dan AI.',
       subPoints: [
         { name: 'Subang', lat: -6.268739, lng: 107.681217, note: 'Budidaya Laut dan Tambak Modern' },
@@ -718,7 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.318258,
       lng: 108.326027,
       gmapsQuery: 'Cirebon Jawa Barat',
-      driveId: '19XWlD9_UCalyH7iS9s2aMf3O1rUufAHa', // 26-pengolahan-jabar.jpg
+      driveId: '19XWlD9_UCalyH7iS9s2aMf3O1rUufAHa',
       deskripsi: 'Pengalengan ikan; Fillet dan ikan beku; Pengolahan udang dan cumi; Tepung dan minyak ikan; Kolagen, gelatin, bioteknologi kelautan; Pakan ikan dan udang.',
       subPoints: [
         { name: 'Subang', lat: -6.226526, lng: 107.652838, note: 'Industri Pengolahan Hasil Laut dan Hilirisasi' },
@@ -743,7 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.483763,
       lng: 108.529891,
       gmapsQuery: 'Karawang Jawa Barat',
-      driveId: '1ntC_CrYm-gPhx0gXurBCRoYbzNgxH6NO', // 27-garam-industri-jabar.jpg
+      driveId: '1ntC_CrYm-gPhx0gXurBCRoYbzNgxH6NO',
       deskripsi: 'Revitalisasi lahan garam; Teknologi geomembran; Pabrik pemurnian garam; Garam industri untuk pangan, farmasi, manufaktur.',
       subPoints: [
         { name: '2. Cirebon', lat: -6.803138, lng: 108.667953, note: 'Garam Industri' },
@@ -752,7 +752,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       no: '28',
-      title: 'Wisata Bahari Jawa Barat',
+      title: 'Wisata Bahari',
       provinsi: 'Jawa Barat',
       lokasi: 'Pangandaran; Batu Karas; Palabuhanratu; Ujung Genteng; Ciletuh; Rancabuaya; Pesisir selatan Cianjur, Jawa Barat',
       sektorRaw: 'Wisata Bahari',
@@ -765,15 +765,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.691963,
       lng: 108.663578,
       gmapsQuery: 'Pangandaran Jawa Barat',
-      driveId: '10e9sRYwZgcp1Wsc7X54we1HY6L8vsBeJ', // 28-wisata-jabar.jpg
+      driveId: '10e9sRYwZgcp1Wsc7X54we1HY6L8vsBeJ',
       deskripsi: 'Resort dan hotel ekowisata; Marina dan wisata kapal; Selam dan snorkeling; Surfing dan olahraga air; Wisata konservasi mangrove; Wisata bahari terpadu ekonomi masyarakat.',
       subPoints: [
-        { name: '2. Batukaras', lat: -7.737558, lng: 108.497589, note: 'Wisata Bahari Jawa Barat' },
-        { name: '3. Palabuhanratu', lat: -6.984275, lng: 106.542303, note: 'Wisata Bahari Jawa Barat' },
-        { name: '4. Ujung Genteng', lat: -7.378781, lng: 106.407675, note: 'Wisata Bahari Jawa Barat' },
-        { name: '5. Ciletuh', lat: -7.182413, lng: 106.461703, note: 'Wisata Bahari Jawa Barat' },
-        { name: '6. Rancabuaya', lat: -7.527802, lng: 107.477898, note: 'Wisata Bahari Jawa Barat' },
-        { name: '7. Cianjur', lat: -7.460468, lng: 107.129351, note: 'Wisata Bahari Jawa Barat' }
+        { name: '2. Batukaras', lat: -7.737558, lng: 108.497589, note: 'Wisata Bahari' },
+        { name: '3. Palabuhanratu', lat: -6.984275, lng: 106.542303, note: 'Wisata Bahari' },
+        { name: '4. Ujung Genteng', lat: -7.378781, lng: 106.407675, note: 'Wisata Bahari' },
+        { name: '5. Ciletuh', lat: -7.182413, lng: 106.461703, note: 'Wisata Bahari' },
+        { name: '6. Rancabuaya', lat: -7.527802, lng: 107.477898, note: 'Wisata Bahari' },
+        { name: '7. Cianjur', lat: -7.460468, lng: 107.129351, note: 'Wisata Bahari' }
       ]
     },
     {
@@ -791,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -7.425947,
       lng: 106.687664,
       gmapsQuery: 'Garut Selatan Jawa Barat',
-      driveId: '1nlIQFV8ZPuESdTYZNgSrFtHOLXssImFx', // 29-ebt-jabar.jpg
+      driveId: '1nlIQFV8ZPuESdTYZNgSrFtHOLXssImFx',
       deskripsi: 'Energi gelombang; Energi arus laut; Angin lepas pantai; PLTS terapung; Infrastruktur pendukung.',
       subPoints: [
         { name: '2. Garut', lat: -7.5991417, lng: 107.6273083, note: 'Energi Baru Terbarukan Berbasis Laut' },
@@ -812,12 +812,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.189883,
       lng: 107.893123,
       gmapsQuery: 'Pesisir Karawang Jawa Barat',
-      driveId: '1zR4uoT56l1s5L5Vb2H1FVYaFAOeflH7Z', // 30-karbon-biru-jabar.jpg
+      driveId: '1zR4uoT56l1s5L5Vb2H1FVYaFAOeflH7Z',
       deskripsi: 'Restorasi mangrove; Proyek karbon biru; Konservasi lamun; Wisata edukasi pesisir; Pembiayaan jasa lingkungan.'
     },
     {
       no: '31',
-      title: 'Kawasan Berikat Nusantara (KBN) Marunda',
+      title: 'KBN Marunda',
       provinsi: 'DKI Jakarta',
       lokasi: 'Kelurahan Marunda, Kec. Cilincing, Kota Administrasi Jakarta Utara, DKI Jakarta',
       sektorRaw: 'Kawasan Industri',
@@ -828,12 +828,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.101589,
       lng: 106.948233,
       gmapsQuery: 'KBN Marunda Jakarta Utara',
-      driveId: '17h2_a-ASjRUulF-2pwd_4v4WC5Ny0cPA', // 31-kbn-marunda.jpg
+      driveId: '17h2_a-ASjRUulF-2pwd_4v4WC5Ny0cPA',
       deskripsi: 'Infrastruktur & industri: jaringan tol laut, Giant Sea Wall, optimalisasi pelabuhan umum dan khusus, reklamasi kawasan industri; Permukiman: penataan kampung pesisir, tower rusunawa pesisir; Ekonomi pesisir: ekowisata dan pemberdayaan UMKM; Lingkungan: tanggul pantai, pompa dan pintu air, IPAL terpadu.'
     },
     {
       no: '32',
-      title: 'Kawasan Industri Batang Terpadu',
+      title: 'KI Batang Terpadu',
       provinsi: 'Jawa Tengah',
       lokasi: 'Kec. Gringsing, Kec. Banyuputih, dan Kec. Subah, Batang, Jawa Tengah',
       sektorRaw: 'Kawasan Industri',
@@ -846,16 +846,16 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.930232,
       lng: 109.964289,
       gmapsQuery: 'Kawasan Industri Terpadu Batang',
-      driveId: '1ZWqmpHVfnc24h5o7w5aNMbRJbRm4oVJV', // 32-ki-batang.jpg
+      driveId: '1ZWqmpHVfnc24h5o7w5aNMbRJbRm4oVJV',
       deskripsi: 'Sektor: logam dasar, kimia/farmasi, makanan, tekstil, furnitur, elektronik, otomotif, pergudangan. Logistik: dry port, stasiun, pelabuhan, jalan primer–sekunder. Fasilitas: utilitas, pengolahan air dan limbah, drainase, fasilitas publik, pendidikan, perumahan.',
       subPoints: [
-        { name: '2. Kec. Banyuputih', lat: -6.921638, lng: 109.941266, note: 'Kawasan Industri Batang Terpadu' },
-        { name: '3. Kec. Subah', lat: -6.919813, lng: 109.912063, note: 'Kawasan Industri Batang Terpadu' }
+        { name: '2. Kec. Banyuputih', lat: -6.921638, lng: 109.941266, note: 'KI Batang Terpadu' },
+        { name: '3. Kec. Subah', lat: -6.919813, lng: 109.912063, note: 'KI Batang Terpadu' }
       ]
     },
     {
       no: '33',
-      title: 'Kawasan Industri Wijayakusuma (KIW)',
+      title: 'KI Wijaya Kusuma',
       provinsi: 'Jawa Tengah',
       lokasi: 'Kec. Tugu, Kec. Semarang Barat, Kec. Semarang Utara, Kota Semarang, Jawa Tengah',
       sektorRaw: 'Kawasan Industri',
@@ -866,7 +866,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lat: -6.9743028,
       lng: 110.3279139,
       gmapsQuery: 'Kawasan Industri Wijayakusuma Semarang',
-      driveId: '17yjkIXfwRW_VijOrh728RgRAGL7-2v05', // 33-ki-wijayakusuma.jpg
+      driveId: '17yjkIXfwRW_VijOrh728RgRAGL7-2v05',
       deskripsi: '116 tenant (88 aktif), 147 plot terjual. Jenis industri: garment, gudang dan distribusi, kayu dan furnitur, makanan dan cold storage, plastik, logam, washing dan dyeing, material konstruksi, kimia, komponen listrik.'
     }
   ];
