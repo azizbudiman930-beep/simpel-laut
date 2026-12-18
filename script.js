@@ -1,9 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // =========================================================================
-  // 0. UTILITAS UMUM
-  // =========================================================================
   function escapeHtml(value) {
     return String(value ?? '')
       .replace(/&/g, '&amp;')
@@ -31,9 +28,26 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${Number(lat).toFixed(6)}, ${Number(lng).toFixed(6)}`;
   }
 
-  // =========================================================================
-  // 1. TOGGLE NAVIGASI MOBILE
-  // =========================================================================
+  function getHeaderOffset() {
+    const topbar = document.querySelector('.topbar');
+    return topbar ? topbar.getBoundingClientRect().height + 12 : 84;
+  }
+
+  function scrollToSection(hash, behavior = 'smooth') {
+    const safeHash = hash && hash.startsWith('#') ? hash : '#beranda';
+    if (safeHash === '#beranda' || safeHash === '#') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    const targetEl = document.querySelector(safeHash);
+    if (!targetEl) {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
+    window.scrollTo({ top, behavior });
+  }
+
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
 
@@ -49,9 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // =========================================================================
-  // 2. KONFIGURASI SEKTOR, WARNA, FOTO & BATAS PROVINSI
-  // =========================================================================
   const sectorMeta = {
     'Wisata Bahari': {
       desc: 'Resort pesisir, ekowisata pulau kecil, wisata selam atau snorkeling, marina dan wisata bahari terpadu.',
@@ -154,9 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadNext();
   }
 
-  // =========================================================================
-  // 3. DATABASE PROFIL INVESTASI (01-33) — NAMA DISAMAKAN DENGAN DAFTAR ISI
-  // =========================================================================
   const rawProfiles = [
     {
       no: '01',
@@ -914,9 +922,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return pts;
   }
 
-  // =========================================================================
-  // 4. ISI DROPDOWN LOKASI DI FORMULIR (#fProfil)
-  // =========================================================================
   const fProfilSelect = document.getElementById('fProfil');
   if (fProfilSelect) {
     profilesData.forEach((item) => {
@@ -927,9 +932,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // =========================================================================
-  // 5. NAVIGASI BERANDA (#homeView) & HALAMAN SEKTOR (#sectorPageView)
-  // =========================================================================
   const homeView = document.getElementById('homeView');
   const sectorPageView = document.getElementById('sectorPageView');
   const btnBackHome = document.getElementById('btnBackHome');
@@ -1039,11 +1041,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (updateHash) {
-      history.replaceState(null, '', `#sektor=${encodeURIComponent(sectorName)}`);
+      const targetHash = `#sektor=${encodeURIComponent(sectorName)}`;
+      if (window.location.hash !== targetHash) {
+        history.pushState(null, '', targetHash);
+      }
     }
   }
 
-  function showHomeView(targetHash = '') {
+  function showHomeView(targetHash = '#beranda', updateHash = true) {
     activeSectorName = null;
     if (sectorPageView) sectorPageView.style.display = 'none';
     if (homeView) homeView.style.display = 'block';
@@ -1052,15 +1057,18 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => ovMap.invalidateSize(), 150);
     }
 
-    if (targetHash && targetHash.startsWith('#') && !targetHash.startsWith('#sektor=')) {
-      const targetEl = document.querySelector(targetHash);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+    const safeHash =
+      targetHash && targetHash.startsWith('#') && !targetHash.startsWith('#sektor=')
+        ? targetHash
+        : '#beranda';
+
+    if (updateHash && window.location.hash !== safeHash) {
+      history.replaceState(null, '', `${window.location.pathname}${window.location.search}${safeHash}`);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.replaceState(null, '', window.location.pathname);
+
+    requestAnimationFrame(() => {
+      scrollToSection(safeHash, safeHash === '#beranda' ? 'instant' : 'smooth');
+    });
   }
 
   sectorCards.forEach((card) => {
@@ -1081,11 +1089,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.querySelectorAll('#mainNav a[data-nav="home"]').forEach((link) => {
+  document.querySelectorAll('#mainNav a[data-nav="home"], a[href^="#"]').forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    if (!href || href === '#' || href.startsWith('#sektor=')) return;
     link.addEventListener('click', (e) => {
+      e.preventDefault();
       if (sectorPageView && sectorPageView.style.display !== 'none') {
-        e.preventDefault();
-        showHomeView(link.getAttribute('href'));
+        showHomeView(href);
+      } else {
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${href}`);
+        scrollToSection(href, 'smooth');
       }
     });
   });
@@ -1094,9 +1107,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sectorPageSearch.addEventListener('input', renderSimpleSectorList);
   }
 
-  // =========================================================================
-  // 6A. TEMPLATE KHUSUS PER PROFIL (01-33, TERMASUK 15A-15F)
-  // =========================================================================
   const richProfileLayouts = {
     '01': {
       layout: 'stack',
@@ -2716,9 +2726,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // =========================================================================
-  // 6B. MODAL DETAIL PROFIL
-  // =========================================================================
   const detailModal = document.getElementById('detailModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalRzStatusPill = document.getElementById('modalRzStatusPill');
@@ -2898,9 +2905,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeDetailModal();
   });
 
-  // =========================================================================
-  // 7. PETA SEBARAN UTAMA: 1 PROFIL = 1 TITIK AWAL + IKON BASEMAP + DAFTAR
-  // =========================================================================
   const overviewMapEl = document.getElementById('overviewMap');
   const mapProvBtns = document.querySelectorAll('.map-prov-btn');
   const mapIndexList = document.getElementById('mapIndexList');
@@ -3110,9 +3114,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateOverviewMap('all');
   }
 
-  // =========================================================================
-  // 8. SLIDER ALUR PENERBITAN KKPRL (TAHAP 1–7)
-  // =========================================================================
   const alurTrack = document.getElementById('alurStepsTrack');
   const alurViewport = document.getElementById('alurCarouselViewport');
   const alurPrevBtn = document.getElementById('alurPrevBtn');
@@ -3229,9 +3230,6 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(updateAlurSlider);
   }
 
-  // =========================================================================
-  // 9. FORMULIR MINAT INVESTASI & KONSULTASI (#minatForm)
-  // =========================================================================
   const minatForm = document.getElementById('minatForm');
   const btnWaSubmit = document.getElementById('btnWaSubmit');
   const formStatus = document.getElementById('formStatus');
@@ -3291,13 +3289,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // =========================================================================
-  // 10. SINKRONISASI HASH URL SAAT HALAMAN DIMUAT
-  // =========================================================================
-  if (window.location.hash.startsWith('#sektor=')) {
-    const secParam = decodeURIComponent(window.location.hash.replace('#sektor=', ''));
-    if (profilesData.some((p) => p.sektor === secParam)) {
-      openSectorPage(secParam, false);
+  function syncViewWithHash() {
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#sektor=')) {
+      const secParam = decodeURIComponent(hash.replace('#sektor=', ''));
+      if (profilesData.some((p) => p.sektor === secParam)) {
+        openSectorPage(secParam, false);
+        return;
+      }
     }
+
+    activeSectorName = null;
+    if (sectorPageView) sectorPageView.style.display = 'none';
+    if (homeView) homeView.style.display = 'block';
+    if (ovMap) {
+      setTimeout(() => ovMap.invalidateSize(), 150);
+    }
+
+    const safeHash =
+      hash && hash.startsWith('#') && !hash.startsWith('#sektor=') ? hash : '#beranda';
+    requestAnimationFrame(() => {
+      scrollToSection(safeHash, 'instant');
+    });
   }
+
+  syncViewWithHash();
+  window.addEventListener('hashchange', syncViewWithHash);
+  window.addEventListener('popstate', syncViewWithHash);
 });
