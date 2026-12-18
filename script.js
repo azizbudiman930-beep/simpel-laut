@@ -935,7 +935,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const homeView = document.getElementById('homeView');
   const sectorPageView = document.getElementById('sectorPageView');
   const btnBackHome = document.getElementById('btnBackHome');
-  const brandHomeLink = document.querySelector('.brand-box');
   const sectorCards = document.querySelectorAll('.sector-min-card');
   const switcherPillsContainer = document.getElementById('sectorSwitcherPills');
   const sectorPageTitle = document.getElementById('sectorPageTitle');
@@ -1038,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderSimpleSectorList();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
 
     if (updateHash) {
       const targetHash = `#sektor=${encodeURIComponent(sectorName)}`;
@@ -1058,7 +1057,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const safeHash =
-      targetHash && targetHash.startsWith('#') && !targetHash.startsWith('#sektor=')
+      targetHash &&
+      targetHash.startsWith('#') &&
+      targetHash !== '#sektor' &&
+      !targetHash.startsWith('#sektor=')
         ? targetHash
         : '#beranda';
 
@@ -1066,8 +1068,9 @@ document.addEventListener('DOMContentLoaded', () => {
       history.replaceState(null, '', `${window.location.pathname}${window.location.search}${safeHash}`);
     }
 
+    scrollToSection(safeHash, safeHash === '#beranda' ? 'auto' : 'smooth');
     requestAnimationFrame(() => {
-      scrollToSection(safeHash, safeHash === '#beranda' ? 'instant' : 'smooth');
+      scrollToSection(safeHash, safeHash === '#beranda' ? 'auto' : 'smooth');
     });
   }
 
@@ -1082,23 +1085,20 @@ document.addEventListener('DOMContentLoaded', () => {
     btnBackHome.addEventListener('click', () => showHomeView('#sektor'));
   }
 
-  if (brandHomeLink) {
-    brandHomeLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      showHomeView('#beranda');
-    });
-  }
-
-  document.querySelectorAll('#mainNav a[data-nav="home"], a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('.brand-box, #mainNav a[data-nav="home"], a[href^="#"]').forEach((link) => {
     const href = link.getAttribute('href') || '';
     if (!href || href === '#' || href.startsWith('#sektor=')) return;
+    if (link.dataset.navBound === '1') return;
+    link.dataset.navBound = '1';
+
     link.addEventListener('click', (e) => {
       e.preventDefault();
+      const target = link.classList.contains('brand-box') ? '#beranda' : href;
       if (sectorPageView && sectorPageView.style.display !== 'none') {
-        showHomeView(href);
+        showHomeView(target);
       } else {
-        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${href}`);
-        scrollToSection(href, 'smooth');
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${target}`);
+        scrollToSection(target, target === '#beranda' ? 'auto' : 'smooth');
       }
     });
   });
@@ -3299,6 +3299,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    if (hash === '#sektor') {
+      const firstSector = Object.keys(sectorMeta)[0];
+      if (firstSector) {
+        openSectorPage(firstSector, false);
+        return;
+      }
+    }
+
     activeSectorName = null;
     if (sectorPageView) sectorPageView.style.display = 'none';
     if (homeView) homeView.style.display = 'block';
@@ -3307,9 +3315,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const safeHash =
-      hash && hash.startsWith('#') && !hash.startsWith('#sektor=') ? hash : '#beranda';
+      hash && hash.startsWith('#') && hash !== '#sektor' && !hash.startsWith('#sektor=')
+        ? hash
+        : '#beranda';
     requestAnimationFrame(() => {
-      scrollToSection(safeHash, 'instant');
+      scrollToSection(safeHash, 'auto');
     });
   }
 
